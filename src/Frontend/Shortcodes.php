@@ -403,10 +403,11 @@ final class Shortcodes {
 	 */
 	private function query_error() {
 		// phpcs:ignore WordPress.Security.NonceVerification.Recommended -- Read-only display of a whitelisted message.
-		$code = isset( $_GET[ GoogleAuth::ERROR_ARG ] ) ? sanitize_key( wp_unslash( $_GET[ GoogleAuth::ERROR_ARG ] ) ) : '';
-		if ( ! $code ) {
+		if ( ! isset( $_GET[ GoogleAuth::ERROR_ARG ] ) ) {
 			return '';
 		}
+		// phpcs:ignore WordPress.Security.NonceVerification.Recommended,WordPress.Security.ValidatedSanitizedInput.InputNotSanitized -- LoginFeedback::code accepts malformed types and returns only a fixed, whitelisted key.
+		$code = LoginFeedback::code( wp_unslash( $_GET[ GoogleAuth::ERROR_ARG ] ) );
 
 		$messages = GoogleAuth::error_messages();
 

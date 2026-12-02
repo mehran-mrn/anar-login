@@ -170,6 +170,7 @@ final class Plugin {
 				self::security_hooks( $otp, $users );
 			}
 			if ( $flags['login'] ) {
+				\Anar\Login\Frontend\LoginFeedback::register();
 				$google = $settings->get( 'google_enabled', 0 ) ? new GoogleAuth( $settings, $users, $limiter ) : null;
 				$shortcodes = new Shortcodes( $settings );
 				$shortcodes->register();

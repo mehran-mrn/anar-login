@@ -88,12 +88,17 @@
 		}
 	};
 
-	// Drop the error flag left by a failed Google sign-in so a reload does not repeat it.
-	if (config.errorArg && params.has(config.errorArg) && !window.anarLoginErrorCleared) {
+	// Consume an error only after the server-rendered form actually displays it.
+	const errorNotice = document.querySelector('.anar-login-card .anar-notice.is-error:not([hidden])');
+	if (errorNotice?.textContent.trim() && !window.anarLoginErrorCleared) {
 		window.anarLoginErrorCleared = true;
-		params.delete(config.errorArg);
+		if (config.errorArg) {
+			[...params.keys()].forEach(key => { if (key === config.errorArg || key.startsWith(config.errorArg + '[')) params.delete(key); });
+		}
 		const query = params.toString();
 		window.history.replaceState(null, '', window.location.pathname + (query ? `?${query}` : '') + window.location.hash);
+		errorNotice.tabIndex = -1;
+		errorNotice.focus();
 	}
 
 	document.querySelectorAll('.anar-login-card').forEach((card) => {

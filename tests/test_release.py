@@ -44,7 +44,7 @@ with tempfile.TemporaryDirectory(prefix='anar-release-qa-') as folder:
             verify(not any(name.endswith(('.po', '.pot')) for name in names), 'Translation editing sources excluded')
             verify('anar-toolkit/languages/anar-toolkit-fa_IR.mo' in names, 'Persian runtime MO is available without a separate language pack')
             verify('anar-toolkit/languages/anar-toolkit-fa_IR.l10n.php' in names, 'Persian PHP catalog is included for modern WordPress')
-            for required in ('src/Auth/GoogleClient.php', 'src/Admin/GoogleSetupTest.php', 'assets/js/google-test.js'):
+            for required in ('src/Auth/GoogleClient.php', 'src/Admin/GoogleSetupTest.php', 'src/Frontend/LoginFeedback.php', 'assets/js/google-test.js'):
                 verify('anar-toolkit/' + required in names, 'Google setup-test runtime included: ' + required)
             verify(not any('/languages/anar-login-' in name for name in names), 'Unused legacy text-domain catalogs are excluded')
             for required in ('src/Messaging/Providers/Bale.php', 'src/Commerce/CappedDiscount.php', 'src/Integrations/Elementor.php', 'src/Integrations/ElementorWidget.php', 'src/Admin/InvoicePreview.php', 'assets/js/invoice-preview.js'):

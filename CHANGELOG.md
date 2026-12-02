@@ -1,5 +1,12 @@
 # Changelog
 
+## 1.17.1 - 2026-12-03
+
+- Send failed Google callbacks to a dedicated server-rendered Anar sign-in form, preserving a safe return destination for the next attempt. Errors remain visible with popup-only homepages, native login replacement disabled, and JavaScript disabled.
+- Recover older frontend/native-login error URLs through the same form. Keep ordinary WordPress password sign-in available and prevent redirect loops.
+- Normalize unknown or malformed error values to a fixed local message and consume the URL flag only after an actual form notice is rendered; focus the notice for keyboard and screen-reader users.
+- Preserve the existing OAuth validation and add error-handoff regression coverage.
+
 ## 1.17.0 - 2026-12-03
 
 - Allow Google as the only sign-in method. Preserve an explicit empty code-method selection without silently restoring SMS, and retain the previous working selection when the last method is disabled or Google-only credentials are incomplete.
