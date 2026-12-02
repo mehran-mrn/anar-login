@@ -1,5 +1,14 @@
 # Changelog
 
+## 1.17.0 - 2026-12-03
+
+- Allow Google as the only sign-in method. Preserve an explicit empty code-method selection without silently restoring SMS, and retain the previous working selection when the last method is disabled or Google-only credentials are incomplete.
+- Update shared page, popup, block/Elementor, WordPress and WooCommerce sign-in forms for Google-only use: remove OTP inputs and dividers, adapt instructions and footer copy, and focus the Google button in popups. Reject direct code requests and verification when code sign-in is disabled.
+- Add an administrator Google connection test using the same OAuth callback and PKCE transport as customer sign-in. Test saved credentials before visitor activation, show distinct completion and test results, invalidate results when credentials or callback change, and explain failed or unfinished tests.
+- Bind tests to the initiating administrator session and a one-time browser state, atomically claim callbacks, and keep test results free of Google identity, email, tokens and secrets. Tests never create accounts, link identities or replace WordPress sessions.
+- Bound site/custom logos to a fixed 150 × 48 px login slot with contain scaling, resistant to theme and WooCommerce image rules. Preserve the compact account-panel logo size and reserve image dimensions before loading.
+- Refresh bundled Persian translations and add Google-only, security and browser regression coverage.
+
 ## 1.16.0 - 2026-12-02
 
 - Bring SMS, email, Bale and Google into one Sign-in methods list with local connection status and direct setup controls. Keep the Google setup visible in administration and disable activation until both OAuth credentials are entered.

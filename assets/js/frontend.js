@@ -104,6 +104,27 @@
 		const cardRedirect = () => card.dataset.redirect || redirectTo;
 		const identityForm = card.querySelector('.anar-form--identity');
 		const codeForm = card.querySelector('.anar-form--code');
+		const google = card.querySelector('.anar-btn--google');
+		if (google) {
+			google.addEventListener('click', () => {
+				const url = new URL(google.href);
+				if (cardRedirect()) url.searchParams.set('redirect', cardRedirect());
+				else url.searchParams.delete('redirect');
+				url.searchParams.set('return', window.location.href);
+				google.href = url.toString();
+				google.classList.add('is-loading');
+				google.setAttribute('aria-busy', 'true');
+			});
+		}
+
+		// Returning through the back/forward cache must not leave the Google button spinning.
+		window.addEventListener('pageshow', () => {
+			if (google) {
+				google.classList.remove('is-loading');
+				google.removeAttribute('aria-busy');
+			}
+		});
+		if (!identityForm || !codeForm) return;
 		const identityInput = identityForm.querySelector('[name="identity"]');
 		const identitySubmit = identityForm.querySelector('[type="submit"]');
 		const honeypot = identityForm.querySelector('[name="website"]');
@@ -114,7 +135,6 @@
 		const notice = card.querySelector('.anar-notice');
 		const resend = card.querySelector('.anar-resend');
 		const resendTimer = resend.querySelector('.anar-resend__timer');
-		const google = card.querySelector('.anar-btn--google');
 		let identity = '';
 		let sentTo = '';
 		let deadline = 0;
@@ -345,26 +365,6 @@
 			if (codeInput.value !== digits) codeInput.value = digits;
 			codeInput.classList.remove('is-invalid');
 			if (digits.length === otpLength) verify();
-		});
-
-		if (google) {
-			google.addEventListener('click', () => {
-				const url = new URL(google.href);
-				if (cardRedirect()) url.searchParams.set('redirect', cardRedirect());
-				else url.searchParams.delete('redirect');
-				url.searchParams.set('return', window.location.href);
-				google.href = url.toString();
-				google.classList.add('is-loading');
-				google.setAttribute('aria-busy', 'true');
-			});
-		}
-
-		// Returning through the back/forward cache must not leave the Google button spinning.
-		window.addEventListener('pageshow', () => {
-			if (google) {
-				google.classList.remove('is-loading');
-				google.removeAttribute('aria-busy');
-			}
 		});
 	});
 

@@ -168,7 +168,7 @@ final class MrnForm {
 	}
 
 	private static function registration_enabled( Settings $settings ) {
-		return Features::enabled( 'login' ) && $settings->get( 'allow_registration', 1 ) && 'email' !== $settings->get( 'identity_mode', 'both' );
+		return Features::enabled( 'login' ) && $settings->get( 'allow_registration', 1 ) && (bool) array_intersect( array( 'sms', 'bale' ), $settings->get( 'login_methods' ) );
 	}
 
 	private static function otp( Settings $settings ) {

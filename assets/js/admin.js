@@ -134,25 +134,27 @@
 	}
 
 
-	// Each method card opens its own settings when switched on; at least one code method is required.
+	// Each method card opens its own settings when switched on; at least one configured sign-in method is required.
 	const methods = root.querySelector('[data-login-methods]');
 	const syncMethods = () => {
 		if (!methods) return;
 		const codes = [...methods.querySelectorAll('[data-code-method]')];
 		const required = methods.querySelector('[data-login-methods-required]');
-		const none = methods.hidden ? false : !codes.some(input => input.checked);
-		codes[0].setCustomValidity(none ? required.textContent : '');
-		required.hidden = !none;
+
 		const google = methods.querySelector('[data-method="google"]');
 		if (google) {
 			const id = google.querySelector('#anar-google-id');
 			const secret = google.querySelector('#anar-google-secret');
-			const complete = !!id.value.trim() && (!!secret.value || secret.dataset.savedValue === '1');
+			const complete = !!id.value.trim() && (!!secret.value.trim() || secret.dataset.savedValue === '1');
 			const toggle = google.querySelector('.anar-method__head input');
 			toggle.disabled = !complete;
 			if (!complete) toggle.checked = false;
 			google.querySelector('[data-google-incomplete]').hidden = complete;
 		}
+		const googleToggle = methods.querySelector('[data-method="google"] .anar-method__head input');
+		const none = !methods.hidden && !codes.some(input => input.checked) && !googleToggle?.checked;
+		codes[0].setCustomValidity(none ? required.textContent : '');
+		required.hidden = !none;
 		methods.querySelectorAll('[data-method]').forEach(card => {
 			const on = card.querySelector('.anar-method__head input').checked;
 			card.classList.toggle('is-on', on);
@@ -197,7 +199,7 @@
 			if (panel.dataset.provider === 'bale' && has('api_key')) ready = ready && /^[1-9][0-9]*$/.test(panel.querySelector('[name$="[bot_id]"]').value.trim());
 			if (panel.dataset.provider === 'custom') ready = ready && /^https?:\/\/[^/\s]+/i.test(panel.querySelector('[name$="[url]"]').value.trim());
 			const badge = root.querySelector(`[data-connection-state="${panel.dataset.provider}"]`);
-			if (badge) badge.textContent = ready ? config.connectionCompleteDraft : '⚠ ' + config.connectionIncomplete;
+			if (badge) badge.textContent = ready ? config.connectionCompleteDraft : 'âš  ' + config.connectionIncomplete;
 			badge?.classList.toggle('is-ready', ready);
 			badge?.classList.toggle('needs-setup', !ready);
 		});
@@ -207,7 +209,7 @@
 			const original = button.textContent;
 			try {
 				await navigator.clipboard.writeText(button.dataset.copy);
-				button.textContent = config.copied || 'Copied ✓';
+				button.textContent = config.copied || 'Copied âœ“';
 			} catch (error) {
 				button.textContent = config.failed || 'Copy failed';
 			}

@@ -262,6 +262,9 @@ final class OtpService {
 	 * @return array{identity:string,channel:string}|WP_Error
 	 */
 	private function identity( $raw_identity ) {
+		if ( ! $this->settings->get( 'login_methods' ) ) {
+			return new WP_Error( 'anar_code_login_disabled', __( 'Sign-in with a code is not enabled.', 'anar-toolkit' ), array( 'status' => 403 ) );
+		}
 		$identity = Identity::normalize( $raw_identity );
 		if ( is_wp_error( $identity ) ) {
 			return $identity;

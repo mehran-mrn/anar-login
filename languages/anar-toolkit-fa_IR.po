@@ -1,5 +1,5 @@
 msgid ""
-msgstr "Project-Id-Version: Anar Toolkit 1.16.0\nLanguage: fa_IR\nMIME-Version: 1.0\nContent-Type: text/plain; charset=UTF-8\nContent-Transfer-Encoding: 8bit\nPlural-Forms: nplurals=2; plural=(n > 1);\nX-Domain: anar-toolkit\n"
+msgstr "Project-Id-Version: Anar Toolkit 1.17.0\nLanguage: fa_IR\nMIME-Version: 1.0\nContent-Type: text/plain; charset=UTF-8\nContent-Transfer-Encoding: 8bit\nPlural-Forms: nplurals=2; plural=(n > 1);\nX-Domain: anar-toolkit\n"
 
 msgid "%1$d of %2$d steps complete"
 msgstr "%1$d از %2$d مرحله کامل شده"
@@ -811,6 +811,9 @@ msgstr "در حال بررسی اتصال…"
 msgid "Checking saved settings…"
 msgstr "در حال بررسی تنظیمات ذخیره‌شده…"
 
+msgid "Checking the response from Google…"
+msgstr "در حال بررسی پاسخ گوگل…"
+
 msgid "Checking your connection. Please try again."
 msgstr "در حال بررسی اتصال؛ لطفاً دوباره تلاش کنید."
 
@@ -867,6 +870,12 @@ msgstr "دست‌کم یک روش کددار انتخاب کنید: پیامک،
 
 msgid "Choose at least one sign-in method."
 msgstr "حداقل یک روش ورود را انتخاب کنید."
+
+msgid "Choose at least one sign-in method. Google alone needs a Client ID and secret. Your previous sign-in methods were kept."
+msgstr "حداقل یک روش ورود را انتخاب کنید. ورود فقط با گوگل به شناسه کلاینت و کلید محرمانه نیاز دارد. روش‌های ورود قبلی شما حفظ شدند."
+
+msgid "Choose at least one sign-in method: SMS, Email, Bale or configured Google."
+msgstr "حداقل یک روش ورود را انتخاب کنید: پیامک، ایمیل، بله یا گوگل با تنظیمات کامل."
 
 msgid "Choose how customers receive their sign-in code."
 msgstr "روش‌های دریافت کد ورود را انتخاب کنید."
@@ -993,6 +1002,9 @@ msgstr "برای ورود، تأیید امنیت حساب را تکمیل کن�
 
 msgid "Complete the Bale connection before using it for sign-in."
 msgstr "پیش از استفاده از بله برای ورود، اطلاعات اتصال آن را کامل کنید."
+
+msgid "Complete the Google steps in the new tab. If Google shows an error there, check the callback URL and app settings."
+msgstr "مراحل گوگل را در تب جدید کامل کنید. اگر گوگل در همان تب خطا نشان داد، آدرس بازگشت و تنظیمات برنامه را بررسی کنید."
 
 msgid "Complete the SMS account connection settings first."
 msgstr "ابتدا اطلاعات اتصال حساب پیامکی را کامل کنید."
@@ -1149,6 +1161,9 @@ msgstr "اطلاعات اتصال کامل نیست"
 
 msgid "Connection settings saved. This provider now sends all SMS."
 msgstr "تنظیمات اتصال ذخیره شد. از این پس همهٔ پیامک‌ها با این سرویس‌دهنده ارسال می‌شوند."
+
+msgid "Connection test"
+msgstr "تست اتصال"
 
 msgid "Consent text"
 msgstr "متن رضایت"
@@ -1675,6 +1690,9 @@ msgstr "کد تأیید را وارد کنید"
 msgid "Enter the verification code sent to your linked contact."
 msgstr "کد تأیید ارسال‌شده به شماره یا ایمیل متصل به حساب را وارد کنید."
 
+msgid "Enter your Google password only on Google’s own page."
+msgstr "رمز حساب گوگل خود را فقط در صفحه خود گوگل وارد کنید."
+
 msgid "Enter your authenticator code or a recovery code."
 msgstr "کد برنامهٔ رمزساز یا یکی از کدهای بازیابی را وارد کنید."
 
@@ -1983,6 +2001,24 @@ msgstr "گوگل"
 
 msgid "Google account"
 msgstr "حساب گوگل"
+
+msgid "Google could not complete the code exchange. Check the app settings and run a new test."
+msgstr "تبادل کد با گوگل کامل نشد. تنظیمات برنامه را بررسی و تست جدیدی اجرا کنید."
+
+msgid "Google did not authorize this test. Check the app audience, test users and access settings in Google Cloud."
+msgstr "گوگل اجازه انجام این تست را نداد. مخاطبان برنامه، کاربران آزمایشی و تنظیمات دسترسی را در Google Cloud بررسی کنید."
+
+msgid "Google did not return a verified email address for this account."
+msgstr "گوگل ایمیل تأییدشده‌ای برای این حساب برنگرداند."
+
+msgid "Google did not return valid account information. Run a new test."
+msgstr "اطلاعات معتبر حساب از گوگل دریافت نشد. دوباره تست کنید."
+
+msgid "Google rejected or expired the authorization code. Start a new test; if it repeats, check the saved client and callback settings."
+msgstr "کد مجوز گوگل رد شده یا منقضی شده است. تست جدیدی شروع کنید؛ اگر تکرار شد، اطلاعات اتصال و آدرس بازگشت ذخیره‌شده را بررسی کنید."
+
+msgid "Google rejected the client credentials. Check the Client ID and Client Secret."
+msgstr "گوگل اطلاعات اتصال را نپذیرفت. شناسه کلاینت و کلید محرمانه را بررسی کنید."
 
 msgid "Google sign-in"
 msgstr "ورود با حساب گوگل"
@@ -2656,6 +2692,9 @@ msgstr "در حال حاضر بخش فعالی از این حساب برای ا�
 msgid "No backup"
 msgstr "بدون پشتیبان"
 
+msgid "No completed test result was received. Check the Google tab and try again. An unfinished test does not confirm a connection."
+msgstr "نتیجه کامل تست دریافت نشد. تب گوگل را بررسی و دوباره تلاش کنید. تست ناتمام به معنی تأیید اتصال نیست."
+
 msgid "No coupon was issued for this attempt."
 msgstr "این بار جایزه‌ای دریافت نکردید."
 
@@ -2781,6 +2820,9 @@ msgstr "فقط نقش مشترک و مشتری با دسترسی پایه خوا
 
 msgid "Only a mobile number already linked to an account can reset its password. Configure the SMS provider and place [anar_reset_password] on a page. The code expires after five minutes."
 msgstr "فقط شمارهٔ همراهی که از قبل به حساب متصل است می‌تواند رمز آن را بازنشانی کند. سرویس پیامک را تنظیم و [anar_reset_password] را در صفحه قرار دهید. اعتبار کد پنج دقیقه است."
+
+msgid "Only a signed-in administrator can test Google sign-in."
+msgstr "فقط مدیر واردشده به سایت می‌تواند ورود با گوگل را آزمایش کند."
 
 msgid "Only confirmed failures can be retried here, up to three attempts. Uncertain results may already have been accepted; investigate them in the provider panel. Failed messages are not retried automatically."
 msgstr "فقط خطاهای قطعی را می‌توان تا سه تلاش دوباره ارسال کرد. نتیجه نامشخص ممکن است قبلاً پذیرفته شده باشد؛ آن را در پنل بررسی کنید. پیامک‌های ناموفق خودکار تکرار نمی‌شوند."
@@ -3700,6 +3742,9 @@ msgstr "ذخیره تنظیمات اعتبار"
 msgid "Save birthday"
 msgstr "ذخیرهٔ تولد"
 
+msgid "Save both the Client ID and Client Secret before testing."
+msgstr "پیش از تست، شناسه کلاینت و کلید محرمانه را ذخیره کنید."
+
 msgid "Save campaign settings"
 msgstr "ذخیرهٔ تنظیمات کمپین"
 
@@ -3753,6 +3798,9 @@ msgstr "پیش از ویرایش پیامک‌های تأیید، سرویس‌�
 
 msgid "Save these recovery codes now. Each code works once."
 msgstr "این کدهای بازیابی را اکنون در جای امنی نگه دارید. هر کد فقط یک بار قابل استفاده است."
+
+msgid "Save your changed Google credentials before testing."
+msgstr "اطلاعات گوگل تغییر کرده است؛ پیش از تست، تغییرات را ذخیره کنید."
 
 msgid "Save your recovery codes"
 msgstr "کدهای بازیابی خود را ذخیره کنید"
@@ -3997,6 +4045,9 @@ msgstr "آماده‌سازی بازیابی حساب من"
 msgid "Settings"
 msgstr "تنظیمات"
 
+msgid "Settings are complete. A real Google sign-in has not been tested yet."
+msgstr "اطلاعات تنظیمات کامل است؛ ورود واقعی با گوگل هنوز آزمایش نشده است."
+
 msgid "Settings could not be saved. Your changes are still here; please try again."
 msgstr "تنظیمات ذخیره نشد. تغییرات شما در فرم باقی مانده است؛ دوباره تلاش کنید."
 
@@ -4096,6 +4147,9 @@ msgstr "برای تأیید شمارهٔ همراه، ابتدا وارد حسا
 msgid "Sign in to play"
 msgstr "ورود برای بازی"
 
+msgid "Sign in with a Google account, alone or alongside other methods."
+msgstr "ورود با حساب گوگل، به‌تنهایی یا در کنار روش‌های دیگر."
+
 msgid "Sign in with a one-time code"
 msgstr "ورود با کد یکبارمصرف"
 
@@ -4156,6 +4210,9 @@ msgstr "ظاهر فرم ورود"
 msgid "Sign-in icon only"
 msgstr "فقط آیکون ورود"
 
+msgid "Sign-in is temporarily unavailable. Please contact the site administrator."
+msgstr "ورود موقتاً در دسترس نیست. لطفاً با مدیر سایت تماس بگیرید."
+
 msgid "Sign-in method"
 msgstr "روش ورود"
 
@@ -4170,6 +4227,9 @@ msgstr "تنظیمات ورود"
 
 msgid "Sign-in setup guide"
 msgstr "راهنمای راه‌اندازی ورود"
+
+msgid "Sign-in with a code is not enabled."
+msgstr "ورود با کد فعال نیست."
 
 msgid "Signed-in devices"
 msgstr "دستگاه‌های واردشده"
@@ -4345,6 +4405,9 @@ msgstr "این نمونه بر اساس متن مرجع شما ساخته می�
 msgid "Template providers only use {code}; this message is available to developers and text-message providers."
 msgstr "درگاه‌های الگویی فقط از مقدار {code} استفاده می‌کنند؛ این متن برای توسعه‌دهندگان و درگاه‌های متنی آماده است."
 
+msgid "Test Google sign-in"
+msgstr "تست ورود با گوگل"
+
 msgid "Test a real sign-in"
 msgstr "آزمایش یک ورود واقعی"
 
@@ -4356,6 +4419,12 @@ msgstr "تست و عیب‌یابی"
 
 msgid "Test sign-in"
 msgstr "آزمون ورود"
+
+msgid "Test successful: Google accepted the saved settings and returned a verified account. Your WordPress account was not changed."
+msgstr "تست موفق بود: گوگل تنظیمات ذخیره‌شده را پذیرفت و یک حساب تأییدشده برگرداند. حساب وردپرس شما تغییری نکرد."
+
+msgid "Test the saved settings with your Google account in a new tab, even before enabling Google for visitors. This test does not sign you in, create an account or link accounts."
+msgstr "تنظیمات ذخیره‌شده را با حساب گوگل خود در تب جدید آزمایش کنید؛ حتی پیش از فعال‌سازی برای بازدیدکنندگان. این تست باعث ورود، ساخت حساب یا اتصال حساب‌ها نمی‌شود."
 
 msgid "Tests the provider and details currently entered above, even before saving. The provider’s exact response is shown if delivery fails."
 msgstr "درگاه و اطلاعاتی که همین الان در بالا وارد کرده‌اید آزمایش می‌شود، حتی پیش از ذخیره. در صورت خطا، پاسخ دقیق سرویس پیامک نمایش داده می‌شود."
@@ -4390,11 +4459,17 @@ msgstr "اطلاعات حساب گوگل کامل نیست."
 msgid "The Google button stays hidden on your site until both the Client ID and the Client Secret are saved."
 msgstr "تا Client ID و Client Secret هر دو ذخیره نشوند، دکمه گوگل در سایت نمایش داده نمی‌شود."
 
+msgid "The Google settings or callback URL changed. Save and run a new test."
+msgstr "تنظیمات گوگل یا آدرس بازگشت تغییر کرده است. تنظیمات را ذخیره و دوباره تست کنید."
+
 msgid "The Google sign-in request is invalid or has expired."
 msgstr "درخواست ورود گوگل معتبر نیست یا منقضی شده است."
 
 msgid "The Google sign-in settings are incomplete."
 msgstr "تنظیمات ورود گوگل کامل نیست."
+
+msgid "The Google test was cancelled. You can try again."
+msgstr "تست گوگل لغو شد. می‌توانید دوباره تلاش کنید."
 
 msgid "The OAuth 2.0 client ID from Google Cloud Console."
 msgstr "شناسه OAuth 2.0 از Google Cloud Console."
@@ -4416,6 +4491,9 @@ msgstr "اطلاعات حساب تغییر کرده است. موجودی را د
 
 msgid "The accounts changed or this transfer is no longer available. Check again."
 msgstr "اطلاعات حساب‌ها تغییر کرده یا این انتقال دیگر در دسترس نیست. دوباره بررسی کنید."
+
+msgid "The callback URL does not match the authorized redirect URI in Google Cloud."
+msgstr "آدرس بازگشت با آدرس مجاز ثبت‌شده در Google Cloud یکسان نیست."
 
 msgid "The change could not be confirmed. Check the saved state before trying again."
 msgstr "نتیجهٔ تغییر مشخص نشد. پیش از تلاش دوباره، صفحه را تازه کنید و وضعیت ذخیره‌شده را بررسی کنید."
@@ -4882,6 +4960,9 @@ msgstr "استفاده از %s، پیش‌فرض تنظیمات پیامک"
 msgid "Use Add to pages to copy a shortcode into a page or block. For store account and checkout forms, use the WooCommerce section. Save appearance and display changes with Save settings before opening the preview."
 msgstr "در «نصب در صفحات»، شورت‌کد دلخواه را کپی و در صفحه یا بلوک قرار دهید. برای فرم‌های حساب و تسویه‌حساب فروشگاه، از بخش «ووکامرس» استفاده کنید. تغییرات ظاهر و نمایش را پیش از پیش‌نمایش با «ذخیرهٔ تنظیمات» ذخیره کنید."
 
+msgid "Use Test Google sign-in in the Google card, then check the customer form in a private window."
+msgstr "در کارت گوگل، «تست ورود با گوگل» را اجرا کنید؛ سپس فرم مشتری را در یک پنجره خصوصی بررسی کنید."
+
 msgid "Use a generic verification template approved for these purposes. Changing the shared sign-in template affects the messages that use it."
 msgstr "از الگوی عمومی تأیید کد که برای این کاربردها در پنل تأیید شده است استفاده کنید. تغییر الگوی مشترک ورود روی پیام‌هایی که از آن استفاده می‌کنند نیز اثر دارد."
 
@@ -4929,6 +5010,9 @@ msgstr "استفاده از پنل پیامکی ورود"
 
 msgid "Use the sign-in template for this verification message"
 msgstr "استفاده از الگوی ورود برای این پیام تأیید"
+
+msgid "Use your Google account to continue."
+msgstr "برای ادامه، با حساب گوگل خود وارد شوید."
 
 msgid "Used for messages whose delivery method is plain text. Approved-template messages use the panel service line."
 msgstr "این شماره برای پیام‌هایی استفاده می‌شود که روش ارسالشان «پیامک متنی» است. پیام‌های الگویی از خط خدماتی پنل ارسال می‌شوند."
@@ -5265,6 +5349,9 @@ msgstr "وضعیت تنظیمات ذخیره‌شده ورود در یک نگا�
 
 msgid "Your saved values remain in their usual sections. Return to this guide at any time. Test the new form before replacing your current sign-in page."
 msgstr "تنظیمات در بخش‌های همیشگی خود باقی می‌مانند و هر زمان می‌توانید به راهنما برگردید. پیش از جایگزینی صفحهٔ ورود فعلی، فرم جدید را آزمایش کنید."
+
+msgid "Your server could not complete its connection to Google. Check hosting network access and try again."
+msgstr "سرور سایت نتوانست اتصال به گوگل را کامل کند. دسترسی شبکه هاست را بررسی و دوباره تلاش کنید."
 
 msgid "Your settings are stored securely"
 msgstr "تنظیمات شما امن ذخیره می‌شود"

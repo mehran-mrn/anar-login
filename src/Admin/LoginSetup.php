@@ -76,8 +76,8 @@ final class LoginSetup {
 			array(
 				'done'   => null,
 				'title'  => __( 'Test a real sign-in', 'anar-toolkit' ),
-				'detail' => __( 'Send a test to your own phone, then sign in from a private window with each enabled method. A provider acceptance does not confirm receipt on the phone.', 'anar-toolkit' ),
-				'action' => array( 'test', __( 'Open test center', 'anar-toolkit' ), '' ),
+				'detail' => ! $methods && ! empty( $value['google_enabled'] ) ? __( 'Use Test Google sign-in in the Google card, then check the customer form in a private window.', 'anar-toolkit' ) : __( 'Send a test to your own phone, then sign in from a private window with each enabled method. A provider acceptance does not confirm receipt on the phone.', 'anar-toolkit' ),
+				'action' => ! $methods && ! empty( $value['google_enabled'] ) ? array( 'general', __( 'Open sign-in methods', 'anar-toolkit' ), '' ) : array( 'test', __( 'Open test center', 'anar-toolkit' ), '' ),
 			),
 			array(
 				'done'   => (bool) $places,

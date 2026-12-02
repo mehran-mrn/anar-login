@@ -124,13 +124,18 @@ final class Shortcodes {
 		$identity_id = wp_unique_id( 'anar-identity-' );
 		$code_id     = wp_unique_id( 'anar-code-' );
 		$field       = $this->identity_field();
+		$code_login  = (bool) $this->settings->get( 'login_methods' );
+		if ( ! $code_login ) {
+			$field['intro'] = $this->settings->google_ready() ? __( 'Use your Google account to continue.', 'anar-toolkit' ) : __( 'Sign-in is temporarily unavailable. Please contact the site administrator.', 'anar-toolkit' );
+		}
 		$error       = $this->query_error();
 		$register    = $preview || ! $this->settings->get( 'mrn_registration_form', 0 ) ? '' : MrnForm::registration_url( $this->settings );
 
 		ob_start();
 		?>
-		<?php echo FormView::open( $this->settings, 'anar-login-card', $atts['redirect'], __( 'Welcome', 'anar-toolkit' ), $field['intro'] ); // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped -- Shared frame escapes its values. ?>
+		<?php echo FormView::open( $this->settings, 'anar-login-card', $atts['redirect'], __( 'Welcome', 'anar-toolkit' ), $field['intro'], $code_login ? '' : __( 'Google sign-in', 'anar-toolkit' ) ); // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped -- Shared frame escapes its values. ?>
 				<?php echo Passkeys::button(); // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped -- Shared renderer escapes attributes and text. ?>
+				<?php if ( $code_login ) : ?>
 				<form class="anar-form anar-form--identity" novalidate>
 					<label for="<?php echo esc_attr( $identity_id ); ?>"><?php echo esc_html( $field['label'] ); ?></label>
 					<div class="anar-input-wrap">
@@ -171,8 +176,12 @@ final class Shortcodes {
 					<button class="anar-resend" type="button" disabled><span><?php esc_html_e( 'Resend code', 'anar-toolkit' ); ?></span> <time class="anar-resend__timer" aria-hidden="true"></time></button>
 				</form>
 
+				<?php endif; ?>
 				<?php if ( $this->settings->google_ready() ) : ?>
-					<div class="anar-divider"><span><?php esc_html_e( 'or', 'anar-toolkit' ); ?></span></div>
+					<?php
+					if ( $code_login ) :
+						?>
+						<div class="anar-divider"><span><?php esc_html_e( 'or', 'anar-toolkit' ); ?></span></div><?php endif; ?>
 					<a class="anar-btn anar-btn--google" href="<?php echo esc_url( rest_url( 'anar-login/v1/google/start' ) ); ?>">
 						<svg viewBox="0 0 24 24" aria-hidden="true"><path fill="#4285F4" d="M21.6 12.2c0-.7-.1-1.5-.2-2.2H12v4.3h5.4a4.6 4.6 0 0 1-2 3v2.8h3.3c1.9-1.8 2.9-4.4 2.9-7.9Z"/><path fill="#34A853" d="M12 22c2.7 0 5-.9 6.7-2.4l-3.3-2.8c-.9.6-2.1 1-3.4 1-2.6 0-4.9-1.8-5.7-4.2H2.9v2.8A10 10 0 0 0 12 22Z"/><path fill="#FBBC05" d="M6.3 13.6A6 6 0 0 1 6 12c0-.6.1-1.1.3-1.6V7.6H2.9A10 10 0 0 0 2 12c0 1.6.4 3 1 4.4l3.3-2.8Z"/><path fill="#EA4335" d="M12 6.2c1.5 0 2.8.5 3.9 1.5l2.9-2.9A9.8 9.8 0 0 0 12 2a10 10 0 0 0-9.1 5.6l3.4 2.8C7.1 8 9.4 6.2 12 6.2Z"/></svg>
 						<span><?php esc_html_e( 'Continue with Google', 'anar-toolkit' ); ?></span>
@@ -191,7 +200,7 @@ final class Shortcodes {
 				<?php if ( $atts['password_link'] ) : ?>
 					<p class="anar-password-link"><a href="<?php echo esc_url( add_query_arg( array( 'anar_password' => 1, 'redirect_to' => rawurlencode( $atts['redirect'] ) ), wp_login_url() ) ); ?>"><?php esc_html_e( 'Sign in with a password instead', 'anar-toolkit' ); ?></a></p>
 				<?php endif; ?>
-		<?php echo FormView::close(); // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped -- Shared frame escapes its values. ?>
+		<?php echo FormView::close( $code_login ? '' : __( 'Enter your Google password only on Google’s own page.', 'anar-toolkit' ) ); // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped -- Shared frame escapes its values. ?>
 		<?php
 
 		return ob_get_clean();

@@ -95,15 +95,6 @@ final class AuthController {
 				'permission_callback' => '__return_true',
 			)
 		);
-		register_rest_route(
-			self::NAMESPACE,
-			'/google/callback',
-			array(
-				'methods'             => 'GET',
-				'callback'            => array( $this, 'google_callback' ),
-				'permission_callback' => '__return_true',
-			)
-		);
 	}
 
 	/**
@@ -165,23 +156,12 @@ final class AuthController {
 	}
 
 	/**
-	 * Handle Google callback and redirect safely.
+	 * Compatibility entry point for the shared Google callback.
 	 *
 	 * @param WP_REST_Request $request Request.
 	 * @return WP_REST_Response
 	 */
 	public function google_callback( WP_REST_Request $request ) {
-		if ( ! $this->google ) {
-			return new WP_Error( 'anar_google_disabled', __( 'The request is invalid.', 'anar-toolkit' ) ); }
-		$url = $this->google->callback(
-			(string) $request->get_param( 'state' ),
-			(string) $request->get_param( 'code' ),
-			(string) $request->get_param( 'error' )
-		);
-
-		$response = new WP_REST_Response( null, 302 );
-		$response->header( 'Location', $url );
-
-		return $response;
+		return \Anar\Login\Admin\GoogleSetupTest::callback( $request );
 	}
 }

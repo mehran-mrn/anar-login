@@ -58,6 +58,7 @@ final class Plugin {
 			\WP_CLI::add_command( 'anar recovery-codes', array( \Anar\Login\Auth\RecoveryCommand::class, 'run' ) );
 		}
 		\Anar\Login\Infrastructure\Localization::register();
+		\Anar\Login\Admin\GoogleSetupTest::register();
 		( new \Anar\Login\Integrations\Elementor() )->register();
 		add_action( 'init', array( $this, 'init' ), 0 );
 		add_action( 'init', array( $this, 'runtime' ), 1 );
