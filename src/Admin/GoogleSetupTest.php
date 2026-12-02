@@ -83,7 +83,7 @@ final class GoogleSetupTest {
 				return new WP_Error( 'anar_google_disabled', __( 'Google sign-in is not enabled.', 'anar-toolkit' ), array( 'status' => 404 ) );
 			}
 			$google = new GoogleAuth( $settings, new UserService( $settings ), new RateLimiter( $settings ) );
-			$url = $google->callback( $state, (string) $request->get_param( 'code' ), (string) $request->get_param( 'error' ) );
+			$url = \Anar\Login\Frontend\LoginFeedback::handoff( $google->callback( $state, (string) $request->get_param( 'code' ), (string) $request->get_param( 'error' ) ) );
 		}
 		$response = new WP_REST_Response( null, 302 );
 		$response->header( 'Location', $url );

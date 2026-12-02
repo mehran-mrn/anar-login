@@ -147,6 +147,8 @@ In Google-only mode, existing SMS-only customers may need a linked Google identi
 
 Site and custom logos use a fixed **150 × 48 px** slot on sign-in and recovery forms, with `object-fit: contain` to preserve wide and tall artwork. Image dimensions are reserved before loading, and scoped rules resist theme/WooCommerce overrides. The signed-in account panel retains its compact 110 × 40 px slot.
 
+Failed Google sign-ins open a dedicated, server-rendered Anar form, even when the originating page only has a popup or native WordPress login replacement is disabled. The form displays the fixed error message and offers a fresh attempt, preserving a validated return destination. It also works without JavaScript; with JavaScript, the notice receives focus and its URL flag is removed only after the message is rendered. Ordinary WordPress password sign-in remains available.
+
 The flow uses Authorization Code, validates `state` with a secure cookie and transient, and accepts only verified Google email addresses.
 
 ## Shortcodes
