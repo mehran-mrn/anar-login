@@ -113,7 +113,7 @@ final class ScopedSettings {
 			wp_send_json_success( array( 'text' => $text, 'provider' => $values['sms_provider'], 'title' => $provider ? $provider->title() : $values['sms_provider'], 'states' => $states ) );
 		}
 		set_transient( 'anar_message_notice_' . get_current_user_id(), array( 'ok' => ! is_wp_error( $values ), 'text' => $text ), MINUTE_IN_SECONDS );
-		wp_safe_redirect( admin_url( 'admin.php?page=anar-login-settings&section=' . ( 'connections' === $scope ? 'sms' : 'general' ) ) );
+		wp_safe_redirect( admin_url( 'admin.php?page=anar-login-settings&section=' . ( 'connections' === $scope ? 'sms' : 'security' ) ) );
 		exit;
 	}
 
@@ -136,9 +136,12 @@ final class ScopedSettings {
 		wp_send_json_success( array( 'text' => __( 'The provider accepted your account credentials. No SMS was sent and no settings were saved.', 'anar-toolkit' ) ) );
 	}
 
-	/** External forms let controls inside the workspace save independently without nesting forms. */
+	/**
+	 * External forms let controls inside the workspace save independently without nesting forms.
+	 * Code limits now save with the main settings; the otp scope stays for existing integrations.
+	 */
 	public static function forms() {
-		foreach ( array( 'otp', 'connections' ) as $scope ) {
+		foreach ( array( 'connections' ) as $scope ) {
 			?>
 			<form id="anar-<?php echo esc_attr( $scope ); ?>-form" data-scoped-settings="<?php echo esc_attr( $scope ); ?>" action="<?php echo esc_url( admin_url( 'admin-post.php' ) ); ?>" method="post">
 				<input type="hidden" name="action" value="anar_settings_save"><input type="hidden" name="scope" value="<?php echo esc_attr( $scope ); ?>"><?php wp_nonce_field( 'anar_settings_save' ); ?>

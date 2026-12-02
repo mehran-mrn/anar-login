@@ -7,7 +7,6 @@
 
 namespace Anar\Login\Admin;
 
-use Anar\Login\Auth\GoogleAuth;
 use Anar\Login\Infrastructure\RateLimiter;
 use Anar\Login\Infrastructure\Settings;
 use Anar\Login\Integrations\WooCommerce;
@@ -106,6 +105,9 @@ final class SettingsPage {
 			$clean['two_factor'] = $previous;
 			add_settings_error( Settings::OPTION_KEY, 'anar_recovery_required', __( 'Before enabling two-step verification, open account security and confirm your saved recovery codes.', 'anar-toolkit' ) );
 		}
+		if ( ! empty( $clean['google_enabled'] ) && ! Settings::google_configured( $clean ) ) {
+			add_settings_error( Settings::OPTION_KEY, 'anar_google_incomplete', __( 'Google sign-in is on, but the button stays hidden until both the Client ID and the Client Secret are saved.', 'anar-toolkit' ), 'warning' );
+		}
 		return $clean;
 	}
 
@@ -200,50 +202,57 @@ final class SettingsPage {
 					<?php endif; ?>
 
 					<section class="anar-tab is-active" data-panel="general">
-						<?php $this->section_header( __( 'Sign-in settings', 'anar-toolkit' ), __( 'Configure sign-in, registration, and the appearance of the form.', 'anar-toolkit' ), '⚙' ); ?>
-						<?php MobileDelivery::render( $value ); ?>
-<section class="anar-card anar-otp-settings" aria-labelledby="anar-otp-title">
-	<h3 id="anar-otp-title"><?php esc_html_e( 'One-time code generation', 'anar-toolkit' ); ?></h3>
-	<div class="anar-otp-grid"><?php $this->number_field( 'otp_length', __( 'Code length', 'anar-toolkit' ), $value, 4, 8, __( 'digits', 'anar-toolkit' ), 'anar-otp-form' ); ?><?php $this->number_field( 'otp_ttl', __( 'Code lifetime', 'anar-toolkit' ), $value, 60, 600, __( 'seconds', 'anar-toolkit' ), 'anar-otp-form' ); ?><?php $this->number_field( 'resend_delay', __( 'Resend interval', 'anar-toolkit' ), $value, 30, 300, __( 'seconds', 'anar-toolkit' ), 'anar-otp-form' ); ?><?php $this->number_field( 'max_requests_hour', __( 'Hourly send limit', 'anar-toolkit' ), $value, 2, 30, __( 'requests', 'anar-toolkit' ), 'anar-otp-form' ); ?><?php $this->number_field( 'max_verify_attempts', __( 'Attempts per code', 'anar-toolkit' ), $value, 3, 10, __( 'attempts', 'anar-toolkit' ), 'anar-otp-form' ); ?></div>
-	<div class="anar-scoped-actions"><button type="submit" form="anar-otp-form" class="button button-primary"><?php esc_html_e( 'Save code settings', 'anar-toolkit' ); ?></button><span role="status" aria-live="polite" data-scoped-feedback="otp" hidden></span></div>
-</section>
-<section class="anar-card" data-verification-messages data-saved-provider="<?php echo esc_attr( $value['sms_provider'] ); ?>" aria-labelledby="anar-login-messages-title">
-	<h3 id="anar-login-messages-title"><?php esc_html_e( 'Sign-in and recovery messages', 'anar-toolkit' ); ?></h3>
-		<?php
-		foreach ( array( 'login_otp', 'two_factor', 'password_reset', 'game_phone', 'stock_verification' ) as $message_id ) {
-			MessageCenter::summary( $message_id, 'login' ); }
-		?>
-	<div class="anar-card anar-tip">
-							<span class="dashicons dashicons-smartphone" aria-hidden="true"></span>
-							<div>
-								<span class="anar-field-title"><strong><?php esc_html_e( 'Automatic code filling on Android', 'anar-toolkit' ); ?></strong><?php Help::button( __( 'Chrome on Android can fill the code with one tap when the last line of your provider template is exactly:', 'anar-toolkit' ) ); ?></span>
-								<code dir="ltr">@<?php echo esc_html( (string) wp_parse_url( home_url(), PHP_URL_HOST ) ); ?> #<var>code</var></code>
-								<?php Help::button( __( 'Put your template’s code variable after the # sign. iPhones suggest the code above the keyboard without any change.', 'anar-toolkit' ) ); ?>
+						<?php $this->section_header( __( 'Sign-in methods', 'anar-toolkit' ), __( 'Choose how customers sign in and finish each method’s setup in its own card.', 'anar-toolkit' ), '⚙' ); ?>
+						<?php SignInMethods::render( $value ); ?>
+						<section class="anar-card" data-verification-messages data-saved-provider="<?php echo esc_attr( $value['sms_provider'] ); ?>" aria-labelledby="anar-login-messages-title">
+							<h3 id="anar-login-messages-title"><?php esc_html_e( 'Sign-in and recovery messages', 'anar-toolkit' ); ?></h3>
+							<?php
+							foreach ( array( 'login_otp', 'two_factor', 'password_reset', 'game_phone', 'stock_verification' ) as $message_id ) {
+								MessageCenter::summary( $message_id, 'login' ); }
+							?>
+							<div class="anar-card anar-tip">
+								<span class="dashicons dashicons-smartphone" aria-hidden="true"></span>
+								<div>
+									<span class="anar-field-title"><strong><?php esc_html_e( 'Automatic code filling on Android', 'anar-toolkit' ); ?></strong><?php Help::button( __( 'Chrome on Android can fill the code with one tap when the last line of your provider template is exactly:', 'anar-toolkit' ) ); ?></span>
+									<code dir="ltr">@<?php echo esc_html( (string) wp_parse_url( home_url(), PHP_URL_HOST ) ); ?> #<var>code</var></code>
+									<?php Help::button( __( 'Put your template’s code variable after the # sign. iPhones suggest the code above the keyboard without any change.', 'anar-toolkit' ) ); ?>
+								</div>
+							</div>
+						</section>
+					</section>
+
+					<section class="anar-tab" data-panel="accounts" hidden>
+						<?php $this->section_header( __( 'Registration and accounts', 'anar-toolkit' ), __( 'Who can create an account, what new customers are asked and where they go after signing in.', 'anar-toolkit' ), '👤' ); ?>
+						<div class="anar-card">
+							<h3><?php esc_html_e( 'New accounts', 'anar-toolkit' ); ?></h3>
+							<?php $this->toggle( 'allow_registration', __( 'Allow new account registration', 'anar-toolkit' ), __( 'Let new users create an account after verification.', 'anar-toolkit' ), $value ); ?>
+							<div data-depends-on="anar-allow_registration">
+								<div class="anar-field-row">
+									<label for="anar-profile-step"><span class="anar-field-title"><strong><?php esc_html_e( 'Name after sign-up', 'anar-toolkit' ); ?></strong><?php Help::button( __( 'Ask new customers for their first and last name right after the code is verified, never before. Existing customers are not asked.', 'anar-toolkit' ) ); ?></span></label>
+									<select id="anar-profile-step" name="<?php echo esc_attr( Settings::OPTION_KEY ); ?>[profile_step]">
+										<option value="off" <?php selected( $value['profile_step'], 'off' ); ?>><?php esc_html_e( 'Do not ask', 'anar-toolkit' ); ?></option>
+										<option value="optional" <?php selected( $value['profile_step'], 'optional' ); ?>><?php esc_html_e( 'Ask, with a skip option', 'anar-toolkit' ); ?></option>
+										<option value="required" <?php selected( $value['profile_step'], 'required' ); ?>><?php esc_html_e( 'Ask, without skipping', 'anar-toolkit' ); ?></option>
+									</select>
+								</div>
+								<div class="anar-field-row">
+									<label for="anar-role"><span class="anar-field-title"><strong><?php esc_html_e( 'New user role', 'anar-toolkit' ); ?></strong><?php Help::button( __( 'Only Subscriber and Customer roles with basic read access are allowed. Elevated or custom roles cannot be used for public registration.', 'anar-toolkit' ) ); ?></span></label>
+									<select id="anar-role" name="<?php echo esc_attr( Settings::OPTION_KEY ); ?>[default_role]">
+										<?php foreach ( get_editable_roles() as $role => $details ) : ?>
+											<?php if ( Settings::is_assignable_role( $role ) ) : ?>
+												<option value="<?php echo esc_attr( $role ); ?>" <?php selected( $value['default_role'], $role ); ?>><?php echo esc_html( translate_user_role( $details['name'] ) ); ?></option>
+											<?php endif; ?>
+										<?php endforeach; ?>
+									</select>
+								</div>
+								<?php if ( WooCommerce::active() ) : ?>
+									<?php $this->toggle( 'wc_customer_role', __( 'Register as customers', 'anar-toolkit' ), __( 'Give new users the WooCommerce customer role instead of the general new-user role.', 'anar-toolkit' ), $value ); ?>
+								<?php endif; ?>
+								<?php $this->mrn_forms( $value ); ?>
 							</div>
 						</div>
-
-		<?php ProviderConnections::email_message( $value ); ?>
-</section><div class="anar-card">
-							<?php $this->toggle( 'allow_registration', __( 'Allow new account registration', 'anar-toolkit' ), __( 'Let new users create an account after verification.', 'anar-toolkit' ), $value ); ?>
-							<?php $this->mrn_forms( $value ); ?>
-							<div class="anar-field-row">
-								<label for="anar-profile-step"><span class="anar-field-title"><strong><?php esc_html_e( 'Name after sign-up', 'anar-toolkit' ); ?></strong><?php Help::button( __( 'Ask new customers for their first and last name right after the code is verified, never before. Existing customers are not asked.', 'anar-toolkit' ) ); ?></span></label>
-								<select id="anar-profile-step" name="<?php echo esc_attr( Settings::OPTION_KEY ); ?>[profile_step]">
-									<option value="off" <?php selected( $value['profile_step'], 'off' ); ?>><?php esc_html_e( 'Do not ask', 'anar-toolkit' ); ?></option>
-									<option value="optional" <?php selected( $value['profile_step'], 'optional' ); ?>><?php esc_html_e( 'Ask, with a skip option', 'anar-toolkit' ); ?></option>
-									<option value="required" <?php selected( $value['profile_step'], 'required' ); ?>><?php esc_html_e( 'Ask, without skipping', 'anar-toolkit' ); ?></option>
-								</select>
-							</div>
-							<div class="anar-field-row">
-								<label for="anar-role"><span class="anar-field-title"><strong><?php esc_html_e( 'New user role', 'anar-toolkit' ); ?></strong><?php Help::button( __( 'Only Subscriber and Customer roles with basic read access are allowed. Elevated or custom roles cannot be used for public registration.', 'anar-toolkit' ) ); ?></span></label>
-								<select id="anar-role" name="<?php echo esc_attr( Settings::OPTION_KEY ); ?>[default_role]">
-									<?php foreach ( get_editable_roles() as $role => $details ) : ?>
-										<?php if ( Settings::is_assignable_role( $role ) ) : ?>
-											<option value="<?php echo esc_attr( $role ); ?>" <?php selected( $value['default_role'], $role ); ?>><?php echo esc_html( translate_user_role( $details['name'] ) ); ?></option>
-										<?php endif; ?>
-									<?php endforeach; ?>
-								</select>
-							</div>
+						<div class="anar-card">
+							<h3><?php esc_html_e( 'After sign-in', 'anar-toolkit' ); ?></h3>
 							<div class="anar-field-row">
 								<label for="anar-panel-page"><span class="anar-field-title"><strong><?php esc_html_e( 'Account page', 'anar-toolkit' ); ?></strong><?php Help::button( __( 'The page that contains the [anar_account] shortcode.', 'anar-toolkit' ) ); ?></span></label>
 								<?php
@@ -277,15 +286,30 @@ final class SettingsPage {
 								<label for="anar-redirect"><span class="anar-field-title"><strong><?php esc_html_e( 'Redirect URL after sign-in', 'anar-toolkit' ); ?></strong><?php Help::button( __( 'Leave empty to use the account page or home page.', 'anar-toolkit' ) ); ?></span></label>
 								<input id="anar-redirect" type="url" name="<?php echo esc_attr( Settings::OPTION_KEY ); ?>[login_redirect]" value="<?php echo esc_attr( $value['login_redirect'] ); ?>" dir="ltr" placeholder="<?php echo esc_attr( home_url( '/' ) ); ?>">
 							</div>
-							<div class="anar-field-row">
-								<?php
-								$anar_role_lines = array();
-								foreach ( (array) $value['role_redirects'] as $anar_role => $anar_url ) {
-									$anar_role_lines[] = $anar_role . ' = ' . $anar_url;
-								}
-								?>
-								<label for="anar-role-redirects"><span class="anar-field-title"><strong><?php esc_html_e( 'Redirect by role', 'anar-toolkit' ); ?></strong><?php Help::button( __( 'Optional. One per line as role = URL, for example shop_manager = /wp-admin/. A requested return page, such as checkout, still comes first.', 'anar-toolkit' ) ); ?></span></label>
-								<textarea id="anar-role-redirects" name="<?php echo esc_attr( Settings::OPTION_KEY ); ?>[role_redirects]" rows="3" dir="ltr" placeholder="shop_manager = <?php echo esc_attr( admin_url() ); ?>"><?php echo esc_textarea( implode( "\n", $anar_role_lines ) ); ?></textarea>
+							<details class="anar-advanced" <?php echo $value['role_redirects'] ? 'open' : ''; ?>>
+								<summary><?php esc_html_e( 'Different destination for each role', 'anar-toolkit' ); ?></summary>
+								<div class="anar-field-row anar-field-row--stack">
+									<?php
+									$anar_role_lines = array();
+									foreach ( (array) $value['role_redirects'] as $anar_role => $anar_url ) {
+										$anar_role_lines[] = $anar_role . ' = ' . $anar_url;
+									}
+									?>
+									<label for="anar-role-redirects"><span class="anar-field-title"><strong><?php esc_html_e( 'Redirect by role', 'anar-toolkit' ); ?></strong><?php Help::button( __( 'Optional. One per line as role = URL, for example shop_manager = /wp-admin/. A requested return page, such as checkout, still comes first.', 'anar-toolkit' ) ); ?></span></label>
+									<textarea id="anar-role-redirects" name="<?php echo esc_attr( Settings::OPTION_KEY ); ?>[role_redirects]" rows="3" dir="ltr" placeholder="shop_manager = <?php echo esc_attr( admin_url() ); ?>"><?php echo esc_textarea( implode( "\n", $anar_role_lines ) ); ?></textarea>
+								</div>
+							</details>
+						</div>
+					</section>
+
+					<section class="anar-tab" data-panel="display" hidden>
+						<?php $this->section_header( __( 'Form and display', 'anar-toolkit' ), __( 'How the sign-in form looks and every place it appears on your site.', 'anar-toolkit' ), '◧' ); ?>
+						<div class="anar-card">
+							<div class="anar-card__title-row">
+								<h3><?php esc_html_e( 'Appearance', 'anar-toolkit' ); ?></h3>
+								<?php if ( \Anar\Login\Infrastructure\Features::enabled( 'login' ) ) : ?>
+									<button type="button" class="button" data-login-preview><?php esc_html_e( 'Preview saved form', 'anar-toolkit' ); ?></button>
+								<?php endif; ?>
 							</div>
 							<div class="anar-field-row">
 								<label for="anar-color"><span class="anar-field-title"><strong><?php esc_html_e( 'Brand color', 'anar-toolkit' ); ?></strong><?php Help::button( __( 'The primary color of the sign-in form and account dashboard.', 'anar-toolkit' ) ); ?></span></label>
@@ -314,10 +338,67 @@ final class SettingsPage {
 									</span>
 								</div>
 							</div>
+						</div>
+						<div class="anar-card">
+							<h3><?php esc_html_e( 'Where the form appears', 'anar-toolkit' ); ?></h3>
 							<?php $this->toggle( 'replace_theme_login', __( 'Replace the theme’s login', 'anar-toolkit' ), __( 'For signed-out visitors, every WooCommerce login form and the theme’s login links (header account, side panels, WoodMart dropdowns) use the passwordless form.', 'anar-toolkit' ), $value ); ?>
 							<?php $this->toggle( 'replace_wp_login', __( 'Also replace wp-login.php', 'anar-toolkit' ), __( 'Off by default. When enabled, Anar styles the WordPress login, password sign-in and recovery screens. Password sign-in remains available if code delivery fails.', 'anar-toolkit' ), $value ); ?>
 							<?php $this->toggle( 'popup_enabled', __( 'Login popup', 'anar-toolkit' ), __( 'Open the sign-in form in a popup from any link to #anar-login, such as a menu item. The form loads only when it is first opened, so page speed is unaffected.', 'anar-toolkit' ), $value ); ?>
-							<?php $this->toggle( 'popup_password_link', __( 'Password sign-in in the popup', 'anar-toolkit' ), __( 'Show a link to sign in with a password. Password recovery also appears here when SMS password recovery is enabled.', 'anar-toolkit' ), $value ); ?>
+							<div class="anar-field-nested" data-depends-on="anar-popup_enabled">
+								<?php $this->toggle( 'popup_password_link', __( 'Password sign-in in the popup', 'anar-toolkit' ), __( 'Show a link to sign in with a password. Password recovery also appears here when SMS password recovery is enabled.', 'anar-toolkit' ), $value ); ?>
+							</div>
+						</div>
+						<?php if ( WooCommerce::active() ) : ?>
+							<div class="anar-card">
+								<h3><?php esc_html_e( 'WooCommerce', 'anar-toolkit' ); ?><?php Help::button( __( 'Passwordless sign-in on My Account and checkout.', 'anar-toolkit' ) ); ?></h3>
+								<input type="hidden" name="<?php echo esc_attr( Settings::OPTION_KEY ); ?>[wc_present]" value="1">
+								<div class="anar-field-row">
+									<label for="anar-wc-account"><span class="anar-field-title"><strong><?php esc_html_e( 'My Account sign-in', 'anar-toolkit' ); ?></strong><?php Help::button( __( 'One form signs customers in and registers new ones. A “sign in with a password” link stays available.', 'anar-toolkit' ) ); ?></span></label>
+									<select id="anar-wc-account" name="<?php echo esc_attr( Settings::OPTION_KEY ); ?>[wc_account_mode]">
+										<option value="replace" <?php selected( $value['wc_account_mode'], 'replace' ); ?>><?php esc_html_e( 'Replace the WooCommerce forms', 'anar-toolkit' ); ?></option>
+										<option value="above" <?php selected( $value['wc_account_mode'], 'above' ); ?>><?php esc_html_e( 'Show above the WooCommerce forms', 'anar-toolkit' ); ?></option>
+										<option value="off" <?php selected( $value['wc_account_mode'], 'off' ); ?>><?php esc_html_e( 'Off', 'anar-toolkit' ); ?></option>
+									</select>
+								</div>
+								<?php $this->toggle( 'wc_checkout_login', __( 'Sign-in at checkout', 'anar-toolkit' ), __( 'Replace “Returning customer? Click here to login” with the code form; customers return straight to checkout. Follows the WooCommerce login reminder setting.', 'anar-toolkit' ), $value ); ?>
+								<?php $this->toggle( 'wc_sync_phone', __( 'Fill the billing phone', 'anar-toolkit' ), __( 'Copy the verified mobile number into an empty billing phone, so checkout is pre-filled.', 'anar-toolkit' ), $value ); ?>
+							</div>
+						<?php endif; ?>
+						<div class="anar-card">
+							<h3><?php esc_html_e( 'Add to pages', 'anar-toolkit' ); ?><?php Help::button( __( 'Lightweight shortcodes compatible with the Classic and Block editors.', 'anar-toolkit' ) ); ?></h3>
+							<div class="anar-shortcodes">
+								<article>
+									<span class="dashicons dashicons-unlock"></span>
+									<div><strong><?php esc_html_e( 'Login form', 'anar-toolkit' ); ?><?php Help::button( __( 'For a login page or theme modal.', 'anar-toolkit' ) ); ?></strong><code dir="ltr">[anar_login]</code></div>
+									<button type="button" class="button" data-copy="[anar_login]"><?php esc_html_e( 'Copy', 'anar-toolkit' ); ?></button>
+								</article>
+								<article>
+									<span class="dashicons dashicons-dashboard"></span>
+									<div><strong><?php esc_html_e( 'Account dashboard', 'anar-toolkit' ); ?><?php Help::button( __( 'Shows the login form to signed-out visitors.', 'anar-toolkit' ) ); ?></strong><code dir="ltr">[anar_account]</code></div>
+									<button type="button" class="button" data-copy="[anar_account]"><?php esc_html_e( 'Copy', 'anar-toolkit' ); ?></button>
+								</article>
+								<article>
+									<span class="dashicons dashicons-external"></span>
+									<div><strong><?php esc_html_e( 'Popup button', 'anar-toolkit' ); ?><?php Help::button( __( 'Opens the login popup; signed-in users go to their account. For menus, add a custom link to #anar-login.', 'anar-toolkit' ) ); ?></strong><code dir="ltr">[anar_login_button]</code></div>
+									<button type="button" class="button" data-copy="[anar_login_button]"><?php esc_html_e( 'Copy', 'anar-toolkit' ); ?></button>
+								</article>
+							</div>
+							<details class="anar-advanced anar-hooks">
+								<summary><?php esc_html_e( 'Key extension points', 'anar-toolkit' ); ?></summary>
+								<p class="description"><?php esc_html_e( 'These are WordPress hooks for developers, not shortcodes or settings. Use add_filter() to change a value and return the result, or add_action() to run custom code when an event occurs. Put this code in a custom plugin or child theme; do not edit Anar files.', 'anar-toolkit' ); ?></p>
+								<?php
+								foreach ( array(
+									'anar_login_sms_providers' => __( 'Filter: customize the provider registry. Arguments: the providers array and the Settings object. Return the updated providers array.', 'anar-toolkit' ),
+									'anar_login_allow_otp_request' => __( 'Filter: allow or reject a code request before sending. Arguments: the current decision and normalized identity. Return true to allow, false to reject, or WP_Error to explain the rejection.', 'anar-toolkit' ),
+									'anar_login_otp_message' => __( 'Filter: change the sign-in SMS text. Arguments: message text, verification code and lifetime. Return the final message; do not log or expose the code.', 'anar-toolkit' ),
+									'anar_login_redirect_url' => __( 'Filter: change the destination after sign-in. Arguments: destination URL and user ID. Return the desired URL; Anar then validates the redirect.', 'anar-toolkit' ),
+									'anar_login_user_registered' => __( 'Action: runs after Anar creates an account. Arguments: user ID, sign-in channel and identity or Google profile data. Use it for a custom registration follow-up.', 'anar-toolkit' ),
+									'anar_login_authenticated' => __( 'Action: runs after Anar signs a user in. Arguments: the WP_User object and remember-me flag. Use it for a custom post-login action; it does not change the redirect URL.', 'anar-toolkit' ),
+								) as $hook => $description ) :
+									?>
+									<span class="anar-hook"><code><?php echo esc_html( $hook ); ?></code><?php Help::button( $description ); ?></span>
+								<?php endforeach; ?>
+							</details>
 						</div>
 					</section>
 
@@ -330,30 +411,15 @@ final class SettingsPage {
 						<?php ProviderConnections::render( $value, $providers ); ?>
 					</section>
 
-					<section class="anar-tab" data-panel="google" hidden>
-						<?php $this->section_header( __( 'Google sign-in', 'anar-toolkit' ), __( 'Enable standard Google OAuth without a heavy client library.', 'anar-toolkit' ), 'G' ); ?>
-						<div class="anar-card">
-							<?php $this->toggle( 'google_enabled', __( 'Enable Google sign-in', 'anar-toolkit' ), __( 'Show the Google sign-in button on the login form.', 'anar-toolkit' ), $value ); ?>
-							<div class="anar-field-row">
-								<label for="anar-google-id"><span class="anar-field-title"><strong>Client ID</strong><?php Help::button( __( 'The OAuth 2.0 client ID from Google Cloud Console.', 'anar-toolkit' ) ); ?></span></label>
-								<input id="anar-google-id" type="text" name="<?php echo esc_attr( Settings::OPTION_KEY ); ?>[google_client_id]" value="<?php echo esc_attr( $value['google_client_id'] ); ?>" dir="ltr">
-							</div>
-							<div class="anar-field-row">
-								<label for="anar-google-secret"><span class="anar-field-title"><strong>Client Secret</strong><?php Help::button( __( 'Leave this field empty to keep the saved value.', 'anar-toolkit' ) ); ?></span></label>
-								<input id="anar-google-secret" type="password" name="<?php echo esc_attr( Settings::OPTION_KEY ); ?>[google_secret]" value="" dir="ltr" placeholder="<?php echo ! empty( $value['google_secret'] ) ? esc_attr__( 'Saved', 'anar-toolkit' ) : ''; ?>">
-							</div>
-							<div class="anar-callback">
-								<div><span class="anar-field-title"><strong>Authorized redirect URI</strong><?php Help::button( __( 'Add this exact URL to your Google OAuth settings.', 'anar-toolkit' ) ); ?></span></div>
-								<code dir="ltr"><?php echo esc_html( rest_url( 'anar-login/v1/google/callback' ) ); ?></code>
-								<button type="button" class="button" data-copy="<?php echo esc_attr( rest_url( 'anar-login/v1/google/callback' ) ); ?>"><?php esc_html_e( 'Copy', 'anar-toolkit' ); ?></button>
-							</div>
-						</div>
-					</section>
-
 					<section class="anar-tab" data-panel="security" hidden>
 						<div class="anar-recovery-callout"><span class="dashicons dashicons-shield-alt" aria-hidden="true"></span><div><h2><?php esc_html_e( 'Keep access when SMS is unavailable', 'anar-toolkit' ); ?></h2><p><?php esc_html_e( 'Set up an offline authenticator and save recovery codes before requiring two-step verification. Recovery codes also work with SMS verification.', 'anar-toolkit' ); ?></p><a class="button" href="<?php echo esc_url( add_query_arg( 'action', 'anar_security', wp_login_url() ) ); ?>"><?php esc_html_e( 'Set up my recovery access', 'anar-toolkit' ); ?></a></div></div>
 						<?php $this->section_header( __( 'Security and rate limits', 'anar-toolkit' ), __( 'Configure code lifetime and request limits for your site.', 'anar-toolkit' ), '⌾' ); ?>
+						<section class="anar-card anar-otp-settings" aria-labelledby="anar-otp-title">
+							<h3 id="anar-otp-title"><?php esc_html_e( 'One-time code generation', 'anar-toolkit' ); ?><?php Help::button( __( 'Applies to every code Anar sends: sign-in, password recovery and two-step verification.', 'anar-toolkit' ) ); ?></h3>
+							<div class="anar-otp-grid"><?php $this->number_field( 'otp_length', __( 'Code length', 'anar-toolkit' ), $value, 4, 8, __( 'digits', 'anar-toolkit' ) ); ?><?php $this->number_field( 'otp_ttl', __( 'Code lifetime', 'anar-toolkit' ), $value, 60, 600, __( 'seconds', 'anar-toolkit' ) ); ?><?php $this->number_field( 'resend_delay', __( 'Resend interval', 'anar-toolkit' ), $value, 30, 300, __( 'seconds', 'anar-toolkit' ) ); ?><?php $this->number_field( 'max_requests_hour', __( 'Hourly send limit', 'anar-toolkit' ), $value, 2, 30, __( 'requests', 'anar-toolkit' ) ); ?><?php $this->number_field( 'max_verify_attempts', __( 'Attempts per code', 'anar-toolkit' ), $value, 3, 10, __( 'attempts', 'anar-toolkit' ) ); ?></div>
+						</section>
 						<div class="anar-card">
+							<h3><?php esc_html_e( 'Account protection', 'anar-toolkit' ); ?></h3>
 							<?php if ( ! is_multisite() ) : ?>
 								<?php $this->toggle( 'passkeys_enabled', __( 'Passkey sign-in', 'anar-toolkit' ), __( 'Let customers register a passkey from account security. Passkeys require HTTPS and PHP 8.0 or later; the current sign-in methods remain available.', 'anar-toolkit' ), $value ); ?>
 							<?php endif; ?>
@@ -368,8 +434,7 @@ final class SettingsPage {
 							</div>
 						</div>
 						<div class="anar-card">
-							<div class="anar-fields-grid anar-fields-grid--security">
-							</div>
+							<h3><?php esc_html_e( 'Abuse and SMS flood protection', 'anar-toolkit' ); ?></h3>
 							<div class="anar-field-row">
 								<label for="anar-bot-challenge"><span class="anar-field-title"><strong><?php esc_html_e( 'Invisible bot check', 'anar-toolkit' ); ?></strong><?php Help::button( __( 'Before a code is sent, the browser solves a short puzzle in the background, with no image or click. Adaptive mode asks only when one address requests repeatedly or the whole site sees an unusual volume, so SMS floods stop costing you money.', 'anar-toolkit' ) ); ?></span></label>
 								<select id="anar-bot-challenge" name="<?php echo esc_attr( Settings::OPTION_KEY ); ?>[bot_challenge]">
@@ -395,6 +460,9 @@ final class SettingsPage {
 									<?php endforeach; ?>
 								</select>
 							</div>
+						</div>
+						<div class="anar-card">
+							<h3><?php esc_html_e( 'Maintenance', 'anar-toolkit' ); ?></h3>
 							<?php $this->toggle( 'debug_log', __( 'Technical error log', 'anar-toolkit' ), __( 'Log only error codes and channel names; OTPs and confidential data are never logged.', 'anar-toolkit' ), $value ); ?>
 							<?php $this->toggle( 'delete_data', __( 'Clean up when uninstalling', 'anar-toolkit' ), __( 'A full uninstall removes the code table and plugin metadata. Deactivation keeps the data.', 'anar-toolkit' ), $value ); ?>
 						</div>
@@ -402,62 +470,6 @@ final class SettingsPage {
 							<article><span>✓</span><div><span class="anar-field-title"><strong><?php esc_html_e( 'Hashed code storage', 'anar-toolkit' ); ?></strong><?php Help::button( __( 'Raw OTPs are never stored in the database.', 'anar-toolkit' ) ); ?></span></div></article>
 							<article><span>✓</span><div><span class="anar-field-title"><strong><?php esc_html_e( 'Single use', 'anar-toolkit' ); ?></strong><?php Help::button( __( 'A code is invalidated atomically after its first successful verification.', 'anar-toolkit' ) ); ?></span></div></article>
 							<article><span>✓</span><div><span class="anar-field-title"><strong><?php esc_html_e( 'Enumeration protection', 'anar-toolkit' ); ?></strong><?php Help::button( __( 'Request responses do not reveal whether an account exists.', 'anar-toolkit' ) ); ?></span></div></article>
-						</div>
-					</section>
-
-					<?php if ( WooCommerce::active() ) : ?>
-						<section class="anar-tab" data-panel="woocommerce" hidden>
-							<?php $this->section_header( __( 'WooCommerce', 'anar-toolkit' ), __( 'Passwordless sign-in on My Account and checkout.', 'anar-toolkit' ), '🛒' ); ?>
-							<input type="hidden" name="<?php echo esc_attr( Settings::OPTION_KEY ); ?>[wc_present]" value="1">
-							<div class="anar-card">
-								<div class="anar-field-row">
-									<label for="anar-wc-account"><span class="anar-field-title"><strong><?php esc_html_e( 'My Account sign-in', 'anar-toolkit' ); ?></strong><?php Help::button( __( 'One form signs customers in and registers new ones. A “sign in with a password” link stays available.', 'anar-toolkit' ) ); ?></span></label>
-									<select id="anar-wc-account" name="<?php echo esc_attr( Settings::OPTION_KEY ); ?>[wc_account_mode]">
-										<option value="replace" <?php selected( $value['wc_account_mode'], 'replace' ); ?>><?php esc_html_e( 'Replace the WooCommerce forms', 'anar-toolkit' ); ?></option>
-										<option value="above" <?php selected( $value['wc_account_mode'], 'above' ); ?>><?php esc_html_e( 'Show above the WooCommerce forms', 'anar-toolkit' ); ?></option>
-										<option value="off" <?php selected( $value['wc_account_mode'], 'off' ); ?>><?php esc_html_e( 'Off', 'anar-toolkit' ); ?></option>
-									</select>
-								</div>
-								<?php $this->toggle( 'wc_checkout_login', __( 'Sign-in at checkout', 'anar-toolkit' ), __( 'Replace “Returning customer? Click here to login” with the code form; customers return straight to checkout. Follows the WooCommerce login reminder setting.', 'anar-toolkit' ), $value ); ?>
-								<?php $this->toggle( 'wc_sync_phone', __( 'Fill the billing phone', 'anar-toolkit' ), __( 'Copy the verified mobile number into an empty billing phone, so checkout is pre-filled.', 'anar-toolkit' ), $value ); ?>
-								<?php $this->toggle( 'wc_customer_role', __( 'Register as customers', 'anar-toolkit' ), __( 'Give new users the WooCommerce customer role instead of the general new-user role.', 'anar-toolkit' ), $value ); ?>
-							</div>
-						</section>
-					<?php endif; ?>
-
-					<section class="anar-tab" data-panel="install" hidden>
-						<?php $this->section_header( __( 'Use on your site', 'anar-toolkit' ), __( 'Lightweight shortcodes compatible with the Classic and Block editors.', 'anar-toolkit' ), '‹/›' ); ?>
-						<div class="anar-shortcodes">
-							<article>
-								<span class="dashicons dashicons-unlock"></span>
-								<div><strong><?php esc_html_e( 'Login form', 'anar-toolkit' ); ?><?php Help::button( __( 'For a login page or theme modal.', 'anar-toolkit' ) ); ?></strong><code dir="ltr">[anar_login]</code></div>
-								<button type="button" class="button" data-copy="[anar_login]"><?php esc_html_e( 'Copy', 'anar-toolkit' ); ?></button>
-							</article>
-							<article>
-								<span class="dashicons dashicons-dashboard"></span>
-								<div><strong><?php esc_html_e( 'Account dashboard', 'anar-toolkit' ); ?><?php Help::button( __( 'Shows the login form to signed-out visitors.', 'anar-toolkit' ) ); ?></strong><code dir="ltr">[anar_account]</code></div>
-								<button type="button" class="button" data-copy="[anar_account]"><?php esc_html_e( 'Copy', 'anar-toolkit' ); ?></button>
-							</article>
-							<article>
-								<span class="dashicons dashicons-external"></span>
-								<div><strong><?php esc_html_e( 'Popup button', 'anar-toolkit' ); ?><?php Help::button( __( 'Opens the login popup; signed-in users go to their account. For menus, add a custom link to #anar-login.', 'anar-toolkit' ) ); ?></strong><code dir="ltr">[anar_login_button]</code></div>
-								<button type="button" class="button" data-copy="[anar_login_button]"><?php esc_html_e( 'Copy', 'anar-toolkit' ); ?></button>
-							</article>
-						</div>
-						<div class="anar-hooks">
-							<h3><?php esc_html_e( 'Key extension points', 'anar-toolkit' ); ?><?php Help::button( __( 'These are WordPress hooks for developers, not shortcodes or settings. Use add_filter() to change a value and return the result, or add_action() to run custom code when an event occurs. Put this code in a custom plugin or child theme; do not edit Anar files.', 'anar-toolkit' ) ); ?></h3>
-							<?php
-							foreach ( array(
-								'anar_login_sms_providers' => __( 'Filter: customize the provider registry. Arguments: the providers array and the Settings object. Return the updated providers array.', 'anar-toolkit' ),
-								'anar_login_allow_otp_request' => __( 'Filter: allow or reject a code request before sending. Arguments: the current decision and normalized identity. Return true to allow, false to reject, or WP_Error to explain the rejection.', 'anar-toolkit' ),
-								'anar_login_otp_message' => __( 'Filter: change the sign-in SMS text. Arguments: message text, verification code and lifetime. Return the final message; do not log or expose the code.', 'anar-toolkit' ),
-								'anar_login_redirect_url' => __( 'Filter: change the destination after sign-in. Arguments: destination URL and user ID. Return the desired URL; Anar then validates the redirect.', 'anar-toolkit' ),
-								'anar_login_user_registered' => __( 'Action: runs after Anar creates an account. Arguments: user ID, sign-in channel and identity or Google profile data. Use it for a custom registration follow-up.', 'anar-toolkit' ),
-								'anar_login_authenticated' => __( 'Action: runs after Anar signs a user in. Arguments: the WP_User object and remember-me flag. Use it for a custom post-login action; it does not change the redirect URL.', 'anar-toolkit' ),
-							) as $hook => $description ) :
-								?>
-								<span class="anar-hook"><code><?php echo esc_html( $hook ); ?></code><?php Help::button( $description ); ?></span>
-							<?php endforeach; ?>
 						</div>
 					</section>
 
@@ -528,7 +540,7 @@ final class SettingsPage {
 
 	private function section_header( $title, $description, $icon ) {
 		?>
-		<header class="anar-section-head"><span><?php echo esc_html( $icon ); ?></span><div><h2><?php echo esc_html( $title ); ?></h2></div><?php Help::button( $description ); ?></header>
+		<header class="anar-section-head"><span aria-hidden="true"><?php echo esc_html( $icon ); ?></span><div><h2><?php echo esc_html( $title ); ?></h2><p><?php echo esc_html( $description ); ?></p></div></header>
 		<?php
 	}
 

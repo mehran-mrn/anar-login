@@ -1,5 +1,8 @@
 msgid ""
-msgstr "Project-Id-Version: Anar Toolkit 1.15.4\nLanguage: fa_IR\nMIME-Version: 1.0\nContent-Type: text/plain; charset=UTF-8\nContent-Transfer-Encoding: 8bit\nPlural-Forms: nplurals=2; plural=(n > 1);\nX-Domain: anar-toolkit\n"
+msgstr "Project-Id-Version: Anar Toolkit 1.16.0\nLanguage: fa_IR\nMIME-Version: 1.0\nContent-Type: text/plain; charset=UTF-8\nContent-Transfer-Encoding: 8bit\nPlural-Forms: nplurals=2; plural=(n > 1);\nX-Domain: anar-toolkit\n"
+
+msgid "%1$d of %2$d steps complete"
+msgstr "%1$d از %2$d مرحله کامل شده"
 
 msgid "%1$d paid orders. A gift at every %2$d orders."
 msgstr "%1$d سفارش پرداخت‌شده؛ یک هدیه پس از هر %2$d سفارش."
@@ -76,6 +79,12 @@ msgstr "کد جدید ارسال شد."
 msgid "A new recommendation for your next visit."
 msgstr "پیشنهادی تازه برای بازدید بعدی شما."
 
+msgid "A one-time code is sent to the email address."
+msgstr "یک کد یک‌بارمصرف به نشانی ایمیل ارسال می‌شود."
+
+msgid "A one-time code is sent to the mobile number."
+msgstr "یک کد یک‌بارمصرف به شماره موبایل ارسال می‌شود."
+
 msgid "A provider acceptance response does not confirm receipt on the phone. Check the received code before enabling the form for customers."
 msgstr "پذیرش درخواست توسط پنل، دریافت پیام روی گوشی را تأیید نمی‌کند. پیش از فعال‌کردن فرم برای مشتریان، دریافت کد را بررسی کنید."
 
@@ -114,6 +123,9 @@ msgstr "توکن API"
 
 msgid "Abandoned carts"
 msgstr "سبدهای رهاشده"
+
+msgid "Abuse and SMS flood protection"
+msgstr "محافظت در برابر سوءاستفاده و ارسال انبوه پیامک"
 
 msgid "Accent"
 msgstr "برجسته"
@@ -156,6 +168,9 @@ msgstr "صفحه پنل کاربری"
 
 msgid "Account plan"
 msgstr "طرح پنل"
+
+msgid "Account protection"
+msgstr "محافظت از حساب"
 
 msgid "Account recovery codes replaced"
 msgstr "کدهای بازیابی حساب جایگزین شدند"
@@ -229,6 +244,9 @@ msgstr "افزودن کلید عبور"
 msgid "Add one value for each variable in the template, in the same order as in your SMS panel."
 msgstr "به ازای هر متغیر الگو یک مقدار اضافه کنید. ترتیب مقادیر باید با ترتیب متغیرها در الگوی پنل پیامک یکسان باشد."
 
+msgid "Add this address as an authorized redirect URI:"
+msgstr "این نشانی را به‌عنوان Authorized redirect URI اضافه کنید:"
+
 msgid "Add this exact URL to your Google OAuth settings."
 msgstr "این آدرس را دقیقاً در تنظیمات OAuth گوگل ثبت کنید."
 
@@ -277,8 +295,14 @@ msgstr "پس از ذخیرهٔ ترتیب ارسال، فرم ورود را با
 msgid "After saving, test sign-in with your own mobile number. If SMS and Bale are both enabled, check that both receive the same code and that it works only once. Test an email address separately if Email is enabled."
 msgstr "پس از ذخیره، ورود را با شماره خودتان آزمایش کنید. اگر پیامک و بله فعال‌اند، یکسان بودن کد دریافتی در هر دو و یک‌بارمصرف بودن آن را بررسی کنید. در صورت فعال بودن ایمیل، ورود با ایمیل را هم جداگانه آزمایش کنید."
 
+msgid "After sign-in"
+msgstr "پس از ورود"
+
 msgid "Alert threshold"
 msgstr "حد نمایش هشدار"
+
+msgid "All SMS features share the provider chosen in Service providers."
+msgstr "همه قابلیت‌های پیامکی از سرویس‌دهنده‌ای استفاده می‌کنند که در بخش سرویس‌دهنده‌ها انتخاب شده است."
 
 msgid "All categories"
 msgstr "همهٔ دسته‌ها"
@@ -412,8 +436,14 @@ msgstr "پاسخ‌های پیشنهادی؛ هر پاسخ در یک خط"
 msgid "Any panel with a web API"
 msgstr "هر پنلی که وب‌سرویس دارد"
 
+msgid "Appearance"
+msgstr "ظاهر"
+
 msgid "Appearance preview"
 msgstr "پیش‌نمایش رنگ‌بندی"
+
+msgid "Applies to every code Anar sends: sign-in, password recovery and two-step verification."
+msgstr "برای همه کدهایی که انار می‌فرستد اعمال می‌شود: ورود، بازیابی رمز عبور و تأیید دومرحله‌ای."
 
 msgid "Apply"
 msgstr "اعمال"
@@ -532,8 +562,14 @@ msgstr "بله و پیامک هم‌زمان"
 msgid "Bale authentication failed."
 msgstr "احراز هویت پنل بله انجام نشد."
 
+msgid "Bale connected"
+msgstr "بله متصل است"
+
 msgid "Bale connection"
 msgstr "اتصال بله"
+
+msgid "Bale connection settings"
+msgstr "تنظیمات اتصال بله"
 
 msgid "Bale could not deliver the verification code."
 msgstr "بله نتوانست کد تأیید را ارسال کند."
@@ -694,8 +730,14 @@ msgstr "احتمال دریافت جایزه (درصد)"
 msgid "Change"
 msgstr "تغییر"
 
+msgid "Change SMS provider"
+msgstr "تغییر سرویس پیامک"
+
 msgid "Change details"
 msgstr "ویرایش مشخصات"
+
+msgid "Change methods"
+msgstr "تغییر روش‌ها"
 
 msgid "Change provider"
 msgstr "تغییر سرویس‌دهنده"
@@ -820,6 +862,9 @@ msgstr "در سرویس‌دهنده‌ها یک سرویس پیامکی انت�
 msgid "Choose and save the default provider for verification messages. Then edit the messages below to set their delivery method and content."
 msgstr "سرویس‌دهندهٔ پیش‌فرض پیامک‌های تأیید را انتخاب و ذخیره کنید. سپس روش ارسال و محتوای هر پیام را از فهرست زیر تنظیم کنید."
 
+msgid "Choose at least one code method: SMS, Email or Bale. Google is shown as an extra button."
+msgstr "دست‌کم یک روش کددار انتخاب کنید: پیامک، ایمیل یا بله. گوگل به‌صورت یک دکمه اضافه نمایش داده می‌شود."
+
 msgid "Choose at least one sign-in method."
 msgstr "حداقل یک روش ورود را انتخاب کنید."
 
@@ -828,6 +873,9 @@ msgstr "روش‌های دریافت کد ورود را انتخاب کنید."
 
 msgid "Choose how customers sign in"
 msgstr "روش ورود مشتریان را انتخاب کنید"
+
+msgid "Choose how customers sign in and finish each method’s setup in its own card."
+msgstr "روش ورود مشتریان را انتخاب کنید و تنظیمات هر روش را در کارت خودش کامل کنید."
 
 msgid "Choose image"
 msgstr "انتخاب تصویر"
@@ -849,6 +897,9 @@ msgstr "برای هر پیام یکی از این دو روش ارسال را ا
 
 msgid "Choose separate limits to let a customer play each game once a day. Existing installations keep their shared limit until you change this setting. Attempts already used today still count."
 msgstr "برای اینکه مشتری بتواند روزانه یک بار در هر بازی شرکت کند، سهمیهٔ مستقل را انتخاب کنید. تنظیم قبلی تا زمان تغییر شما حفظ می‌شود. نوبت‌های استفاده‌شدهٔ امروز همچنان محاسبه می‌شوند."
+
+msgid "Choose sign-in methods"
+msgstr "انتخاب روش‌های ورود"
 
 msgid "Choose the SMS provider here, complete both connection forms below and save settings. Then use Edit message to enter the approved SMS template and test sign-in."
 msgstr "پنل پیامکی را اینجا انتخاب کنید، اطلاعات اتصال هر دو سرویس را در پایین تکمیل و تنظیمات را ذخیره کنید. سپس با «ویرایش پیام»، الگوی تأییدشدهٔ پیامک را وارد و ورود را آزمایش کنید."
@@ -876,6 +927,9 @@ msgstr "حدود ۴۰ درصد پوشش را پاک کنید تا نتیجه ن�
 
 msgid "Client ID"
 msgstr "شناسه مشتری بله"
+
+msgid "Client ID and secret saved"
+msgstr "Client ID و Secret ذخیره شده"
 
 msgid "Client secret"
 msgstr "رمز اتصال بله"
@@ -924,6 +978,9 @@ msgstr "ابزارهای فروشگاه"
 
 msgid "Compatible MRN Forms required"
 msgstr "نیاز به نسخهٔ سازگار MRN Forms"
+
+msgid "Complete"
+msgstr "کامل"
 
 msgid "Complete a real sign-in from a private browser window using each enabled method. For SMS and Bale together, check both receive the same code and that it works only once. Test email separately, and test Google if you enabled it."
 msgstr "در پنجرهٔ خصوصی مرورگر، با هر روش فعال یک ورود واقعی انجام دهید. اگر پیامک و بله هم‌زمان فعال‌اند، دریافت کد یکسان در هر دو و یک‌بارمصرف‌بودن آن را بررسی کنید. ایمیل و در صورت فعال‌بودن، ورود گوگل را جداگانه امتحان کنید."
@@ -1036,8 +1093,17 @@ msgstr "بازدید تأییدشده بازیابی:"
 msgid "Conflicts and changed records are held for review. Anar never merges accounts or chooses an owner for a shared number."
 msgstr "شماره‌های دارای تداخل یا اطلاعات تغییرکرده برای بررسی کنار گذاشته می‌شوند. انار حساب‌ها را ادغام نمی‌کند و برای شماره مشترک، مالک انتخاب نمی‌کند."
 
+msgid "Connect Bale"
+msgstr "اتصال بله"
+
+msgid "Connect an SMS provider"
+msgstr "اتصال سرویس پیامک"
+
 msgid "Connect and save your provider"
 msgstr "اتصال پنل و ذخیرهٔ تنظیمات"
+
+msgid "Connect each method"
+msgstr "اتصال هر روش"
 
 msgid "Connect the selected service"
 msgstr "سرویس انتخاب‌شده را متصل کنید"
@@ -1050,6 +1116,9 @@ msgstr "اطلاعات اتصال سرویس پیامکی را در این بخ�
 
 msgid "Connected and verified"
 msgstr "متصل و تأییدشده"
+
+msgid "Connected: %s"
+msgstr "متصل: %s"
 
 msgid "Connection and message"
 msgstr "اتصال و پیام"
@@ -1336,6 +1405,9 @@ msgstr "طراحی و توسعه توسط مهران مرندی"
 msgid "Detected on this request: %s"
 msgstr "شناسایی‌شده در همین درخواست: %s"
 
+msgid "Different destination for each role"
+msgstr "مقصد جداگانه برای هر نقش"
+
 msgid "Digits mobile numbers were found."
 msgstr "اطلاعات دیجیتس شناسایی شد."
 
@@ -1426,6 +1498,9 @@ msgstr "ویرایش پیام"
 msgid "Edit sign-in message"
 msgstr "ویرایش پیامک کد ورود"
 
+msgid "Edit the sign-in SMS"
+msgstr "ویرایش پیامک ورود"
+
 msgid "Edit the sign-in message"
 msgstr "ویرایش پیام ورود"
 
@@ -1510,6 +1585,9 @@ msgstr "فعال"
 msgid "Enabled successfully."
 msgstr "فعال شد."
 
+msgid "Enabled: %s"
+msgstr "فعال: %s"
+
 msgid "Enabling…"
 msgstr "در حال فعال‌کردن…"
 
@@ -1545,6 +1623,9 @@ msgstr "برای هر تنظیم، عددی در محدودهٔ مشخص‌شد�
 
 msgid "Enter a valid schedule."
 msgstr "زمان‌بندی معتبری وارد کنید."
+
+msgid "Enter both the Client ID and the Client Secret to enable the Google sign-in switch, then save your settings."
+msgstr "برای فعال شدن کلید ورود با گوگل، شناسه کلاینت و کلید محرمانه را وارد کنید؛ سپس تنظیمات را ذخیره کنید."
 
 msgid "Enter each variable name exactly as it appears in the SMS panel, then enter a value or a variable from the list above."
 msgstr "نام هر متغیر را دقیقاً مطابق الگو در پنل پیامک وارد کنید. در کادر روبه‌رو، یکی از متغیرهای بالا یا یک مقدار ثابت بگذارید."
@@ -1641,6 +1722,9 @@ msgstr "رویداد"
 
 msgid "Every code request"
 msgstr "برای هر درخواست کد"
+
+msgid "Every enabled method has the connection it needs."
+msgstr "همه روش‌های فعال، اتصال لازم را دارند."
 
 msgid "Every message has a story."
 msgstr "جزئیات هر پیام را ببینید."
@@ -1795,6 +1879,9 @@ msgstr "سبز و طلایی"
 msgid "Forgot your password? Reset it by SMS"
 msgstr "رمز عبور را فراموش کرده‌اید؟ با پیامک بازنشانی کنید"
 
+msgid "Form and display"
+msgstr "فرم و نمایش"
+
 msgid "Form fields"
 msgstr "فیلدهای فرم"
 
@@ -1891,6 +1978,9 @@ msgstr "رفتن به حساب کاربری"
 msgid "Good things are better shared."
 msgstr "خوبی‌ها با اشتراک‌گذاری بیشتر می‌شوند."
 
+msgid "Google"
+msgstr "گوگل"
+
 msgid "Google account"
 msgstr "حساب گوگل"
 
@@ -1899,6 +1989,9 @@ msgstr "ورود با حساب گوگل"
 
 msgid "Google sign-in is not enabled."
 msgstr "ورود با گوگل فعال نیست."
+
+msgid "Google sign-in is on, but the button stays hidden until both the Client ID and the Client Secret are saved."
+msgstr "ورود با گوگل روشن است، اما تا Client ID و Client Secret هر دو ذخیره نشوند، دکمه آن نمایش داده نمی‌شود."
 
 msgid "Google sign-in was cancelled."
 msgstr "ورود با گوگل لغو شد."
@@ -1945,11 +2038,17 @@ msgstr "سقف ارسال ساعتی"
 msgid "Hours use the WordPress site timezone. Action Scheduler is used when available; WP-Cron is the fallback. Execution depends on the site scheduler and may be delayed. Retention cleanup runs daily."
 msgstr "ساعت‌ها مطابق منطقه زمانی وردپرس هستند. در صورت وجود، Action Scheduler استفاده می‌شود و در غیر این صورت WP-Cron کارها را اجرا می‌کند. اجرا به زمان‌بند سایت وابسته است و ممکن است تأخیر داشته باشد. پاک‌سازی اطلاعات روزانه انجام می‌شود."
 
+msgid "How customers sign in"
+msgstr "روش ورود مشتریان"
+
 msgid "How daily attempts are counted"
 msgstr "روش محاسبهٔ سهمیهٔ روزانه"
 
 msgid "How should sign-in methods work?"
 msgstr "روش‌های ورود چگونه استفاده شوند؟"
+
+msgid "How the sign-in form looks and every place it appears on your site."
+msgstr "ظاهر فرم ورود و همه جاهایی که در سایت نمایش داده می‌شود."
 
 msgid "How to capture carts"
 msgstr "روش ثبت سبدها"
@@ -2031,6 +2130,9 @@ msgstr "سفارش‌های پرداخت‌شدهٔ ووکامرس در دسته
 
 msgid "Import up to 1,000 phone numbers at a time."
 msgstr "هر بار حداکثر ۱۰۰۰ شمارهٔ همراه درون‌ریزی کنید."
+
+msgid "In Google Cloud Console, create an OAuth client of type “Web application”."
+msgstr "در Google Cloud Console یک OAuth client از نوع «Web application» بسازید."
 
 msgid "In Sign-in settings, choose SMS, Email and/or Bale under Sign-in methods, then use Save settings. SMS and Bale use the entered mobile number; Email uses the entered email address. Google sign-in has its own settings section."
 msgstr "در «تنظیمات ورود»، از بخش «روش‌های ورود» پیامک، ایمیل یا بله را انتخاب کنید و «ذخیرهٔ تنظیمات» را بزنید. پیامک و بله از شمارهٔ موبایل و ایمیل از نشانی ایمیل واردشده استفاده می‌کنند. ورود با گوگل تنظیمات جداگانه دارد."
@@ -2241,6 +2343,9 @@ msgstr "MRN Forms در دسترس است"
 
 msgid "MRNWP privacy"
 msgstr "حریم خصوصی MRNWP"
+
+msgid "Maintenance"
+msgstr "نگهداری"
 
 msgid "Make it work your way."
 msgstr "فروشگاه را به شیوهٔ خودتان اداره کنید."
@@ -2476,11 +2581,26 @@ msgstr "پنل ملی‌پیامک ندارید؟"
 msgid "Need review"
 msgstr "نیازمند بررسی"
 
+msgid "Needs a Client ID and secret"
+msgstr "نیاز به Client ID و Secret"
+
+msgid "Needs an SMS provider connection"
+msgstr "نیاز به اتصال سرویس پیامک"
+
+msgid "Needs attention"
+msgstr "نیاز به رسیدگی"
+
 msgid "Needs configuration"
 msgstr "نیازمند تنظیم"
 
 msgid "Needs investigation"
 msgstr "نیازمند بررسی"
+
+msgid "Needs the Bale connection"
+msgstr "نیاز به اتصال بله"
+
+msgid "New accounts"
+msgstr "حساب‌های جدید"
 
 msgid "New customers"
 msgstr "مشتریان جدید"
@@ -2517,6 +2637,9 @@ msgstr "پیش‌بینی خرید بعدی"
 
 msgid "No"
 msgstr "خیر"
+
+msgid "No SMS message is needed for the enabled methods."
+msgstr "روش‌های فعال به پیامک نیازی ندارند."
 
 msgid "No SMS provider selected"
 msgstr "سرویس‌دهندهٔ پیامک انتخاب نشده"
@@ -2638,6 +2761,9 @@ msgstr "هر پارامتر در یک خط به شکل name=value، یا یک ش
 msgid "One shared limit for all games"
 msgstr "سهمیهٔ مشترک بین همهٔ بازی‌ها"
 
+msgid "One-click “Continue with Google” button under the form."
+msgstr "دکمه یک‌کلیکی «ادامه با گوگل» زیر فرم."
+
 msgid "One-time code"
 msgstr "کد یک‌بارمصرف"
 
@@ -2677,6 +2803,9 @@ msgstr "فقط وقتی کد الگو خالی باشد استفاده می‌ش
 msgid "Open"
 msgstr "باز"
 
+msgid "Open Google Cloud Console"
+msgstr "باز کردن Google Cloud Console"
+
 msgid "Open SMS connection"
 msgstr "تنظیمات اتصال پیامک"
 
@@ -2703,6 +2832,15 @@ msgstr "تنظیمات محل نمایش"
 
 msgid "Open email settings"
 msgstr "تنظیمات ایمیل"
+
+msgid "Open form and display"
+msgstr "رفتن به فرم و نمایش"
+
+msgid "Open service providers"
+msgstr "رفتن به سرویس‌دهنده‌ها"
+
+msgid "Open sign-in methods"
+msgstr "رفتن به روش‌های ورود"
 
 msgid "Open sign-in settings"
 msgstr "تنظیمات ورود"
@@ -2881,6 +3019,9 @@ msgstr "ورود بدون رمز در حساب کاربری و صفحهٔ تسو
 msgid "Passwordless sign-in that is simple for users and secure for you"
 msgstr "ورود یک‌بارمصرف، ساده برای کاربر و مطمئن برای شما"
 
+msgid "Paste the Client ID and Client Secret here, then save."
+msgstr "Client ID و Client Secret را اینجا وارد کنید و ذخیره کنید."
+
 msgid "Paste up to 1,000 mobile numbers, one per line. CSV rows are supported with the phone in the first column. Duplicates are merged and stopped numbers remain stopped. Importing never launches a bulk campaign; preview and confirm it separately."
 msgstr "حداکثر ۱۰۰۰ شمارهٔ همراه، هر شماره در یک خط بچسبانید. سطر CSV با شماره در ستون اول نیز پذیرفته می‌شود. موارد تکراری ادغام می‌شوند و شماره‌های لغوشده لغو می‌مانند. درون‌ریزی، کمپینی اجرا نمی‌کند؛ پیش‌نمایش و تأیید ارسال جداگانه است."
 
@@ -3009,6 +3150,9 @@ msgstr "پیش‌بینی، هدایا و تجربهٔ مشتری"
 
 msgid "Prepare a bulk campaign"
 msgstr "آماده‌سازی ارسال گروهی"
+
+msgid "Prepare the sign-in message"
+msgstr "آماده‌سازی پیام ورود"
 
 msgid "Preparing your result…"
 msgstr "نتیجهٔ بازی در حال آماده شدن است…"
@@ -3144,6 +3288,9 @@ msgstr "در صف اعمال تغییر…"
 
 msgid "Quick links to the messages of your active features."
 msgstr "دسترسی سریع به تنظیمات پیامک قابلیت‌های فعال شما."
+
+msgid "Quick start"
+msgstr "شروع سریع"
 
 msgid "Quiz options, one per line"
 msgstr "گزینه‌های مسابقه، هر گزینه در یک خط"
@@ -3307,6 +3454,9 @@ msgstr "ثبت‌نام در ملی‌پیامک"
 msgid "Register with SMS.ir (referral link)"
 msgstr "ثبت‌نام در SMS.ir (پیوند ارجاع)"
 
+msgid "Registration and accounts"
+msgstr "ثبت‌نام و حساب‌ها"
+
 msgid "Registration could not be confirmed. Check with Meli Payamak before submitting again."
 msgstr "وضعیت ثبت‌نام تأیید نشد. پیش از ثبت دوباره، وضعیت درخواست را با ملی‌پیامک بررسی کنید."
 
@@ -3450,6 +3600,9 @@ msgstr "پیامک"
 
 msgid "SMS and Bale send the same code to the entered mobile number. Email sends a code only to the email address entered by the customer."
 msgstr "پیامک و بله همان کد را به شماره موبایل واردشده می‌فرستند. ایمیل فقط به آدرسی ارسال می‌شود که مشتری وارد کرده است."
+
+msgid "SMS and Bale send the same code to the entered mobile number. Email sends a code only to the email address entered by the customer. Google adds a separate button and needs no code."
+msgstr "پیامک و بله یک کد یکسان را به شماره موبایل واردشده می‌فرستند. ایمیل فقط به نشانی ایمیلی که مشتری وارد کرده کد می‌فرستد. گوگل یک دکمه جداگانه اضافه می‌کند و به کد نیازی ندارد."
 
 msgid "SMS codes per hour"
 msgstr "کد پیامکی در ساعت"
@@ -3739,6 +3892,9 @@ msgstr "ارسال پیامک آزمایشی"
 msgid "Send a test from the message editor, then sign in from a private browser window using your own contact. Test sending uses your provider credit."
 msgstr "از ویرایشگر پیام یک ارسال آزمایشی انجام دهید، سپس در پنجرهٔ خصوصی مرورگر با شماره یا ایمیل خود وارد شوید. ارسال آزمایشی از اعتبار پنل پیامکی مصرف می‌کند."
 
+msgid "Send a test to your own phone, then sign in from a private window with each enabled method. A provider acceptance does not confirm receipt on the phone."
+msgstr "یک پیام آزمایشی به شماره خودتان بفرستید، سپس در یک پنجره خصوصی با هر روش فعال وارد شوید. پذیرش درخواست توسط سرویس‌دهنده به معنای رسیدن پیام به گوشی نیست."
+
 msgid "Send code to the new number"
 msgstr "ارسال کد به شمارهٔ جدید"
 
@@ -3904,11 +4060,17 @@ msgstr "نمایش نشانی ارسال"
 msgid "Show the Google sign-in button on the login form."
 msgstr "دکمه ورود گوگل در فرم ورود نمایش داده شود."
 
+msgid "Show the form on your site"
+msgstr "نمایش فرم در سایت"
+
 msgid "Shown after the customer wins and the coupon has been created. The coupon code is displayed separately below this message."
 msgstr "این پیام پس از برنده شدن مشتری و ایجاد کد تخفیف نمایش داده می‌شود. خود کد تخفیف جداگانه زیر پیام قرار می‌گیرد."
 
 msgid "Shown at the top of the sign-in form. The site logo falls back to the site icon, then to a lock icon."
 msgstr "بالای فرم ورود نمایش داده می‌شود. اگر لوگوی سایت تنظیم نشده باشد، آیکون سایت و در نبود آن، آیکون قفل نمایش داده می‌شود."
+
+msgid "Shown in: %s"
+msgstr "نمایش در: %s"
 
 msgid "Shown when the attempt ends without a coupon. For example: No gift this time. We look forward to seeing you again tomorrow."
 msgstr "این پیام زمانی نمایش داده می‌شود که نوبت بازی بدون دریافت جایزه پایان یابد. برای مثال: «این بار جایزه‌ای نصیبتان نشد. فردا هم منتظر شما هستیم.»"
@@ -4183,6 +4345,9 @@ msgstr "این نمونه بر اساس متن مرجع شما ساخته می�
 msgid "Template providers only use {code}; this message is available to developers and text-message providers."
 msgstr "درگاه‌های الگویی فقط از مقدار {code} استفاده می‌کنند؛ این متن برای توسعه‌دهندگان و درگاه‌های متنی آماده است."
 
+msgid "Test a real sign-in"
+msgstr "آزمایش یک ورود واقعی"
+
 msgid "Test accepted by the provider. Check the recipient phone."
 msgstr "پنل، ارسال آزمایشی را پذیرفت. دریافت پیام را روی گوشی بررسی کنید."
 
@@ -4221,6 +4386,9 @@ msgstr "ایمیل حساب گوگل تأیید نشده است."
 
 msgid "The Google account information is incomplete."
 msgstr "اطلاعات حساب گوگل کامل نیست."
+
+msgid "The Google button stays hidden on your site until both the Client ID and the Client Secret are saved."
+msgstr "تا Client ID و Client Secret هر دو ذخیره نشوند، دکمه گوگل در سایت نمایش داده نمی‌شود."
 
 msgid "The Google sign-in request is invalid or has expired."
 msgstr "درخواست ورود گوگل معتبر نیست یا منقضی شده است."
@@ -4290,6 +4458,9 @@ msgstr "درگاه سفارشی از متن پیام استفاده می‌کن�
 
 msgid "The email could not be sent. Please check the site email settings."
 msgstr "ارسال ایمیل ناموفق بود. تنظیمات ایمیل سایت را بررسی کنید."
+
+msgid "The form is not placed anywhere yet. Replace the theme login, enable the popup or add a shortcode to a page."
+msgstr "فرم هنوز در جایی قرار نگرفته است. ورود قالب را جایگزین کنید، پاپ‌آپ را فعال کنید یا شورت‌کد را در یک صفحه بگذارید."
 
 msgid "The game discount is no longer valid for this order. Recheck the coupon before payment."
 msgstr "تخفیف بازی برای این سفارش معتبر نیست. لطفاً پیش از پرداخت، کد تخفیف را دوباره بررسی کنید."
@@ -4390,6 +4561,9 @@ msgstr "درخواست نامعتبر است."
 msgid "The right words, at the right time."
 msgstr "پیام مناسب، در زمان مناسب."
 
+msgid "The same mobile code is delivered in the Bale messenger."
+msgstr "همان کد موبایل در پیام‌رسان بله تحویل داده می‌شود."
+
 msgid "The saved cart could not be restored. Your previous cart has been kept."
 msgstr "بازیابی سبد انجام نشد. سبد قبلی شما حفظ شد."
 
@@ -4404,6 +4578,9 @@ msgstr "درگاه پیامک انتخاب‌شده در دسترس نیست."
 
 msgid "The selected commerce SMS provider is unavailable."
 msgstr "سرویس پیامکی منتخب فروشگاه در دسترس نیست."
+
+msgid "The sign-in SMS is configured."
+msgstr "پیامک ورود تنظیم شده است."
 
 msgid "The sign-in request address has changed."
 msgstr "نشانی درخواست ورود تغییر کرده است."
@@ -4437,6 +4614,9 @@ msgstr "مهلت مرحلهٔ تأیید تمام شد. لطفاً دوباره 
 
 msgid "The wheel shows possible prizes. Segment size does not indicate the chance of winning."
 msgstr "بخش‌های گردونه، نتیجه‌های ممکن را نشان می‌دهند. اندازهٔ هر بخش بیانگر احتمال برد آن نیست."
+
+msgid "Theme login"
+msgstr "ورود قالب"
 
 msgid "These are WordPress hooks for developers, not shortcodes or settings. Use add_filter() to change a value and return the result, or add_action() to run custom code when an event occurs. Put this code in a custom plugin or child theme; do not edit Anar files."
 msgstr "این‌ها هوک‌های وردپرس برای توسعه‌دهنده هستند؛ شورت‌کد یا تنظیم قابل‌فعال‌سازی نیستند. با add_filter() یک مقدار را تغییر دهید و نتیجه را برگردانید، یا با add_action() هنگام رخ‌دادن یک رویداد کد سفارشی اجرا کنید. کد را در افزونهٔ سفارشی یا قالب فرزند بنویسید و فایل‌های انار را ویرایش نکنید."
@@ -4660,6 +4840,9 @@ msgstr "راهنمای عیب‌یابی و گزارش پشتیبانی"
 msgid "Turn a lucky card"
 msgstr "کارت شانس"
 
+msgid "Turn on the methods you want. Each method shows what it still needs; open its card to finish the setup."
+msgstr "روش‌های دلخواه را روشن کنید. هر روش نشان می‌دهد چه چیزی کم دارد؛ کارت آن را باز کنید و تنظیمات را کامل کنید."
+
 msgid "Turning a feature off keeps its settings and stored records."
 msgstr "با غیرفعال‌سازی، تنظیمات و سوابق حفظ می‌شوند."
 
@@ -4777,6 +4960,9 @@ msgstr "با پیام ورود ذخیره‌شده ارسال می‌شود و �
 msgid "Uses the sign-in template"
 msgstr "از الگوی ورود استفاده می‌کند"
 
+msgid "Uses the site email service"
+msgstr "از سرویس ایمیل سایت استفاده می‌کند"
+
 msgid "VIP customers"
 msgstr "مشتریان ویژه"
 
@@ -4879,8 +5065,14 @@ msgstr "با فعال شدن یادآوری خرید، حالت خودکار ش�
 msgid "Where should the mobile code be sent first?"
 msgstr "کد موبایل ابتدا از کجا ارسال شود؟"
 
+msgid "Where the form appears"
+msgstr "محل نمایش فرم"
+
 msgid "Where this connection is used"
 msgstr "کاربردهای این سرویس‌دهنده"
+
+msgid "Who can create an account, what new customers are asked and where they go after signing in."
+msgstr "چه کسی می‌تواند حساب بسازد، از مشتری جدید چه پرسیده شود و پس از ورود به کجا برود."
 
 msgid "Winning chance and single-reward fallback"
 msgstr "احتمال برد و جایزهٔ ثابت"
@@ -4902,6 +5094,9 @@ msgstr "بدون هدیه"
 
 msgid "WooCommerce"
 msgstr "ووکامرس"
+
+msgid "WooCommerce My Account"
+msgstr "حساب کاربری ووکامرس"
 
 msgid "WordPress export and erasure tools can locate reminders by the optional saved email. For a phone-only request, verify the requester first and remove that number here. This removes local reminder data and queue entries, not WooCommerce orders or records already held by the SMS provider."
 msgstr "ابزارهای برون‌بری و حذف اطلاعات وردپرس با ایمیل اختیاری ثبت‌شده، یادآوری‌ها را پیدا می‌کنند. برای درخواست مبتنی بر شماره، ابتدا هویت درخواست‌کننده را بررسی و سپس شماره را اینجا حذف کنید. داده‌های محلی یادآوری و صف حذف می‌شوند؛ سفارش‌های ووکامرس و سوابق ذخیره‌شده در پنل پیامکی باقی می‌مانند."
@@ -5064,6 +5259,9 @@ msgstr "اعتبار درخواست تأیید نشد. صفحه را تازه ک
 
 msgid "Your review"
 msgstr "دیدگاه شما"
+
+msgid "Your saved sign-in setup at a glance. Each step opens the place that completes it."
+msgstr "وضعیت تنظیمات ذخیره‌شده ورود در یک نگاه. هر مرحله شما را به جایی می‌برد که آن را کامل می‌کند."
 
 msgid "Your saved values remain in their usual sections. Return to this guide at any time. Test the new form before replacing your current sign-in page."
 msgstr "تنظیمات در بخش‌های همیشگی خود باقی می‌مانند و هر زمان می‌توانید به راهنما برگردید. پیش از جایگزینی صفحهٔ ورود فعلی، فرم جدید را آزمایش کنید."

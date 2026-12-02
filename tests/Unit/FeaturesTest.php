@@ -25,7 +25,7 @@ final class FeaturesTest extends TestCase {
 
 	public function test_disabled_sign_in_hides_its_settings_but_keeps_shared_connections() {
 		$tabs = Features::settings_tabs();
-		foreach ( array( 'general', 'security', 'google', 'setup', 'install', 'woocommerce', 'sending' ) as $tab ) {
+		foreach ( array( 'general', 'security', 'accounts', 'display', 'setup', 'sending' ) as $tab ) {
 			$this->assertNotContains( $tab, $tabs );
 		}
 		foreach ( array( 'features', 'messages', 'sms', 'test' ) as $tab ) {
@@ -41,7 +41,7 @@ final class FeaturesTest extends TestCase {
 			$tabs = Features::settings_tabs();
 			$this->assertContains( 'general', $tabs );
 			$this->assertContains( 'security', $tabs );
-			foreach ( array( 'google', 'setup', 'install', 'woocommerce' ) as $tab ) {
+			foreach ( array( 'accounts', 'display', 'setup' ) as $tab ) {
 				$this->assertNotContains( $tab, $tabs );
 			}
 		}
@@ -49,7 +49,7 @@ final class FeaturesTest extends TestCase {
 
 	public function test_enabling_sign_in_restores_its_settings() {
 		$GLOBALS['anar_test_options'][ Features::OPTION ]['login'] = 1;
-		foreach ( array( 'general', 'security', 'google', 'setup', 'install' ) as $tab ) {
+		foreach ( array( 'general', 'security', 'accounts', 'display', 'setup' ) as $tab ) {
 			$this->assertContains( $tab, Features::settings_tabs() );
 		}
 	}

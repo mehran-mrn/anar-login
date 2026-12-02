@@ -119,10 +119,8 @@ final class Features {
 			$tabs[] = 'security';
 		}
 		if ( $flags['login'] ) {
-			$tabs = array_merge( $tabs, array( 'google', 'setup', 'install' ) );
-			if ( class_exists( 'WooCommerce' ) ) {
-				$tabs[] = 'woocommerce';
-			}
+			// Google lives in sign-in methods; shortcodes and WooCommerce placement in form and display.
+			$tabs = array_merge( $tabs, array( 'setup', 'accounts', 'display' ) );
 		}
 		if ( self::queue_needed() && class_exists( 'WooCommerce' ) ) {
 			$tabs[] = 'sending';

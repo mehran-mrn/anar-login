@@ -35,7 +35,7 @@ try {
 			ob_start();
 			Workspace::navigation( $settings );
 			$html = ob_get_clean();
-			foreach ( array( 'general', 'security', 'google', 'setup', 'install', 'woocommerce', 'sending' ) as $section_key ) {
+			foreach ( array( 'general', 'security', 'accounts', 'display', 'setup', 'sending' ) as $section_key ) {
 				$visible = in_array( $section_key, Features::settings_tabs(), true );
 				$needle = $settings ? 'data-tab="' . $section_key . '"' : 'section=' . $section_key;
 				$assert( ( strpos( $html, $needle ) !== false ) === $visible, $active . ': incorrect settings link ' . $section_key );

@@ -133,11 +133,13 @@ SSL verification remains enabled for every provider. Fix the server CA chain rat
 
 ## Google sign-in
 
-Create an OAuth 2.0 **Web application** in Google Cloud Console, add the callback URL shown in the Google sign-in settings tab to the authorized redirect URIs, then enter the client ID and secret. The callback has this form:
+Create an OAuth 2.0 **Web application** in Google Cloud Console, add the callback URL shown in the Google card in Sign-in methods to the authorized redirect URIs, then enter the client ID and secret. The callback has this form:
 
 ```text
 https://example.com/wp-json/anar-login/v1/google/callback
 ```
+
+The Google card and credential fields stay visible in administration. Enter both credentials to enable its activation switch, then save. A blank secret field preserves the saved secret. The visitor button appears only when Google is enabled and configured.
 
 The flow uses Authorization Code, validates `state` with a secure cookie and transient, and accepts only verified Google email addresses.
 

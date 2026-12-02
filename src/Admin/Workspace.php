@@ -30,10 +30,10 @@ final class Workspace {
 		$user_tools = DigitsNotice::needed();
 		$groups = array(
 			__( 'Features', 'anar-toolkit' ) => array( 'features' => __( 'Features', 'anar-toolkit' ) ),
-			__( 'Sign-in and accounts', 'anar-toolkit' ) => array( 'general' => __( 'Sign-in settings', 'anar-toolkit' ), 'security' => __( 'Security', 'anar-toolkit' ), 'google' => __( 'Google sign-in', 'anar-toolkit' ), 'setup' => __( 'Sign-in setup guide', 'anar-toolkit' ), 'install' => __( 'Add to pages', 'anar-toolkit' ) ),
+			__( 'Sign-in and accounts', 'anar-toolkit' ) => array( 'setup' => __( 'Quick start', 'anar-toolkit' ), 'general' => __( 'Sign-in methods', 'anar-toolkit' ), 'accounts' => __( 'Registration and accounts', 'anar-toolkit' ), 'display' => __( 'Form and display', 'anar-toolkit' ), 'security' => __( 'Security', 'anar-toolkit' ) ),
 			__( 'Store and marketing', 'anar-toolkit' ) => array(),
 			__( 'Messages and sending report', 'anar-toolkit' ) => array( 'messages' => __( 'Messages and templates', 'anar-toolkit' ) ),
-			__( 'Shared settings', 'anar-toolkit' ) => array( 'test' => __( 'Test and troubleshoot', 'anar-toolkit' ), 'sms' => __( 'Service providers', 'anar-toolkit' ), 'sending' => __( 'Campaign sending rules', 'anar-toolkit' ), 'woocommerce' => __( 'WooCommerce', 'anar-toolkit' ) ),
+			__( 'Shared settings', 'anar-toolkit' ) => array( 'test' => __( 'Test and troubleshoot', 'anar-toolkit' ), 'sms' => __( 'Service providers', 'anar-toolkit' ), 'sending' => __( 'Campaign sending rules', 'anar-toolkit' ) ),
 		);
 		foreach ( $groups as $heading => $items ) {
 			$items = array_intersect_key( $items, $settings_tabs );

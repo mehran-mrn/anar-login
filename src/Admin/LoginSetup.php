@@ -13,62 +13,120 @@ use Anar\Login\Infrastructure\Settings;
 defined( 'ABSPATH' ) || exit;
 
 final class LoginSetup {
-	public static function render( array $value ) {
-		$steps = array( __( 'Sign-in method', 'anar-toolkit' ), __( 'Connection and message', 'anar-toolkit' ), __( 'Test sign-in', 'anar-toolkit' ), __( 'Display on the site', 'anar-toolkit' ) );
-		$icons = array( 'admin-users', 'admin-links', 'shield-alt', 'layout' );
+	/**
+	 * Saved-state checklist: each step says whether it is done and links to the one place that finishes it.
+	 *
+	 * @param array<string,mixed> $value Settings.
+	 * @return array<int,array<string,mixed>>
+	 */
+	public static function steps( array $value ) {
 		$methods = $value['login_methods'];
+		$status = SignInMethods::status( $value );
+		$labels = SignInMethods::labels();
+		$enabled = array_intersect_key( $labels, array_flip( $methods ) );
+		if ( ! empty( $value['google_enabled'] ) ) {
+			$enabled['google'] = $labels['google'];
+		}
+		$missing = array();
+		foreach ( array_keys( $enabled ) as $key ) {
+			if ( ! $status[ $key ]['ready'] ) {
+				$missing[ $key ] = $status[ $key ]['status'];
+			}
+		}
+		$first_missing = (string) key( $missing );
+		$connect_action = array( 'general', __( 'Open sign-in methods', 'anar-toolkit' ), '' );
+		if ( 'sms' === $first_missing || 'bale' === $first_missing ) {
+			$connect_action = array( 'sms', __( 'Open service providers', 'anar-toolkit' ), 'sms' === $first_missing ? 'sms' : 'messengers' );
+		}
+		$message_errors = in_array( 'sms', $methods, true ) ? \Anar\Login\Messaging\MessageSettings::errors( 'login_otp', \Anar\Login\Messaging\MessageSettings::get( 'login_otp' ) ) : array();
+		$places = array();
+		if ( ! empty( $value['replace_theme_login'] ) ) {
+			$places[] = __( 'Theme login', 'anar-toolkit' );
+		}
+		if ( ! empty( $value['replace_wp_login'] ) ) {
+			$places[] = 'wp-login.php';
+		}
+		if ( ! empty( $value['popup_enabled'] ) ) {
+			$places[] = __( 'Login popup', 'anar-toolkit' );
+		}
+		if ( \Anar\Login\Integrations\WooCommerce::active() && 'off' !== $value['wc_account_mode'] ) {
+			$places[] = __( 'WooCommerce My Account', 'anar-toolkit' );
+		}
+		$list = function_exists( 'wp_sprintf_l' ) ? wp_sprintf_l( '%l', array_values( $enabled ) ) : implode( ', ', $enabled );
+		return array(
+			array(
+				'done'   => true,
+				'title'  => __( 'Choose sign-in methods', 'anar-toolkit' ),
+				/* translators: %s: List of enabled sign-in methods. */
+				'detail' => sprintf( __( 'Enabled: %s', 'anar-toolkit' ), $list ),
+				'action' => array( 'general', __( 'Change methods', 'anar-toolkit' ), '' ),
+			),
+			array(
+				'done'   => ! $missing,
+				'title'  => __( 'Connect each method', 'anar-toolkit' ),
+				'detail' => $missing ? implode( ' · ', $missing ) : __( 'Every enabled method has the connection it needs.', 'anar-toolkit' ),
+				'action' => $connect_action,
+			),
+			array(
+				'done'   => ! $message_errors,
+				'title'  => __( 'Prepare the sign-in message', 'anar-toolkit' ),
+				'detail' => in_array( 'sms', $methods, true ) ? ( $message_errors ? implode( ' ', array_unique( $message_errors ) ) : __( 'The sign-in SMS is configured.', 'anar-toolkit' ) ) : __( 'No SMS message is needed for the enabled methods.', 'anar-toolkit' ),
+				'action' => in_array( 'sms', $methods, true ) ? array( 'message', __( 'Edit the sign-in SMS', 'anar-toolkit' ), '' ) : null,
+			),
+			array(
+				'done'   => null,
+				'title'  => __( 'Test a real sign-in', 'anar-toolkit' ),
+				'detail' => __( 'Send a test to your own phone, then sign in from a private window with each enabled method. A provider acceptance does not confirm receipt on the phone.', 'anar-toolkit' ),
+				'action' => array( 'test', __( 'Open test center', 'anar-toolkit' ), '' ),
+			),
+			array(
+				'done'   => (bool) $places,
+				'title'  => __( 'Show the form on your site', 'anar-toolkit' ),
+				/* translators: %s: List of places that show the sign-in form. */
+				'detail' => $places ? sprintf( __( 'Shown in: %s', 'anar-toolkit' ), implode( ' · ', $places ) ) : __( 'The form is not placed anywhere yet. Replace the theme login, enable the popup or add a shortcode to a page.', 'anar-toolkit' ),
+				'action' => array( 'display', __( 'Open form and display', 'anar-toolkit' ), '' ),
+			),
+		);
+	}
+
+	public static function render( array $value ) {
+		$steps = self::steps( $value );
+		$required = array_filter(
+			$steps,
+			static function ( $step ) {
+				return null !== $step['done'];
+			}
+		);
+		$done = count( array_filter( array_column( $required, 'done' ) ) );
 		?>
 		<div data-login-setup>
-			<header class="anar-section-head"><div><h2><?php esc_html_e( 'Sign-in setup guide', 'anar-toolkit' ); ?></h2><p><?php esc_html_e( 'Use the existing settings in four steps. This guide does not change your live sign-in form.', 'anar-toolkit' ); ?></p></div><?php Help::button( __( 'Your saved values remain in their usual sections. Return to this guide at any time. Test the new form before replacing your current sign-in page.', 'anar-toolkit' ) ); ?></header>
-			<ol class="anar-setup-steps" aria-label="<?php esc_attr_e( 'Setup steps', 'anar-toolkit' ); ?>">
-			<?php foreach ( $steps as $index => $label ) : ?>
-				<li><button type="button" class="button" data-setup-go="<?php echo (int) $index; ?>" <?php echo 0 === $index ? 'aria-current="step"' : ''; ?>><span class="anar-setup-icon" aria-hidden="true"><span class="dashicons dashicons-<?php echo esc_attr( $icons[ $index ] ); ?>"></span></span><span class="anar-setup-number" aria-hidden="true"><?php echo (int) $index + 1; ?></span><strong><?php echo esc_html( $label ); ?></strong></button></li>
-			<?php endforeach; ?>
+			<header class="anar-section-head"><span class="dashicons dashicons-flag" aria-hidden="true"></span><div><h2><?php esc_html_e( 'Quick start', 'anar-toolkit' ); ?></h2><p><?php esc_html_e( 'Your saved sign-in setup at a glance. Each step opens the place that completes it.', 'anar-toolkit' ); ?></p></div></header>
+			<div class="anar-setup-progress" role="status">
+				<?php /* translators: 1: Completed steps, 2: Total steps. */ ?>
+				<strong><?php echo esc_html( sprintf( __( '%1$d of %2$d steps complete', 'anar-toolkit' ), $done, count( $required ) ) ); ?></strong>
+				<progress max="<?php echo esc_attr( (string) count( $required ) ); ?>" value="<?php echo esc_attr( (string) $done ); ?>"></progress>
+			</div>
+			<ol class="anar-checklist">
+				<?php foreach ( $steps as $index => $step ) : ?>
+					<?php $state = null === $step['done'] ? 'is-info' : ( $step['done'] ? 'is-done' : 'is-todo' ); ?>
+					<li class="anar-checklist__item <?php echo esc_attr( $state ); ?>">
+						<span class="anar-checklist__mark" aria-hidden="true"><?php echo esc_html( null === $step['done'] ? (string) ( $index + 1 ) : ( $step['done'] ? '✓' : '!' ) ); ?></span>
+						<div class="anar-checklist__text">
+							<strong><?php echo esc_html( $step['title'] ); ?></strong>
+							<span class="screen-reader-text"><?php echo esc_html( null === $step['done'] ? __( 'Recommended', 'anar-toolkit' ) : ( $step['done'] ? __( 'Complete', 'anar-toolkit' ) : __( 'Needs attention', 'anar-toolkit' ) ) ); ?></span>
+							<small><?php echo esc_html( $step['detail'] ); ?></small>
+						</div>
+						<?php if ( $step['action'] ) : ?>
+							<?php if ( 'message' === $step['action'][0] ) : ?>
+								<a class="button" data-message-open href="<?php echo esc_url( MessageCenter::url( 'login_otp', 'login' ) ); ?>"><?php echo esc_html( $step['action'][1] ); ?></a>
+							<?php else : ?>
+								<button type="button" class="button <?php echo false === $step['done'] ? 'button-primary' : ''; ?>" data-setup-target="<?php echo esc_attr( $step['action'][0] ); ?>" <?php echo $step['action'][2] ? 'data-setup-category="' . esc_attr( $step['action'][2] ) . '"' : ''; ?>><?php echo esc_html( $step['action'][1] ); ?></button>
+							<?php endif; ?>
+						<?php endif; ?>
+					</li>
+				<?php endforeach; ?>
 			</ol>
-			<div class="anar-card" data-setup-step="0">
-				<h3 tabindex="-1"><?php esc_html_e( 'Choose how customers sign in', 'anar-toolkit' ); ?></h3>
-				<p><?php esc_html_e( 'In Sign-in settings, choose SMS, Email and/or Bale under Sign-in methods, then use Save settings. SMS and Bale use the entered mobile number; Email uses the entered email address. Google sign-in has its own settings section.', 'anar-toolkit' ); ?></p>
-				<button type="button" class="button" data-setup-target="general"><?php esc_html_e( 'Open sign-in settings', 'anar-toolkit' ); ?></button>
-				<button type="button" class="button" data-setup-target="google"><?php esc_html_e( 'Google sign-in', 'anar-toolkit' ); ?></button>
-			</div>
-			<div class="anar-card" data-setup-step="1" hidden>
-				<h3 tabindex="-1"><?php esc_html_e( 'Connect the selected service', 'anar-toolkit' ); ?></h3>
-				<?php if ( in_array( 'sms', $methods, true ) ) : ?>
-					<p><?php esc_html_e( 'Open Service providers → SMS providers, choose one panel, enter its credentials and use Save connection settings. Check connection checks the account without sending a message. All Anar SMS features use this saved provider.', 'anar-toolkit' ); ?></p>
-					<button type="button" class="button" data-setup-target="sms" data-setup-category="sms"><?php esc_html_e( 'Open SMS connection', 'anar-toolkit' ); ?></button>
-				<?php endif; ?>
-				<?php if ( in_array( 'bale', $methods, true ) ) : ?>
-					<p><?php esc_html_e( 'For Bale, open the Messengers category in Service providers, complete the Bale connection and save. Bale sends verification codes without an SMS message template.', 'anar-toolkit' ); ?></p>
-					<button type="button" class="button" data-setup-target="sms" data-setup-category="messengers"><?php esc_html_e( 'Messengers', 'anar-toolkit' ); ?></button>
-				<?php endif; ?>
-				<?php if ( in_array( 'email', $methods, true ) ) : ?>
-					<p><?php esc_html_e( 'Email uses the site mail service (wp_mail or your SMTP plugin). Edit the email subject and message in Sign-in settings, then save the settings.', 'anar-toolkit' ); ?></p>
-					<button type="button" class="button" data-setup-target="general"><?php esc_html_e( 'Open email settings', 'anar-toolkit' ); ?></button>
-				<?php endif; ?>
-				<p><?php esc_html_e( 'In Sign-in settings, save code length and limits with Save code settings. Edit the sign-in message in Sign-in and recovery messages and save it in its editor. Connection, code and message settings have separate save buttons.', 'anar-toolkit' ); ?></p>
-				<button type="button" class="button" data-setup-target="general"><?php esc_html_e( 'Open sign-in settings', 'anar-toolkit' ); ?></button>
-			</div>
-			<div class="anar-card" data-setup-step="2" hidden>
-				<h3 tabindex="-1"><?php esc_html_e( 'Check delivery and complete a test sign-in', 'anar-toolkit' ); ?></h3>
-				<?php if ( in_array( 'sms', $methods, true ) ) : ?>
-					<p><?php esc_html_e( 'Open Test and troubleshoot. Check the saved configuration first, then explicitly send an SMS test to your own number. Unsaved provider or message changes must be saved before testing. This test sends SMS only; it does not test Bale or email.', 'anar-toolkit' ); ?></p>
-					<button type="button" class="button button-primary" data-setup-target="test"><?php esc_html_e( 'Open test center', 'anar-toolkit' ); ?></button>
-				<?php endif; ?>
-				<p><?php esc_html_e( 'Complete a real sign-in from a private browser window using each enabled method. For SMS and Bale together, check both receive the same code and that it works only once. Test email separately, and test Google if you enabled it.', 'anar-toolkit' ); ?></p>
-				<p><?php esc_html_e( 'A provider acceptance response does not confirm receipt on the phone. Check the received code before enabling the form for customers.', 'anar-toolkit' ); ?></p>
-			</div>
-			<div class="anar-card" data-setup-step="3" hidden>
-				<h3 tabindex="-1"><?php esc_html_e( 'Preview the form and choose where it appears', 'anar-toolkit' ); ?></h3>
-				<p><?php esc_html_e( 'The preview shows the saved form without sending codes or signing anyone in.', 'anar-toolkit' ); ?></p>
-				<button type="button" class="button" data-login-preview><?php esc_html_e( 'Preview saved form', 'anar-toolkit' ); ?></button>
-				<button type="button" class="button" data-setup-target="install"><?php esc_html_e( 'Open display options', 'anar-toolkit' ); ?></button>
-				<?php if ( \Anar\Login\Integrations\WooCommerce::active() ) : ?>
-					<button type="button" class="button" data-setup-target="woocommerce"><?php esc_html_e( 'WooCommerce', 'anar-toolkit' ); ?></button>
-				<?php endif; ?>
-				<p><?php esc_html_e( 'Use Add to pages to copy a shortcode into a page or block. For store account and checkout forms, use the WooCommerce section. Save appearance and display changes with Save settings before opening the preview.', 'anar-toolkit' ); ?></p>
-				<?php Help::button( __( 'Use the existing shortcode, popup or WooCommerce integration. Changing where the form appears does not change its verification rules. Save appearance changes before previewing.', 'anar-toolkit' ) ); ?>
-			</div>
-			<div class="anar-setup-actions"><button type="button" class="button" data-setup-prev disabled><?php esc_html_e( 'Previous step', 'anar-toolkit' ); ?></button><button type="button" class="button button-primary" data-setup-next><?php esc_html_e( 'Next step', 'anar-toolkit' ); ?></button></div>
+			<div class="anar-setup-actions"><button type="button" class="button" data-login-preview><?php esc_html_e( 'Preview saved form', 'anar-toolkit' ); ?></button></div>
 		</div>
 		<?php
 	}

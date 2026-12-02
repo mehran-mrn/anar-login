@@ -171,7 +171,7 @@ final class Shortcodes {
 					<button class="anar-resend" type="button" disabled><span><?php esc_html_e( 'Resend code', 'anar-toolkit' ); ?></span> <time class="anar-resend__timer" aria-hidden="true"></time></button>
 				</form>
 
-				<?php if ( $this->settings->get( 'google_enabled', 0 ) ) : ?>
+				<?php if ( $this->settings->google_ready() ) : ?>
 					<div class="anar-divider"><span><?php esc_html_e( 'or', 'anar-toolkit' ); ?></span></div>
 					<a class="anar-btn anar-btn--google" href="<?php echo esc_url( rest_url( 'anar-login/v1/google/start' ) ); ?>">
 						<svg viewBox="0 0 24 24" aria-hidden="true"><path fill="#4285F4" d="M21.6 12.2c0-.7-.1-1.5-.2-2.2H12v4.3h5.4a4.6 4.6 0 0 1-2 3v2.8h3.3c1.9-1.8 2.9-4.4 2.9-7.9Z"/><path fill="#34A853" d="M12 22c2.7 0 5-.9 6.7-2.4l-3.3-2.8c-.9.6-2.1 1-3.4 1-2.6 0-4.9-1.8-5.7-4.2H2.9v2.8A10 10 0 0 0 12 22Z"/><path fill="#FBBC05" d="M6.3 13.6A6 6 0 0 1 6 12c0-.6.1-1.1.3-1.6V7.6H2.9A10 10 0 0 0 2 12c0 1.6.4 3 1 4.4l3.3-2.8Z"/><path fill="#EA4335" d="M12 6.2c1.5 0 2.8.5 3.9 1.5l2.9-2.9A9.8 9.8 0 0 0 12 2a10 10 0 0 0-9.1 5.6l3.4 2.8C7.1 8 9.4 6.2 12 6.2Z"/></svg>
