@@ -17,7 +17,15 @@
 	};
 	window.addEventListener('resize', revealActiveTab);
 
+	// Sections merged in 1.16: old bookmarks and links open the section that now holds their settings.
+	const aliases = { google: ['general', 'anar-method-google'], install: ['display', ''], woocommerce: ['display', ''] };
+	const resolve = (name) => (aliases[name] ? aliases[name][0] : name);
+	const reveal = (id) => {
+		const target = id && document.getElementById(id);
+		if (target) window.requestAnimationFrame(() => target.scrollIntoView({ block: 'center' }));
+	};
 	const showTab = (name) => {
+		name = resolve(name);
 		const available = [...root.querySelectorAll('.anar-admin__nav [data-tab]')];
 		if (!available.some(button => button.dataset.tab === name)) name = 'features';
 		const connection = root.querySelector('.anar-connection-form');
@@ -43,6 +51,7 @@
 		return name;
 	};
 	const navigateTab = (name) => {
+		name = resolve(name);
 		const button = [...root.querySelectorAll('.anar-admin__nav [data-tab]')].find(item => item.dataset.tab === name);
 		if (button && ![...root.querySelectorAll('[data-panel]')].some(panel => panel.dataset.panel === name)) {
 			const address = new URL(window.location.href);
@@ -68,37 +77,24 @@
 	} catch (error) {
 		savedTab = '';
 	}
-	const requestedTab = new URL(window.location.href).searchParams.get('section');
-	if (requestedTab && root.querySelector(`[data-panel="${requestedTab}"]`)) showTab(requestedTab);
-	else if (savedTab && root.querySelector(`[data-panel="${savedTab}"]`)) showTab(savedTab);
+	const rawRequest = new URL(window.location.href).searchParams.get('section');
+	const requestedTab = rawRequest ? resolve(rawRequest) : '';
+	if (requestedTab && root.querySelector(`[data-panel="${requestedTab}"]`)) {
+		showTab(requestedTab);
+		if (aliases[rawRequest]) reveal(aliases[rawRequest][1]);
+	} else if (savedTab && root.querySelector(`[data-panel="${resolve(savedTab)}"]`)) showTab(savedTab);
 	else { const first = root.querySelector('[data-tab].is-active') || root.querySelector('[data-tab]'); if (first) showTab(first.dataset.tab); }
 
 	root.querySelectorAll('[data-setup-target]').forEach((button) => {
 		button.addEventListener('click', () => {
-			navigateTab(button.dataset.setupTarget);
+			const target = button.dataset.setupTarget;
+			navigateTab(target);
 			if (button.dataset.setupCategory) showCategory(button.dataset.setupCategory);
-			const title = root.querySelector(`[data-panel="${button.dataset.setupTarget}"] h2`);
+			const title = root.querySelector(`[data-panel="${resolve(target)}"] h2`);
 			if (title) { title.tabIndex = -1; title.focus(); }
+			if (aliases[target]) reveal(aliases[target][1]);
 		});
 	});
-	const setup = root.querySelector('[data-login-setup]');
-	if (setup) {
-		let step = 0;
-		const showStep = (index) => {
-			step = Math.max(0, Math.min(3, index));
-			setup.querySelectorAll('[data-setup-step]').forEach((panel) => { panel.hidden = Number(panel.dataset.setupStep) !== step; });
-			setup.querySelectorAll('[data-setup-go]').forEach((button) => {
-				if (Number(button.dataset.setupGo) === step) button.setAttribute('aria-current', 'step');
-				else button.removeAttribute('aria-current');
-			});
-			setup.querySelector('[data-setup-prev]').disabled = step === 0;
-			setup.querySelector('[data-setup-next]').disabled = step === 3;
-			setup.querySelector(`[data-setup-step="${step}"] h3`).focus();
-		};
-		setup.querySelectorAll('[data-setup-go]').forEach((button) => button.addEventListener('click', () => showStep(Number(button.dataset.setupGo))));
-		setup.querySelector('[data-setup-prev]').addEventListener('click', () => showStep(step - 1));
-		setup.querySelector('[data-setup-next]').addEventListener('click', () => showStep(step + 1));
-	}
 	const preview = root.querySelector('[data-login-preview-dialog]');
 	if (preview) {
 		let trigger;
@@ -138,19 +134,43 @@
 	}
 
 
+	// Each method card opens its own settings when switched on; at least one code method is required.
 	const methods = root.querySelector('[data-login-methods]');
 	const syncMethods = () => {
 		if (!methods) return;
-		const enabled = [...methods.querySelectorAll('input[type="checkbox"]:checked')].map(input => input.value);
-		const boxes = methods.querySelectorAll('input[type="checkbox"]');
-		boxes[0].setCustomValidity(enabled.length ? '' : methods.querySelector('[data-login-methods-required]').textContent);
-		methods.querySelector('[data-login-methods-required]').hidden = enabled.length > 0;
-		methods.querySelectorAll('[data-login-bale]').forEach(el => { el.hidden = !enabled.includes('bale'); });
-		root.querySelectorAll('[data-login-email]').forEach(el => { el.hidden = !enabled.includes('email'); });
+		const codes = [...methods.querySelectorAll('[data-code-method]')];
+		const required = methods.querySelector('[data-login-methods-required]');
+		const none = methods.hidden ? false : !codes.some(input => input.checked);
+		codes[0].setCustomValidity(none ? required.textContent : '');
+		required.hidden = !none;
+		const google = methods.querySelector('[data-method="google"]');
+		if (google) {
+			const id = google.querySelector('#anar-google-id');
+			const secret = google.querySelector('#anar-google-secret');
+			const complete = !!id.value.trim() && (!!secret.value || secret.dataset.savedValue === '1');
+			const toggle = google.querySelector('.anar-method__head input');
+			toggle.disabled = !complete;
+			if (!complete) toggle.checked = false;
+			google.querySelector('[data-google-incomplete]').hidden = complete;
+		}
+		methods.querySelectorAll('[data-method]').forEach(card => {
+			const on = card.querySelector('.anar-method__head input').checked;
+			card.classList.toggle('is-on', on);
+			card.querySelector('.anar-method__body').hidden = card.dataset.method !== 'google' && !on;
+		});
 	};
 	methods?.addEventListener('change', syncMethods);
-	root.querySelectorAll('[name="anar_login_settings[sms_provider]"]').forEach(input => input.addEventListener('change', syncMethods));
+	methods?.addEventListener('input', syncMethods);
 	syncMethods();
+
+	// Settings that only matter when their parent switch is on stay visible but recede; they still save.
+	root.querySelectorAll('[data-depends-on]').forEach(group => {
+		const parent = document.getElementById(group.dataset.dependsOn);
+		if (!parent) return;
+		const sync = () => { group.classList.toggle('is-inactive', !parent.checked); };
+		parent.addEventListener('change', sync);
+		sync();
+	});
 
 	const showCategory = name => {
 		root.querySelectorAll('[data-connection-group]').forEach(el => { el.hidden = el.dataset.connectionGroup !== name; });

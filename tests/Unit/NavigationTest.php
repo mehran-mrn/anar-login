@@ -33,7 +33,7 @@ final class NavigationTest extends TestCase {
 	public function test_disabled_settings_are_absent_in_both_navigation_modes() {
 		foreach ( array( true, false ) as $settings ) {
 			$html = $this->navigation( $settings );
-			foreach ( array( 'general', 'security', 'google', 'setup', 'install', 'woocommerce', 'sending' ) as $tab ) {
+			foreach ( array( 'general', 'security', 'accounts', 'display', 'setup', 'sending' ) as $tab ) {
 				$this->assertStringNotContainsString( $settings ? 'data-tab="' . $tab . '"' : 'section=' . $tab, $html );
 			}
 			$this->assertStringNotContainsString( 'page=anar-toolkit-balance', $html );
@@ -59,13 +59,13 @@ final class NavigationTest extends TestCase {
 
 	public function test_sign_in_settings_restore_and_shared_security_survives_password_recovery() {
 		$GLOBALS['anar_test_options'][ Features::OPTION ]['enabled']['login'] = true;
-		foreach ( array( 'general', 'security', 'google', 'setup', 'install' ) as $tab ) {
+		foreach ( array( 'general', 'security', 'accounts', 'display', 'setup' ) as $tab ) {
 			$this->assertStringContainsString( 'data-tab="' . $tab . '"', $this->navigation() );
 		}
 		$GLOBALS['anar_test_options'][ Features::OPTION ]['enabled'] = array( 'reset' => true );
 		$html = $this->navigation();
 		$this->assertStringContainsString( 'data-tab="security"', $html );
-		$this->assertStringNotContainsString( 'data-tab="google"', $html );
+		$this->assertStringNotContainsString( 'data-tab="display"', $html );
 		$this->assertStringNotContainsString( 'data-tab="setup"', $html );
 	}
 }

@@ -1139,3 +1139,67 @@
 	.anar-admin__nav button{min-height:40px;white-space:nowrap}
 	.anar-admin__nav .anar-store-settings-link{flex:0 0 auto;margin:0;padding:8px 12px;border-top:0;border-inline-start:1px solid #ffffff66;white-space:nowrap}
 }
+
+/* 1.16 sign-in workspace: every method in one list, a live quick-start checklist and grouped cards. */
+.anar-section-head p{margin-top:2px;line-height:1.8}
+.anar-card>h3{margin:18px 0 6px;font-size:14px}
+.anar-card__title-row{display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap}
+.anar-card__title-row>h3{margin:18px 0 6px;font-size:14px}
+.anar-methods{padding-block:6px 18px}
+.anar-methods__intro{margin:0 0 14px;color:var(--anar-admin-muted);font-size:12px;line-height:1.9}
+.anar-admin .anar-method-list{display:grid;gap:10px;margin:0;padding:0;border:0;min-width:0}
+.anar-method{border:1px solid #e6dfe2;border-radius:13px;background:#fff;transition:border-color .15s,box-shadow .15s}
+.anar-method.is-on{border-color:#d9a5b5;box-shadow:0 6px 18px rgba(167,44,82,.07)}
+.anar-method__head{display:grid;grid-template-columns:auto auto minmax(0,1fr) auto;align-items:center;gap:12px;padding:14px 16px;cursor:pointer}
+.anar-method__head input[type=checkbox]{margin:0}
+.anar-method__icon{display:grid;place-items:center;width:38px;height:38px;border-radius:11px;background:#f6f1f3;color:#8b6a76;font-size:19px}
+.anar-method.is-on .anar-method__icon{background:var(--anar-admin-soft);color:var(--anar-admin-accent)}
+.anar-method__text{display:grid;gap:2px;min-width:0}
+.anar-method__text strong{font-size:14px}
+.anar-method__text small{color:var(--anar-admin-muted);font-size:12px;line-height:1.7}
+.anar-method__status{padding:4px 10px;border-radius:999px;font-size:11px;font-weight:700;white-space:nowrap}
+.anar-method__status.is-ready{background:#eef9f3;color:#1d6b49}
+.anar-method__status.needs-setup{background:#fff4e5;color:#8a4b00}
+.anar-method:not(.is-on) .anar-method__status{opacity:.7}
+.anar-method__body{margin:0 16px 16px;padding:14px 16px;border-radius:11px;background:#faf7f8;font-size:13px;line-height:1.9}
+.anar-method__body>p:first-child{margin-top:0}
+.anar-method__body .anar-field-row{min-height:0;padding:10px 0;border-bottom:0}
+.anar-method__body .anar-fields-grid{padding:8px 0}
+.anar-method__actions{display:flex;flex-wrap:wrap;gap:8px}
+.anar-method__steps{margin:0 0 6px;padding-inline-start:20px}
+.anar-method__steps li{margin-bottom:8px}
+.anar-method .anar-callback{display:grid;grid-template-columns:minmax(0,1fr) auto;margin:8px 0 0;padding:8px 10px;background:#fff}
+.anar-method .anar-callback code{max-width:none}
+.anar-admin [data-login-methods-required],.anar-admin [data-google-incomplete]{margin:12px 0 0;padding:9px 12px;border-inline-start:3px solid #c77700;border-radius:4px;background:#fff8ec;color:#6b4200;font-size:12px;line-height:1.9}
+.anar-admin [data-login-methods-required][hidden],.anar-admin [data-google-incomplete][hidden]{display:none}
+.anar-advanced{margin:6px 0 14px}
+.anar-advanced>summary{padding:10px 0;color:var(--anar-admin-accent-dark);font-size:12px;font-weight:700;cursor:pointer}
+.anar-advanced.anar-hooks{display:block}
+.anar-advanced.anar-hooks .anar-hook{display:inline-flex;align-items:center;gap:6px;margin:0 0 8px;margin-inline-end:10px}
+[data-depends-on]{transition:opacity .15s}
+[data-depends-on].is-inactive{opacity:.5}
+.anar-field-nested{margin-inline-start:22px;padding-inline-start:14px;border-inline-start:2px solid #f0e6ea}
+.anar-setup-progress{display:flex;align-items:center;gap:14px;margin:0 0 18px;font-size:13px}
+.anar-setup-progress progress{flex:1;max-width:280px;height:8px;border:0;border-radius:99px;background:#f1eaed;accent-color:var(--anar-admin-accent);overflow:hidden}
+.anar-setup-progress progress::-webkit-progress-bar{background:#f1eaed}
+.anar-setup-progress progress::-webkit-progress-value{background:var(--anar-admin-accent)}
+.anar-setup-progress progress::-moz-progress-bar{background:var(--anar-admin-accent)}
+.anar-checklist{display:grid;gap:10px;margin:0;padding:0;list-style:none}
+.anar-checklist__item{display:grid;grid-template-columns:auto minmax(0,1fr) auto;align-items:center;gap:14px;margin:0;padding:14px 16px;border:1px solid #e9e2e5;border-radius:13px;background:#fff}
+.anar-checklist__item.is-todo{border-color:#f0cf9c;background:#fffcf6}
+.anar-checklist__mark{display:grid;place-items:center;width:30px;height:30px;border-radius:50%;background:#f3eef0;color:#7c6c73;font-weight:800}
+.anar-checklist__item.is-done .anar-checklist__mark{background:#e3f5eb;color:#1d6b49}
+.anar-checklist__item.is-todo .anar-checklist__mark{background:#ffeccc;color:#8a4b00}
+.anar-checklist__text{display:grid;gap:2px}
+.anar-checklist__text strong{font-size:13px}
+.anar-checklist__text small{color:var(--anar-admin-muted);font-size:12px;line-height:1.8}
+@media (max-width:782px){
+	.anar-method__head{grid-template-columns:auto auto minmax(0,1fr)}
+	.anar-method__status{grid-column:3;justify-self:start;white-space:normal}
+	.anar-method__body{margin:0 10px 10px;padding:12px}
+	.anar-method .anar-callback{grid-template-columns:minmax(0,1fr)}
+	.anar-method .anar-callback code{white-space:normal;overflow-wrap:anywhere}
+	.anar-checklist__item{grid-template-columns:auto minmax(0,1fr)}
+	.anar-checklist__item>.button{grid-column:2;justify-self:start}
+	.anar-field-nested{margin-inline-start:8px}
+}

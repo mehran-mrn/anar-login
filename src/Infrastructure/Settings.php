@@ -145,6 +145,26 @@ final class Settings {
 		return $settings;
 	}
 
+	/**
+	 * Whether Google OAuth has the credentials it needs.
+	 *
+	 * @param array<string,mixed> $settings Settings.
+	 * @return bool
+	 */
+	public static function google_configured( array $settings ) {
+		return '' !== trim( (string) ( $settings['google_client_id'] ?? '' ) ) && '' !== (string) ( $settings['google_secret'] ?? '' );
+	}
+
+	/**
+	 * Whether the Google button can be offered: enabled and configured.
+	 *
+	 * @return bool
+	 */
+	public function google_ready() {
+		$settings = $this->all();
+		return ! empty( $settings['google_enabled'] ) && self::google_configured( $settings );
+	}
+
 	public static function normalize_methods( $methods ) {
 		$methods = is_array( $methods ) ? array_values( array_intersect( array( 'sms', 'email', 'bale' ), $methods ) ) : array();
 		return $methods ?: array( 'sms' );

@@ -4,7 +4,7 @@ Tags: sms, woocommerce, abandoned-cart, otp, notifications
 Requires at least: 6.2
 Tested up to: 7.2
 Requires PHP: 7.4
-Stable tag: 1.15.4
+Stable tag: 1.16.0
 License: GPLv2 or later
 License URI: https://www.gnu.org/licenses/gpl-2.0.html
 
@@ -46,7 +46,7 @@ Persian RTL translations are bundled; English LTR is supported. Anar is 100% fre
 1. Install and activate Anar Toolkit. If replacing a pre-release copy in an anar-login folder, deactivate that copy first.
 2. For Persian, choose Persian in Settings > General or the user's Profile language. The translation is included in the plugin.
 3. Open Anar Toolkit > Features. Select the capabilities you need, then use each active feature's Configure link. New store and campaign modules start disabled.
-4. In Service providers, select one SMS provider and enter its connection credentials. In Sign-in settings, select SMS, Email and/or Bale and configure the SMS code message. Email uses your site's mail transport; Google sign-in needs your own OAuth web application.
+4. In Service providers, select one SMS provider and enter its connection credentials. In Sign-in methods, select SMS, Email, Bale and/or Google. Configure the SMS code message from its message editor. Email uses your site's mail transport; Google sign-in needs your own OAuth web application.
 5. Use [anar_account] for the account page, [anar_login] for a standalone form and [anar_login_button] for a popup button.
 6. Configure each event's schedule, audience, approved template and exact provider variable names. Keep login and campaign templates separate. Recovery mappings require {code}, {recovery_page} and {unsubscribe_url}; marketing messages require {unsubscribe_url}, surveys require {action_url}, and discount messages require {coupon_code}.
 7. Place [anar_recover_cart] beside Cart/Checkout blocks. Automatic capture uses a linked account or checkout phone with a visible notice and no separate checkbox. Explicit preference mode is optional; existing unsubscribes always remain effective.
@@ -238,6 +238,12 @@ Uninstall preserves data unless deletion was explicitly enabled beforehand. It d
 Yes. Set a budget per pool and a maximum money discount for each prize. Amounts use the current store currency and include the tax reduction. The maximum cost is reserved at issuance; a paid order consumes its actual saving and releases the remainder. Unused expired gifts release their reservation. Saved unpaid orders retain it to cover late payments. Refunds do not reactivate consumed gifts or replenish spent money. Earlier uncapped coupons remain unchanged and outside this budget. Capped calculations require WooCommerce 8.8 or later.
 
 == Changelog ==
+
+= 1.16.0 =
+* Configure SMS, Email, Bale and Google together in Sign-in methods, with connection status and setup controls for each method. Google settings remain visible; its activation switch becomes available when both OAuth credentials are entered.
+* Add a saved-state Quick start checklist and group registration, form appearance and placement into dedicated sections. Preserve links to the previous Google, shortcode and WooCommerce sections.
+* Save code lifetime and limits with the main settings under Security. Preserve existing settings and saved Google secrets.
+* Offer the visitor Google button only when enabled and configured; refresh bundled Persian translations.
 
 = 1.15.4 =
 * Remove the extra WordPress form box and clipping inside the optional Anar login theme, preserving the Anar card and responsive spacing.
@@ -467,6 +473,9 @@ Yes. Set a budget per pool and a maximum money discount for each prize. Amounts 
 Full history: https://github.com/mehran-mrn/anar-login/blob/main/CHANGELOG.md
 
 == Upgrade Notice ==
+
+= 1.16.0 =
+Sign-in methods, registration, display and security settings are easier to find. Google setup remains visible in administration and needs both OAuth credentials before activation. Existing settings and saved secrets are retained.
 
 = 1.15.4 =
 Fixes the extra WordPress form box inside the Anar login design when login-page replacement is enabled.

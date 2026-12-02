@@ -1,5 +1,12 @@
 # Changelog
 
+## 1.16.0 - 2026-12-02
+
+- Bring SMS, email, Bale and Google into one Sign-in methods list with local connection status and direct setup controls. Keep the Google setup visible in administration and disable activation until both OAuth credentials are entered.
+- Replace the step carousel with a saved-state Quick start checklist. Group account registration and redirects, form appearance and placement, and security limits into focused sections.
+- Keep old Google, shortcode and WooCommerce section links working, retain stored settings and Google secrets, and save OTP limits with the main settings form.
+- Show the visitor Google button only when enabled and configured, and update bundled Persian translations.
+
 ## 1.15.4 - 2026-11-27
 
 - Remove the default WordPress form background, border, shadow and overflow clipping inside the opt-in Anar login theme. Keep the Anar card and native form spacing, and remove inherited core spacing from custom Anar forms.
