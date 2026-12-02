@@ -55,7 +55,7 @@ final class SignInMethods {
 			'sms'    => array( 'smartphone', __( 'A one-time code is sent to the mobile number.', 'anar-toolkit' ) ),
 			'email'  => array( 'email-alt', __( 'A one-time code is sent to the email address.', 'anar-toolkit' ) ),
 			'bale'   => array( 'format-chat', __( 'The same mobile code is delivered in the Bale messenger.', 'anar-toolkit' ) ),
-			'google' => array( 'google', __( 'One-click “Continue with Google” button under the form.', 'anar-toolkit' ) ),
+			'google' => array( 'google', __( 'Sign in with a Google account, alone or alongside other methods.', 'anar-toolkit' ) ),
 		);
 		// Without the sign-in capability these values are kept, not offered.
 		$offered = \Anar\Login\Infrastructure\Features::enabled( 'login' );
@@ -89,7 +89,7 @@ final class SignInMethods {
 					</div>
 				<?php endforeach; ?>
 			</fieldset>
-			<p class="anar-message-warning" data-login-methods-required hidden role="status"><?php esc_html_e( 'Choose at least one code method: SMS, Email or Bale. Google is shown as an extra button.', 'anar-toolkit' ); ?></p>
+			<p class="anar-message-warning" data-login-methods-required hidden role="status"><?php esc_html_e( 'Choose at least one sign-in method: SMS, Email, Bale or configured Google.', 'anar-toolkit' ); ?></p>
 		</div>
 		<?php
 	}
@@ -143,6 +143,7 @@ final class SignInMethods {
 			<label><span>Client Secret</span><input id="anar-google-secret" type="password" name="<?php echo esc_attr( Settings::OPTION_KEY ); ?>[google_secret]" value="" dir="ltr" autocomplete="new-password" data-saved-value="<?php echo empty( $value['google_secret'] ) ? '0' : '1'; ?>" placeholder="<?php echo empty( $value['google_secret'] ) ? '' : esc_attr__( 'Saved — enter a new value to change it', 'anar-toolkit' ); ?>"></label>
 		</div>
 		<p id="anar-google-setup-hint" class="anar-message-warning" data-google-incomplete <?php echo $state['ready'] ? 'hidden' : ''; ?> role="status"><?php esc_html_e( 'Enter both the Client ID and the Client Secret to enable the Google sign-in switch, then save your settings.', 'anar-toolkit' ); ?></p>
+		<?php GoogleSetupTest::render( $value ); ?>
 		<?php
 	}
 }

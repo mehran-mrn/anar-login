@@ -76,13 +76,16 @@
 	flex: 0 0 auto;
 }
 
-/* Site logos are often wide, so keep their proportions instead of cropping to a square. */
-.anar-auth__logo--image {
+/* A fixed logo slot must survive theme/WooCommerce image sizing rules. */
+:is(.anar-auth, .anar-panel, .anar-wp-login-brand) img.anar-auth__logo--image {
 	display: block;
-	width: auto;
-	max-width: 150px;
-	height: 46px;
-	object-fit: contain;
+	width: 150px !important;
+	max-width: min(150px, 100%) !important;
+	height: 48px !important;
+	max-height: 48px !important;
+	min-width: 0;
+	object-fit: contain !important;
+	object-position: center;
 }
 
 .anar-auth__logo--icon {
@@ -686,9 +689,11 @@ body.anar-wp-login .anar-registration .mrnf-form {
 	text-decoration: none !important;
 }
 
-.anar-panel__brand .anar-auth__logo--image {
-	max-width: 110px;
-	height: 40px;
+.anar-panel .anar-panel__brand img.anar-auth__logo--image {
+	width: 110px !important;
+	max-width: min(110px, 100%) !important;
+	height: 40px !important;
+	max-height: 40px !important;
 }
 
 .anar-panel__brand span:not(.anar-auth__logo) {

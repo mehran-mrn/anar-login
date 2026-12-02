@@ -107,7 +107,7 @@
 	var focusForm = function () {
 		var card = content.querySelector('.anar-login-card');
 		if (card) card.dataset.redirect = destination || window.location.href.split('#')[0];
-		var input = content.querySelector('input[name="identity"]');
+		var input = content.querySelector('input[name="identity"], .anar-btn--google');
 		if (input) input.focus({ preventScroll: true });
 	};
 

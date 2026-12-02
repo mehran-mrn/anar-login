@@ -128,6 +128,7 @@ final class SettingsPage {
 		wp_enqueue_style( 'anar-meli-signup', ANAR_LOGIN_URL . 'assets/css/meli-signup.css', array( 'anar-login-admin' ), ANAR_LOGIN_VERSION );
 		wp_enqueue_script( 'anar-login-admin', ANAR_LOGIN_URL . 'assets/js/admin.js', array(), ANAR_LOGIN_VERSION, true );
 		wp_enqueue_script( 'anar-delivery-check', ANAR_LOGIN_URL . 'assets/js/delivery-check.js', array( 'anar-login-admin', 'anar-settings-save' ), ANAR_LOGIN_VERSION, true );
+		wp_enqueue_script( 'anar-google-test', ANAR_LOGIN_URL . 'assets/js/google-test.js', array( 'anar-login-admin' ), ANAR_LOGIN_VERSION, true );
 		wp_enqueue_script( 'anar-settings-save', ANAR_LOGIN_URL . 'assets/js/settings-save.js', array( 'anar-login-admin' ), ANAR_LOGIN_VERSION, true );
 		wp_enqueue_script( 'anar-meli-signup', ANAR_LOGIN_URL . 'assets/js/meli-signup.js', array( 'anar-login-admin' ), ANAR_LOGIN_VERSION, true );
 		wp_localize_script(

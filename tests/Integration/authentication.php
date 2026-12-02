@@ -48,7 +48,7 @@ $assert = static function ( $condition, $label ) use ( &$checks ) {
 	$checks[] = $label;
 };
 $configure = static function ( $role = 'subscriber', $register = 1, $wc = 0 ) use ( $settings ) {
-	update_option( Settings::OPTION_KEY, array_merge( $settings->defaults(), array( 'default_role' => $role, 'allow_registration' => $register, 'wc_customer_role' => $wc ) ) );
+	update_option( Settings::OPTION_KEY, array_merge( $settings->defaults(), array( 'default_role' => $role, 'allow_registration' => $register, 'wc_customer_role' => $wc, 'bot_challenge' => 'off' ) ) );
 };
 $capture = static function ( $id ) use ( &$created ) {
 	$created[] = (int) $id;

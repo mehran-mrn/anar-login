@@ -83,7 +83,7 @@ final class GoogleAuth {
 		}
 
 		$state    = bin2hex( random_bytes( 32 ) );
-		$verifier = $this->base64url( random_bytes( 48 ) );
+		$verifier = GoogleClient::verifier();
 
 		// The state is bound to an HttpOnly cookie rather than the IP address, which
 		// changes too often on mobile networks to be a reliable binding.
@@ -98,19 +98,7 @@ final class GoogleAuth {
 		);
 		$this->set_state_cookie( $state, time() + ( 10 * MINUTE_IN_SECONDS ) );
 
-		return add_query_arg(
-			array(
-				'client_id'             => rawurlencode( $client_id ),
-				'redirect_uri'          => rawurlencode( $this->callback_url() ),
-				'response_type'         => 'code',
-				'scope'                 => rawurlencode( 'openid email profile' ),
-				'state'                 => $state,
-				'code_challenge'        => $this->base64url( hash( 'sha256', $verifier, true ) ),
-				'code_challenge_method' => 'S256',
-				'prompt'                => 'select_account',
-			),
-			'https://accounts.google.com/o/oauth2/v2/auth'
-		);
+		return GoogleClient::authorization_url( $this->settings->all(), $state, $verifier );
 	}
 
 	/**
@@ -142,39 +130,9 @@ final class GoogleAuth {
 			return $this->error_url( 'google_cancelled', $return );
 		}
 
-		$token = wp_safe_remote_post(
-			'https://oauth2.googleapis.com/token',
-			array(
-				'timeout' => 15,
-				'body'    => array(
-					'code'          => sanitize_text_field( $code ),
-					'client_id'     => (string) $this->settings->get( 'google_client_id', '' ),
-					'client_secret' => (string) $this->settings->get( 'google_secret', '' ),
-					'redirect_uri'  => $this->callback_url(),
-					'grant_type'    => 'authorization_code',
-					'code_verifier' => (string) $saved['verifier'],
-				),
-			)
-		);
-		$token_data = is_wp_error( $token ) ? array() : json_decode( wp_remote_retrieve_body( $token ), true );
-		if ( is_wp_error( $token ) || 200 !== wp_remote_retrieve_response_code( $token ) || empty( $token_data['access_token'] ) ) {
-			return $this->error_url( 'google_failed', $return );
-		}
-
-		$profile = wp_safe_remote_get(
-			'https://openidconnect.googleapis.com/v1/userinfo',
-			array(
-				'timeout' => 15,
-				'headers' => array( 'Authorization' => 'Bearer ' . $token_data['access_token'] ),
-			)
-		);
-		if ( is_wp_error( $profile ) || 200 !== wp_remote_retrieve_response_code( $profile ) ) {
-			return $this->error_url( 'google_failed', $return );
-		}
-
-		$data = json_decode( wp_remote_retrieve_body( $profile ), true );
-		if ( ! is_array( $data ) || empty( $data['email_verified'] ) ) {
-			return $this->error_url( 'google_unverified', $return );
+		$data = GoogleClient::profile( $this->settings->all(), sanitize_text_field( $code ), (string) $saved['verifier'] );
+		if ( is_wp_error( $data ) ) {
+			return $this->error_url( 'unverified' === $data->get_error_code() ? 'google_unverified' : 'google_failed', $return );
 		}
 
 		$user = $this->users->login_google( $data, true );
@@ -200,7 +158,7 @@ final class GoogleAuth {
 	 * @return string
 	 */
 	public function callback_url() {
-		return rest_url( 'anar-login/v1/google/callback' );
+		return GoogleClient::callback_url();
 	}
 
 	/**
@@ -226,16 +184,6 @@ final class GoogleAuth {
 		$panel    = $panel_id ? get_permalink( $panel_id ) : '';
 
 		return $panel ? $panel : home_url( '/' );
-	}
-
-	/**
-	 * URL-safe base64 without padding (RFC 7636).
-	 *
-	 * @param string $bytes Raw bytes.
-	 * @return string
-	 */
-	private function base64url( $bytes ) {
-		return rtrim( strtr( base64_encode( $bytes ), '+/', '-_' ), '=' ); // phpcs:ignore WordPress.PHP.DiscouragedPHPFunctions.obfuscation_base64_encode -- PKCE encoding.
 	}
 
 	/**

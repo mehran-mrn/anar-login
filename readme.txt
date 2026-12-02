@@ -4,7 +4,7 @@ Tags: sms, woocommerce, abandoned-cart, otp, notifications
 Requires at least: 6.2
 Tested up to: 7.2
 Requires PHP: 7.4
-Stable tag: 1.16.0
+Stable tag: 1.17.0
 License: GPLv2 or later
 License URI: https://www.gnu.org/licenses/gpl-2.0.html
 
@@ -205,7 +205,7 @@ The administrator supplies the HTTPS endpoint, authentication headers, parameter
 
 = Google sign-in =
 
-Google is contacted only when a visitor chooses Google sign-in and completes the OAuth callback. The browser visits https://accounts.google.com/o/oauth2/v2/auth with the client ID, redirect URI, openid/email/profile scopes, state and PKCE challenge. The server exchanges the authorization code and PKCE verifier at https://oauth2.googleapis.com/token using the configured client secret, then requests https://openidconnect.googleapis.com/v1/userinfo with the temporary access token. Google returns its verified account identifier, email, name and optional profile image. These identify or create the local WordPress account; the plugin does not retain Google access or refresh tokens. A Google-hosted profile image can be loaded in the account panel.
+Google is contacted only when a visitor chooses Google sign-in or an administrator explicitly starts the saved-settings connection test and completes the OAuth callback. The browser visits https://accounts.google.com/o/oauth2/v2/auth with the client ID, redirect URI, openid/email/profile scopes, state and PKCE challenge. The server exchanges the authorization code and PKCE verifier at https://oauth2.googleapis.com/token using the configured client secret, then requests https://openidconnect.googleapis.com/v1/userinfo with the temporary access token. Google returns its verified account identifier, email, name and optional profile image. During visitor sign-in, these details identify or create the local WordPress account; a Google-hosted profile image can be loaded in the account panel. Administrator tests discard the profile after validation and retain only a local result, time and keyed settings fingerprint, without creating or linking accounts. The plugin does not retain Google access or refresh tokens.
 Terms: https://policies.google.com/terms
 Privacy: https://policies.google.com/privacy
 
@@ -238,6 +238,13 @@ Uninstall preserves data unless deletion was explicitly enabled beforehand. It d
 Yes. Set a budget per pool and a maximum money discount for each prize. Amounts use the current store currency and include the tax reduction. The maximum cost is reserved at issuance; a paid order consumes its actual saving and releases the remainder. Unused expired gifts release their reservation. Saved unpaid orders retain it to cover late payments. Refunds do not reactivate consumed gifts or replenish spent money. Earlier uncapped coupons remain unchanged and outside this budget. Capped calculations require WooCommerce 8.8 or later.
 
 == Changelog ==
+
+= 1.17.0 =
+* Allow Google alone or any combination with SMS, email and Bale. Prevent empty or incomplete Google-only selections from replacing working settings.
+* Adapt page, popup, WordPress and WooCommerce login forms for Google-only sign-in and reject disabled code-login requests.
+* Add a saved-settings Google connection test in administration, with diagnostic results and automatic invalidation after credential or callback changes. The test never changes the administrator session, creates accounts or links Google identities.
+* Keep oversized site/custom logos inside a fixed, proportional login logo slot across all form surfaces.
+* Update Persian translations and authentication regression tests.
 
 = 1.16.0 =
 * Configure SMS, Email, Bale and Google together in Sign-in methods, with connection status and setup controls for each method. Google settings remain visible; its activation switch becomes available when both OAuth credentials are entered.
@@ -473,6 +480,9 @@ Yes. Set a budget per pool and a maximum money discount for each prize. Amounts 
 Full history: https://github.com/mehran-mrn/anar-login/blob/main/CHANGELOG.md
 
 == Upgrade Notice ==
+
+= 1.17.0 =
+Google can now be your only sign-in method. Use Test Google sign-in in its settings card to verify saved credentials before enabling it for visitors. Existing login selections are preserved.
 
 = 1.16.0 =
 Sign-in methods, registration, display and security settings are easier to find. Google setup remains visible in administration and needs both OAuth credentials before activation. Existing settings and saved secrets are retained.

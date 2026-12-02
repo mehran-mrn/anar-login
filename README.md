@@ -139,7 +139,13 @@ Create an OAuth 2.0 **Web application** in Google Cloud Console, add the callbac
 https://example.com/wp-json/anar-login/v1/google/callback
 ```
 
-The Google card and credential fields stay visible in administration. Enter both credentials to enable its activation switch, then save. A blank secret field preserves the saved secret. The visitor button appears only when Google is enabled and configured.
+Google can be the only sign-in method, or can accompany SMS, email and Bale. At least one method must remain enabled; Google-only requires complete credentials. Every Anar login surface uses the same selection and Google-only forms omit the code fields and divider.
+
+The Google card and credential fields stay visible in administration. Enter both credentials to enable its activation switch, then save. A blank secret field preserves the saved secret. **Test Google sign-in** opens a new tab using the saved credentials and the same callback shown above, even before visitor Google sign-in is enabled. Complete Google's authorization steps and return to see the result in the card. Tests never create users, link accounts or replace your WordPress session. Results are specific to the current administrator and saved credentials/callback; changing either invalidates the result. Unfinished flows are not reported as successful. A test account's success does not certify every audience or Google Workspace policy.
+
+In Google-only mode, existing SMS-only customers may need a linked Google identity or a verified matching account email to use Google sign-in. Keep the existing WordPress administrator password and recovery access available.
+
+Site and custom logos use a fixed **150 × 48 px** slot on sign-in and recovery forms, with `object-fit: contain` to preserve wide and tall artwork. Image dimensions are reserved before loading, and scoped rules resist theme/WooCommerce overrides. The signed-in account panel retains its compact 110 × 40 px slot.
 
 The flow uses Authorization Code, validates `state` with a secure cookie and transient, and accepts only verified Google email addresses.
 

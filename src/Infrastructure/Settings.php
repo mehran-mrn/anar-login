@@ -134,7 +134,7 @@ final class Settings {
 		}
 		$settings['login_methods'] = self::normalize_methods( $settings['login_methods'] );
 		$mobile = (bool) array_intersect( array( 'sms', 'bale' ), $settings['login_methods'] );
-		$settings['identity_mode'] = in_array( 'email', $settings['login_methods'], true ) ? ( $mobile ? 'both' : 'email' ) : 'phone';
+		$settings['identity_mode'] = ! $settings['login_methods'] ? 'none' : ( in_array( 'email', $settings['login_methods'], true ) ? ( $mobile ? 'both' : 'email' ) : 'phone' );
 		// A messenger can never become the shared SMS default.
 		if ( 'bale' === $settings['sms_provider'] ) {
 			$settings['sms_provider'] = $settings['mobile_sms_provider'] ?: $defaults['sms_provider'];
@@ -167,7 +167,7 @@ final class Settings {
 
 	public static function normalize_methods( $methods ) {
 		$methods = is_array( $methods ) ? array_values( array_intersect( array( 'sms', 'email', 'bale' ), $methods ) ) : array();
-		return $methods ?: array( 'sms' );
+		return $methods;
 	}
 
 	/**
@@ -282,21 +282,28 @@ final class Settings {
 		$output['mobile_sms_provider'] = 'bale' === $sms_fallback ? '' : $sms_fallback;
 		$output['login_delivery_mode'] = 'simultaneous' === ( $input['login_delivery_mode'] ?? $current['login_delivery_mode'] ) ? 'simultaneous' : 'choice';
 		$output['login_email_backup'] = 'mobile' === ( $input['login_email_backup'] ?? $current['login_email_backup'] ) ? 'mobile' : 'none';
+		// Resolve the saved-secret placeholder before checking a Google-only selection.
+		$output['google_client_id'] = sanitize_text_field( $input['google_client_id'] ?? '' );
+		$output['google_secret'] = ! empty( $input['google_secret'] ) ? sanitize_text_field( $input['google_secret'] ) : (string) $current['google_secret'];
 		$methods = $current['login_methods'];
 		if ( isset( $input['login_methods_present'] ) || array_key_exists( 'login_methods', $input ) ) {
 			$raw_methods = $input['login_methods'] ?? array();
-			if ( ! is_array( $raw_methods ) || ! array_intersect( $raw_methods, array( 'sms', 'email', 'bale' ) ) ) {
-				if ( function_exists( 'add_settings_error' ) ) {
-					add_settings_error( self::OPTION_KEY, 'anar_login_method_required', __( 'Choose at least one sign-in method.', 'anar-toolkit' ) );
-				}
+			$chosen = self::normalize_methods( $raw_methods );
+			if ( is_array( $raw_methods ) && ( $chosen || ( $output['google_enabled'] && self::google_configured( $output ) ) ) ) {
+				$methods = $chosen;
 			} else {
-				$methods = self::normalize_methods( $raw_methods );
+				foreach ( array( 'google_enabled', 'google_client_id', 'google_secret' ) as $key ) {
+					$output[ $key ] = $current[ $key ];
+				}
+				if ( function_exists( 'add_settings_error' ) ) {
+					add_settings_error( self::OPTION_KEY, 'anar_login_method_required', __( 'Choose at least one sign-in method. Google alone needs a Client ID and secret. Your previous sign-in methods were kept.', 'anar-toolkit' ) );
+				}
 			}
 		} elseif ( isset( $input['identity_mode'] ) ) {
 			$methods = 'email' === $identity_mode ? array( 'email' ) : ( 'phone' === $identity_mode ? array( 'sms' ) : array( 'sms', 'email' ) );
 		}
 		$output['login_methods'] = $methods;
-		$output['identity_mode'] = in_array( 'email', $methods, true ) ? ( array_intersect( $methods, array( 'sms', 'bale' ) ) ? 'both' : 'email' ) : 'phone';
+		$output['identity_mode'] = ! $methods ? 'none' : ( in_array( 'email', $methods, true ) ? ( array_intersect( $methods, array( 'sms', 'bale' ) ) ? 'both' : 'email' ) : 'phone' );
 		$output['default_role']        = isset( $input['default_role'] ) && self::is_assignable_role( $input['default_role'] ) ? sanitize_key( $input['default_role'] ) : 'subscriber';
 		$output['login_redirect']      = isset( $input['login_redirect'] ) ? esc_url_raw( $input['login_redirect'] ) : '';
 		$profile_step                  = sanitize_key( $input['profile_step'] ?? $current['profile_step'] );
@@ -323,15 +330,9 @@ final class Settings {
 		$output['sms_message']         = sanitize_textarea_field( $input['sms_message'] ?? $current['sms_message'] );
 		$output['email_subject']       = sanitize_text_field( $input['email_subject'] ?? $defaults['email_subject'] );
 		$output['email_message']       = sanitize_textarea_field( $input['email_message'] ?? $defaults['email_message'] );
-		$output['google_client_id']    = sanitize_text_field( $input['google_client_id'] ?? '' );
 		$brand_color                   = sanitize_hex_color( $input['brand_color'] ?? '' );
 		$output['brand_color']         = $brand_color ? $brand_color : $defaults['brand_color'];
 		$output['panel_page_id']       = absint( $input['panel_page_id'] ?? 0 );
-
-		// Preserve the stored secret when the field is intentionally left blank.
-		$output['google_secret'] = ! empty( $input['google_secret'] )
-			? sanitize_text_field( $input['google_secret'] )
-			: (string) ( $current['google_secret'] ?? '' );
 
 		$provider_fields = array();
 		foreach ( $providers as $provider_key => $provider ) {

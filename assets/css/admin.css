@@ -1203,3 +1203,9 @@
 	.anar-checklist__item>.button{grid-column:2;justify-self:start}
 	.anar-field-nested{margin-inline-start:8px}
 }
+
+.anar-google-test{margin-top:16px;padding-top:12px;border-top:1px solid #e6dfe2}
+.anar-google-test h4{margin:0 0 6px}
+.anar-google-test [data-google-test-result]{padding:10px 12px;border-radius:8px;background:#fff;overflow-wrap:anywhere}
+.anar-google-test [data-status="success"]{background:#e3f5eb;color:#1d6b49}
+.anar-google-test [data-status="stale"],.anar-google-test [data-status="unknown"],.anar-google-test [data-status="client"],.anar-google-test [data-status="network"],.anar-google-test [data-status="redirect"]{background:#fff4e5;color:#8a4b00}

@@ -62,3 +62,13 @@ Transient برای نصب تک‌سرور مناسب است. سایت‌های �
 
 - IPPanel Edge Pattern API: <https://ippanelcom.github.io/Edge-Document/fa/docs/send/pattern/>
 - Kavenegar REST Verify Lookup: <https://www.postman.com/kavenegarrestapi/kavenegar-s-public-workspace/documentation/v5ppwag/kavenegar-rest-api>
+
+
+## Google setup test and Google-only sign-in (1.17.0)
+
+- Code-method settings may explicitly be empty when Google is enabled and configured; `identity_mode=none` rejects public OTP request and verify calls. Code challenges used by independent security features retain their purpose-bound behavior.
+- `GoogleClient` owns the shared authorization URL, PKCE challenge, token exchange and verified-userinfo validation. It has no account or session side effects. `GoogleAuth` remains responsible for visitor login through `UserService`.
+- `GoogleSetupTest` registers the common callback even before visitor Google is enabled. Test states use a distinct prefix/cookie and ten-minute transient, bound to the initiating administrator ID, logged-in session HMAC and a settings fingerprint including the callback URI.
+- REST callbacks validate the logged-in cookie directly, since WordPress REST clears current-user authentication without a REST nonce. They never set the WordPress user or auth cookies. Atomic metadata compare-and-swap claims each attempt before exchanging a code; older, replayed, wrong-browser and wrong-session attempts cannot complete a newer test.
+- Only administrator actions protected by WordPress nonces start tests or read results. The stored per-administrator result contains status/time, an attempt hash and a keyed credential fingerprint. Google email, subject, profile, access tokens and credentials are not copied into test results. Failed provider descriptions are mapped to fixed local messages rather than reflected or logged.
+- Browser-local drafts cannot be tested until saved. A changed credential/callback makes prior results stale. Pending/processing attempts expire as unknown, since invalid client/redirect settings can leave the error on Google's page without returning to WordPress.
