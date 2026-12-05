@@ -67,6 +67,11 @@ final class LoginFeedback {
 	public static function render() {
 		// phpcs:ignore WordPress.Security.NonceVerification.Recommended -- A return destination for a read-only form, validated again by the login service.
 		$redirect = isset( $_GET['redirect_to'] ) && is_string( $_GET['redirect_to'] ) ? wp_validate_redirect( esc_url_raw( wp_unslash( $_GET['redirect_to'] ) ), '' ) : '';
+		self::render_page( $redirect );
+	}
+
+	/** Shared standalone Anar form for error recovery and required checkout sign-in. */
+	public static function render_page( $redirect ) {
 		$form = ( new Shortcodes( new Settings() ) )->login( array( 'redirect' => $redirect, 'password_link' => '1' ) );
 		FormView::prepare_wordpress();
 		wp_enqueue_style( 'anar-wp-login', ANAR_LOGIN_URL . 'assets/css/wp-login.css', array( 'anar-login' ), ANAR_LOGIN_VERSION );

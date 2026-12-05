@@ -17,6 +17,10 @@
 
 ## Operational guidance
 
+The optional checkout sign-in gate treats anonymous classic and Store API order submissions as untrusted even if the page redirect is bypassed. It rejects them before checkout creates an account or places an order. Its standalone form uses the store's canonical checkout URL, not a query-supplied return address, and sends no-cache headers. Existing order-payment and confirmation endpoints retain WooCommerce's own access checks. Disabling the login module or this opt-in restores the store's normal guest-checkout policy.
+
+A checkout-started WooCommerce session retains a one-time return intent for at most 30 minutes, so a separate registration form can still return the customer to checkout. The intent contains only an expiry, is consumed after successful authentication and never provides authentication or order access itself.
+
 - سایت production را با HTTPS اجرا کنید.
 - `WP_DEBUG_DISPLAY` را در production خاموش کنید.
 - برای سایت پرترافیک persistent object cache فعال کنید.

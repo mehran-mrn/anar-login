@@ -1,0 +1,5 @@
+{
+  "Require sign-in before checkout": "ورود اجباری پیش از تسویه‌حساب",
+  "Guests must sign in or register with Anar before opening checkout, then return to checkout with their cart. Works with classic and block checkout, independently of the login reminder. Existing order payment and confirmation links stay available.": "مهمان پیش از باز شدن تسویه‌حساب باید با انار وارد شود یا ثبت‌نام کند و سپس با سبد خرید خود به تسویه‌حساب برمی‌گردد. با تسویه‌حساب کلاسیک و بلوکی و مستقل از یادآوری ورود کار می‌کند. پیوندهای پرداخت و تأیید سفارش موجود در دسترس می‌مانند.",
+  "Please sign in before checking out.": "لطفاً پیش از تسویه‌حساب وارد حساب کاربری شوید."
+}

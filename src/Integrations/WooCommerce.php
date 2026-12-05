@@ -45,6 +45,7 @@ final class WooCommerce {
 	 * @return void
 	 */
 	public function register() {
+		( new CheckoutLogin( $this->settings ) )->register();
 		add_filter( 'wc_get_template', array( $this, 'template' ), 10, 2 );
 		add_action( 'woocommerce_before_customer_login_form', array( $this, 'above_account_forms' ), 5 );
 		add_filter( 'anar_login_enqueue_assets', array( $this, 'needs_assets' ) );

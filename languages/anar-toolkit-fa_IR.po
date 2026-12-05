@@ -1,5 +1,5 @@
 msgid ""
-msgstr "Project-Id-Version: Anar Toolkit 1.17.1\nLanguage: fa_IR\nMIME-Version: 1.0\nContent-Type: text/plain; charset=UTF-8\nContent-Transfer-Encoding: 8bit\nPlural-Forms: nplurals=2; plural=(n > 1);\nX-Domain: anar-toolkit\n"
+msgstr "Project-Id-Version: Anar Toolkit 1.18.0\nLanguage: fa_IR\nMIME-Version: 1.0\nContent-Type: text/plain; charset=UTF-8\nContent-Transfer-Encoding: 8bit\nPlural-Forms: nplurals=2; plural=(n > 1);\nX-Domain: anar-toolkit\n"
 
 msgid "%1$d of %2$d steps complete"
 msgstr "%1$d از %2$d مرحله کامل شده"
@@ -2038,6 +2038,9 @@ msgstr "انگور"
 msgid "Gregorian"
 msgstr "میلادی"
 
+msgid "Guests must sign in or register with Anar before opening checkout, then return to checkout with their cart. Works with classic and block checkout, independently of the login reminder. Existing order payment and confirmation links stay available."
+msgstr "مهمان پیش از باز شدن تسویه‌حساب باید با انار وارد شود یا ثبت‌نام کند و سپس با سبد خرید خود به تسویه‌حساب برمی‌گردد. با تسویه‌حساب کلاسیک و بلوکی و مستقل از یادآوری ورود کار می‌کند. پیوندهای پرداخت و تأیید سفارش موجود در دسترس می‌مانند."
+
 msgid "HTTP headers"
 msgstr "هدرهای HTTP"
 
@@ -3151,6 +3154,9 @@ msgstr "لطفاً بازخورد خود را دربارهٔ خرید ثبت ک�
 msgid "Please sign in again."
 msgstr "لطفاً دوباره وارد شوید."
 
+msgid "Please sign in before checking out."
+msgstr "لطفاً پیش از تسویه‌حساب وارد حساب کاربری شوید."
+
 msgid "Please try again."
 msgstr "لطفاً دوباره تلاش کنید."
 
@@ -3561,6 +3567,9 @@ msgstr "پاسخ درخواست، وجود حساب را افشا نمی‌کن�
 
 msgid "Requested recovery code"
 msgstr "کد بازیابی درخواستی"
+
+msgid "Require sign-in before checkout"
+msgstr "ورود اجباری پیش از تسویه‌حساب"
 
 msgid "Required"
 msgstr "ضروری"

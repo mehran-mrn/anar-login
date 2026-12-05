@@ -362,6 +362,7 @@ final class SettingsPage {
 									</select>
 								</div>
 								<?php $this->toggle( 'wc_checkout_login', __( 'Sign-in at checkout', 'anar-toolkit' ), __( 'Replace “Returning customer? Click here to login” with the code form; customers return straight to checkout. Follows the WooCommerce login reminder setting.', 'anar-toolkit' ), $value ); ?>
+								<?php $this->toggle( 'wc_require_login', __( 'Require sign-in before checkout', 'anar-toolkit' ), __( 'Guests must sign in or register with Anar before opening checkout, then return to checkout with their cart. Works with classic and block checkout, independently of the login reminder. Existing order payment and confirmation links stay available.', 'anar-toolkit' ), $value ); ?>
 								<?php $this->toggle( 'wc_sync_phone', __( 'Fill the billing phone', 'anar-toolkit' ), __( 'Copy the verified mobile number into an empty billing phone, so checkout is pre-filled.', 'anar-toolkit' ), $value ); ?>
 							</div>
 						<?php endif; ?>

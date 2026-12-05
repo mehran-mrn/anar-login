@@ -75,6 +75,7 @@ final class Settings {
 			'password_reset_enabled' => 1,
 			'wc_account_mode'     => 'replace',
 			'wc_checkout_login'   => 1,
+			'wc_require_login'    => 0,
 			'wc_sync_phone'       => 1,
 			'wc_customer_role'    => 1,
 		);
@@ -266,7 +267,7 @@ final class Settings {
 
 		// The WooCommerce tab only renders while WooCommerce is active; keep its values otherwise.
 		$wc_present = ! empty( $input['wc_present'] );
-		foreach ( array( 'wc_checkout_login', 'wc_sync_phone', 'wc_customer_role' ) as $key ) {
+		foreach ( array( 'wc_checkout_login', 'wc_require_login', 'wc_sync_phone', 'wc_customer_role' ) as $key ) {
 			$output[ $key ] = $wc_present ? ( empty( $input[ $key ] ) ? 0 : 1 ) : (int) $current[ $key ];
 		}
 		$wc_account_mode           = $wc_present ? sanitize_key( $input['wc_account_mode'] ?? '' ) : (string) $current['wc_account_mode'];

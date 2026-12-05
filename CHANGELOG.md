@@ -1,5 +1,10 @@
 # Changelog
 
+## 1.18.0 - 2026-12-05
+
+- Add optional required Anar sign-in before classic and block checkout. Return customers to checkout after sign-in or registration without changing their cart; preserve existing order-payment and confirmation routes.
+- Reject direct guest checkout submissions through classic checkout and the Store API while the option is enabled. Keep the existing checkout reminder and all behavior unchanged by default.
+
 ## 1.17.1 - 2026-12-03
 
 - Send failed Google callbacks to a dedicated server-rendered Anar sign-in form, preserving a safe return destination for the next attempt. Errors remain visible with popup-only homepages, native login replacement disabled, and JavaScript disabled.

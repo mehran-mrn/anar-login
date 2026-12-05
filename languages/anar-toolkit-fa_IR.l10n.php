@@ -1,6 +1,6 @@
 <?php
 return array(
-'project-id-version' => 'Anar Toolkit 1.17.1',
+'project-id-version' => 'Anar Toolkit 1.18.0',
 'language' => 'fa_IR',
 'plural-forms' => 'nplurals=2; plural=(n > 1);',
 'messages' => array(
@@ -683,6 +683,7 @@ return array(
 'Google sign-in was cancelled.' => 'ورود با گوگل لغو شد.',
 'Grape' => 'انگور',
 'Gregorian' => 'میلادی',
+'Guests must sign in or register with Anar before opening checkout, then return to checkout with their cart. Works with classic and block checkout, independently of the login reminder. Existing order payment and confirmation links stay available.' => 'مهمان پیش از باز شدن تسویه‌حساب باید با انار وارد شود یا ثبت‌نام کند و سپس با سبد خرید خود به تسویه‌حساب برمی‌گردد. با تسویه‌حساب کلاسیک و بلوکی و مستقل از یادآوری ورود کار می‌کند. پیوندهای پرداخت و تأیید سفارش موجود در دسترس می‌مانند.',
 'HTTP headers' => 'هدرهای HTTP',
 'HTTP method' => 'متد HTTP',
 'HTTPS tracking URL (optional)' => 'نشانی HTTPS رهگیری (اختیاری)',
@@ -1054,6 +1055,7 @@ return array(
 'Please enter a valid email address.' => 'نشانی ایمیل معتبر نیست.',
 'Please share your purchase feedback.' => 'لطفاً بازخورد خود را دربارهٔ خرید ثبت کنید.',
 'Please sign in again.' => 'لطفاً دوباره وارد شوید.',
+'Please sign in before checking out.' => 'لطفاً پیش از تسویه‌حساب وارد حساب کاربری شوید.',
 'Please try again.' => 'لطفاً دوباره تلاش کنید.',
 'Please wait %d seconds before requesting another code.' => 'لطفاً %d ثانیه تا ارسال دوباره صبر کنید.',
 'Please wait before requesting another code.' => 'پیش از درخواست کد دیگر کمی صبر کنید.',
@@ -1191,6 +1193,7 @@ return array(
 'Request and enter the SMS verification code.' => 'کد تأیید پیامکی را دریافت و وارد کنید.',
 'Request responses do not reveal whether an account exists.' => 'پاسخ درخواست، وجود حساب را افشا نمی‌کند.',
 'Requested recovery code' => 'کد بازیابی درخواستی',
+'Require sign-in before checkout' => 'ورود اجباری پیش از تسویه‌حساب',
 'Required' => 'ضروری',
 'Required variables' => 'متغیرهای ضروری',
 'Required when a monetary budget is enabled and no named prizes are configured. This is the maximum saving from one coupon, including tax, in the store currency. Zero leaves the old reward uncapped when no monetary budget is set.' => 'اگر بودجهٔ پولی فعال است و مخزن جایزه تعریف نشده، این سقف را تعیین کنید. مبلغ، حداکثر تخفیف هر کد با احتساب مالیات و بر اساس واحد پول فروشگاه است. وقتی بودجهٔ پولی ندارید، صفر یعنی ادامهٔ جایزهٔ قبلی بدون سقف مبلغ.',

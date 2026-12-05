@@ -4,7 +4,7 @@ Tags: sms, woocommerce, abandoned-cart, otp, notifications
 Requires at least: 6.2
 Tested up to: 7.2
 Requires PHP: 7.4
-Stable tag: 1.17.1
+Stable tag: 1.18.0
 License: GPLv2 or later
 License URI: https://www.gnu.org/licenses/gpl-2.0.html
 
@@ -21,6 +21,7 @@ Anar Toolkit adds modular sign-in, purchase recovery and customer communication 
 * SMS password recovery, two-step verification, authenticator apps and passkeys.
 * Verified mobile-number changes, adaptive bot checks and optional MRN Forms registration.
 * On-demand popup, WooCommerce account/checkout integration and block-editor blocks.
+* Optional required Anar sign-in before classic or block checkout, returning customers to their cart at checkout.
 * Elementor widgets for sign-in, the account button and cart recovery.
 
 = Store and marketing tools =
@@ -99,6 +100,8 @@ No. SMS reset requires a previously linked Anar or compatible verified identity 
 = Does it work with every checkout and theme? =
 
 WooCommerce login integration uses My Account and classic checkout; it does not add a native Checkout Block login component. Place the recovery/preference shortcodes beside blocks. The optional WoodMart adapter still needs testing with your actual theme version and customizations. Keep a password login route available during setup.
+
+Enable "Require sign-in before checkout" in the WooCommerce settings card to send guests to the Anar form before classic or block checkout. After sign-in or registration, they return to checkout with their cart. This is off by default and independent of the checkout login reminder, popup and native login replacement. Existing order-payment and order-confirmation links remain accessible.
 
 = How do invoices, birthdays, referrals and games work? =
 
@@ -238,6 +241,12 @@ Uninstall preserves data unless deletion was explicitly enabled beforehand. It d
 Yes. Set a budget per pool and a maximum money discount for each prize. Amounts use the current store currency and include the tax reduction. The maximum cost is reserved at issuance; a paid order consumes its actual saving and releases the remainder. Unused expired gifts release their reservation. Saved unpaid orders retain it to cover late payments. Refunds do not reactivate consumed gifts or replenish spent money. Earlier uncapped coupons remain unchanged and outside this budget. Capped calculations require WooCommerce 8.8 or later.
 
 == Changelog ==
+
+= 1.18.0 =
+* Add an optional requirement to sign in or register with Anar before opening classic or block checkout, then return to checkout with the cart preserved.
+* Keep the checkout return destination through separate registration forms and preserve existing order-payment and confirmation links.
+* Reject direct guest order submissions while the option is enabled. The option is off by default and independent of checkout login reminders, popups and native login replacement.
+* Include Persian settings and validation messages.
 
 = 1.17.1 =
 * Show Google sign-in failures on a dedicated Anar form even when the originating page only has a login popup.

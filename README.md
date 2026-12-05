@@ -23,6 +23,7 @@ English product page: https://mrnwp.ir/anar/en/
 
 - Passwordless sign-in and registration with an Iranian mobile number or email address
 - Google OAuth 2.0 sign-in
+- Optional required Anar sign-in before classic or block checkout, with a return to checkout and the existing cart
 - Built-in Kavenegar, Meli Payamak, IPPanel, Panelchi, MaxSMS, Faraz SMS, and SMS.ir providers
 - Extensible SMS provider contract and WordPress hooks
 - Hashed OTP storage, atomic verification attempts and request limits, single use, expiration, and scheduled cleanup
