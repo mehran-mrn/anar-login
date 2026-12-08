@@ -152,7 +152,7 @@
 			google.querySelector('[data-google-incomplete]').hidden = complete;
 		}
 		const googleToggle = methods.querySelector('[data-method="google"] .anar-method__head input');
-		const none = !methods.hidden && !codes.some(input => input.checked) && !googleToggle?.checked;
+		const none = !methods.hidden && !codes.some(input => input.checked) && !googleToggle?.checked && !methods.querySelector('[data-social-enabled]:checked');
 		codes[0].setCustomValidity(none ? required.textContent : '');
 		required.hidden = !none;
 		methods.querySelectorAll('[data-method]').forEach(card => {
@@ -175,18 +175,68 @@
 	});
 
 	const showCategory = name => {
+		const form = document.getElementById('anar-connections-form');
+		if (form) {
+			form.elements.namedItem('anar_login_settings[connection_category]').value = name;
+			const selected = root.querySelector('[data-connection-group="' + name + '"] input[type="radio"]:checked');
+			if (selected) form.elements.namedItem('anar_login_settings[connection_provider]').value = selected.value;
+		}
+
 		root.querySelectorAll('[data-connection-group]').forEach(el => { el.hidden = el.dataset.connectionGroup !== name; });
 		root.querySelectorAll('[data-connection-category]').forEach(el => el.setAttribute('aria-pressed', String(el.dataset.connectionCategory === name)));
 	};
 	root.querySelectorAll('[data-connection-category]').forEach(button => button.addEventListener('click', () => showCategory(button.dataset.connectionCategory)));
 	if (requestedTab === 'email') { showTab('sms'); showCategory('email'); }
+	root.querySelectorAll('[data-connection-group]').forEach(group => {
+		const search = group.querySelector('[data-provider-search]');
+		if (!search) return;
+		const region = group.querySelector('[data-provider-region]');
+		const configured = group.querySelector('[data-provider-configured]');
+		const more = group.querySelector('[data-provider-more]');
+		const cards = [...group.querySelectorAll('[data-provider-card]')];
+		let expanded = false;
+		const filter = () => {
+			const query = search.value.trim().toLocaleLowerCase(); let count = 0;
+			cards.forEach(card => {
+				const match = (!query || card.dataset.search.toLocaleLowerCase().includes(query)) && (!region.value || card.dataset.region === region.value) && (!configured.checked || card.dataset.configured === '1');
+				const visible = match && (expanded || query || region.value || configured.checked || count < 6 || card.querySelector('input').checked);
+				card.hidden = !visible; if (match) count++;
+			});
+			more.hidden = expanded || !!query || !!region.value || configured.checked || count <= 6;
+			group.querySelector('[data-provider-count]').textContent = config.providerCount?.replace('%d', String(count)) || String(count);
+		};
+		search.addEventListener('input', filter); region.addEventListener('change', filter); configured.addEventListener('change', filter);
+		more.addEventListener('click', () => { expanded = true; filter(); }); filter();
+	});
 	root.querySelectorAll('[data-provider-connections] input[type="radio"]').forEach(radio => {
-		radio.addEventListener('change', () => {
+		radio.addEventListener('change', async () => {
 			const group = radio.closest('[data-connection-group]');
+			const form = document.getElementById('anar-connections-form');
+			form.elements.namedItem('anar_login_settings[connection_provider]').value = radio.value;
+			const status = group.querySelector('[data-provider-panel-status]');
 			group.querySelectorAll('.anar-provider').forEach(el => el.classList.toggle('is-selected', el.contains(radio)));
 			group.querySelectorAll('.anar-provider-settings').forEach(el => { el.hidden = el.dataset.provider !== radio.value; });
+			if (group.querySelector('[data-provider="' + radio.value + '"]')) return;
+			form.dataset.pendingPanels = String(Number(form.dataset.pendingPanels || 0) + 1);
+			status.hidden = false; status.textContent = config.loadingProvider;
+			try {
+				const url = new URL(config.ajaxUrl); url.searchParams.set('action', 'anar_provider_panel');
+				url.searchParams.set('provider', radio.value); url.searchParams.set('nonce', form.elements._wpnonce.value);
+				const response = await fetch(url, { credentials: 'same-origin' }); const body = await response.json();
+				if (!response.ok || !body.success) throw new Error(config.network);
+				const template = document.createElement('template'); template.innerHTML = body.data.html;
+				const panel = template.content.firstElementChild; panel.hidden = !radio.checked;
+				panel.querySelectorAll('input, select, textarea').forEach(field => { field.dataset.lazyDefault = field.value; });
+				group.appendChild(panel); status.hidden = true;
+				document.dispatchEvent(new CustomEvent('anar:provider-panel', { detail: { panel, form } }));
+			} catch (error) { status.textContent = error.message || config.network; }
+			finally { form.dataset.pendingPanels = String(Math.max(0, Number(form.dataset.pendingPanels) - 1)); }
 		});
 	});
+	root.querySelectorAll('[data-setup-provider]').forEach(button => button.addEventListener('click', () => {
+		const radio = root.querySelector('[data-provider-connections] input[value="' + button.dataset.setupProvider + '"]');
+		if (radio) { radio.checked = true; radio.dispatchEvent(new Event('change', { bubbles: true })); }
+	}));
 	root.querySelectorAll('.anar-provider-settings').forEach(panel => {
 		const has = name => {
 			const field = panel.querySelector(`[name$="[${name}]"]`);

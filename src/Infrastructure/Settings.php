@@ -60,6 +60,20 @@ final class Settings {
 			'google_client_id'    => '',
 			'google_secret'       => '',
 			'brand_color'         => '#d81b3f',
+			'otp_input_style' => 'single',
+			'form_background' => '#ffffff',
+			'form_text_color' => '#20151a',
+			'form_border_color' => '#eee7e9',
+			'form_radius' => 28,
+			'form_border_width' => 1,
+			'form_input_radius' => 14,
+			'form_custom_css' => '',
+			'international_phone' => 0,
+			'allowed_phone_prefixes' => '',
+			'blocked_phones' => '',
+			'blocked_email_domains' => '',
+			'social_accounts' => array(),
+			'firebase' => array( 'enabled' => 0, 'api_key' => '', 'project_id' => '', 'auth_domain' => '' ),
 			'panel_page_id'       => 0,
 			'delete_data'         => 0,
 			'debug_log'           => 0,
@@ -75,6 +89,7 @@ final class Settings {
 			'password_reset_enabled' => 1,
 			'wc_account_mode'     => 'replace',
 			'wc_checkout_login'   => 1,
+			'wc_require_login'    => 0,
 			'wc_sync_phone'       => 1,
 			'wc_customer_role'    => 1,
 		);
@@ -133,13 +148,13 @@ final class Settings {
 				: ( 'bale' === $primary ? '' : ( $settings['login_provider'] ?: ( $binding['provider'] ?? '' ) ) );
 		}
 		$settings['login_methods'] = self::normalize_methods( $settings['login_methods'] );
-		$mobile = (bool) array_intersect( array( 'sms', 'bale' ), $settings['login_methods'] );
+		$mobile = (bool) array_intersect( self::mobile_methods(), $settings['login_methods'] );
 		$settings['identity_mode'] = ! $settings['login_methods'] ? 'none' : ( in_array( 'email', $settings['login_methods'], true ) ? ( $mobile ? 'both' : 'email' ) : 'phone' );
 		// A messenger can never become the shared SMS default.
-		if ( 'bale' === $settings['sms_provider'] ) {
+		if ( in_array( $settings['sms_provider'], self::messengers(), true ) ) {
 			$settings['sms_provider'] = $settings['mobile_sms_provider'] ?: $defaults['sms_provider'];
 		}
-		if ( 'bale' === $settings['login_provider'] ) {
+		if ( in_array( $settings['login_provider'], self::messengers(), true ) ) {
 			$settings['login_provider'] = '';
 		}
 		return $settings;
@@ -165,8 +180,16 @@ final class Settings {
 		return ! empty( $settings['google_enabled'] ) && self::google_configured( $settings );
 	}
 
+	public static function messengers() {
+		return array( 'bale', 'telegram', 'whatsapp', 'ultramsg', 'sendappwhatsapp' );
+	}
+
+	public static function mobile_methods() {
+		return array_merge( array( 'sms' ), self::messengers() );
+	}
+
 	public static function normalize_methods( $methods ) {
-		$methods = is_array( $methods ) ? array_values( array_intersect( array( 'sms', 'email', 'bale' ), $methods ) ) : array();
+		$methods = is_array( $methods ) ? array_values( array_intersect( array_merge( array( 'sms', 'email' ), self::messengers() ), $methods ) ) : array();
 		return $methods;
 	}
 
@@ -202,13 +225,17 @@ final class Settings {
 	 *
 	 * @return string[]
 	 */
+	public static function is_secret_field( $field ) {
+		return (bool) preg_match( '/password|secret|token|key|auth/i', $field );
+	}
+
 	public function secret_fields() {
 		/**
 		 * Filter provider field names that are never displayed again once saved.
 		 *
 		 * @param string[] $fields Field names.
 		 */
-		return (array) apply_filters( 'anar_login_secret_provider_fields', array( 'api_key', 'password', 'token', 'secret', 'balance_api_key' ) );
+		return (array) apply_filters( 'anar_login_secret_provider_fields', array( 'api_key', 'password', 'token', 'secret', 'balance_api_key', 'auth_token', 'api_secret', 'access_token', 'apikey' ) );
 	}
 
 	/**
@@ -264,9 +291,22 @@ final class Settings {
 		$output['form_logo']     = in_array( $form_logo, array( 'site', 'custom', 'icon', 'none' ), true ) ? $form_logo : 'site';
 		$output['form_logo_url'] = esc_url_raw( (string) ( $input['form_logo_url'] ?? '' ) );
 
+		$output['international_phone'] = empty( $input['international_phone'] ) ? 0 : 1;
+		$output['otp_input_style'] = 'boxes' === ( $input['otp_input_style'] ?? $current['otp_input_style'] ) ? 'boxes' : 'single';
+		foreach ( array( 'form_background', 'form_text_color', 'form_border_color' ) as $key ) {
+			$output[ $key ] = sanitize_hex_color( $input[ $key ] ?? $current[ $key ] ) ?: $defaults[ $key ];
+		}
+		foreach ( array( 'form_radius' => 48, 'form_border_width' => 5, 'form_input_radius' => 32 ) as $key => $max ) {
+			$output[ $key ] = max( 0, min( $max, (int) ( $input[ $key ] ?? $current[ $key ] ) ) );
+		}
+		$output['form_custom_css'] = \Anar\Login\Frontend\FormStyle::sanitize( $input['form_custom_css'] ?? $current['form_custom_css'] );
+		foreach ( array( 'allowed_phone_prefixes', 'blocked_phones', 'blocked_email_domains' ) as $key ) {
+			$output[ $key ] = sanitize_textarea_field( substr( (string) ( $input[ $key ] ?? $current[ $key ] ), 0, 10000 ) );
+		}
+
 		// The WooCommerce tab only renders while WooCommerce is active; keep its values otherwise.
 		$wc_present = ! empty( $input['wc_present'] );
-		foreach ( array( 'wc_checkout_login', 'wc_sync_phone', 'wc_customer_role' ) as $key ) {
+		foreach ( array( 'wc_checkout_login', 'wc_require_login', 'wc_sync_phone', 'wc_customer_role' ) as $key ) {
 			$output[ $key ] = $wc_present ? ( empty( $input[ $key ] ) ? 0 : 1 ) : (int) $current[ $key ];
 		}
 		$wc_account_mode           = $wc_present ? sanitize_key( $input['wc_account_mode'] ?? '' ) : (string) $current['wc_account_mode'];
@@ -279,20 +319,32 @@ final class Settings {
 		$delivery_order = sanitize_key( $input['mobile_delivery_order'] ?? $current['mobile_delivery_order'] );
 		$output['mobile_delivery_order'] = in_array( $delivery_order, array( 'single', 'bale_sms', 'sms_bale', 'parallel' ), true ) ? $delivery_order : 'single';
 		$sms_fallback = sanitize_key( $input['mobile_sms_provider'] ?? $current['mobile_sms_provider'] );
-		$output['mobile_sms_provider'] = 'bale' === $sms_fallback ? '' : $sms_fallback;
+		$output['mobile_sms_provider'] = in_array( $sms_fallback, self::messengers(), true ) ? '' : $sms_fallback;
 		$output['login_delivery_mode'] = 'simultaneous' === ( $input['login_delivery_mode'] ?? $current['login_delivery_mode'] ) ? 'simultaneous' : 'choice';
 		$output['login_email_backup'] = 'mobile' === ( $input['login_email_backup'] ?? $current['login_email_backup'] ) ? 'mobile' : 'none';
 		// Resolve the saved-secret placeholder before checking a Google-only selection.
 		$output['google_client_id'] = sanitize_text_field( $input['google_client_id'] ?? '' );
 		$output['google_secret'] = ! empty( $input['google_secret'] ) ? sanitize_text_field( $input['google_secret'] ) : (string) $current['google_secret'];
+		$firebase = isset( $input['firebase'] ) && is_array( $input['firebase'] ) ? $input['firebase'] : array();
+		$output['firebase'] = array( 'enabled' => empty( $firebase['enabled'] ) ? 0 : 1, 'api_key' => sanitize_text_field( $firebase['api_key'] ?? '' ), 'project_id' => sanitize_text_field( $firebase['project_id'] ?? '' ), 'auth_domain' => sanitize_text_field( $firebase['auth_domain'] ?? '' ) );
+		$output['social_accounts'] = array();
+		foreach ( \Anar\Login\Auth\SocialAuth::providers() as $key => $label ) {
+			$raw = isset( $input['social_accounts'][ $key ] ) && is_array( $input['social_accounts'][ $key ] ) ? $input['social_accounts'][ $key ] : array();
+			$old = $current['social_accounts'][ $key ] ?? array();
+			$output['social_accounts'][ $key ] = array( 'enabled' => empty( $raw['enabled'] ) ? 0 : 1, 'client_id' => sanitize_text_field( $raw['client_id'] ?? '' ), 'secret' => ! empty( $raw['secret'] ) ? sanitize_text_field( $raw['secret'] ) : ( $old['secret'] ?? '' ), 'version' => sanitize_text_field( $raw['version'] ?? '' ) );
+		}
+		$social_ready = \Anar\Login\Auth\FirebaseAuth::ready( $output );
+		foreach ( \Anar\Login\Auth\SocialAuth::providers() as $key => $label ) {
+			$social_ready = $social_ready || \Anar\Login\Auth\SocialAuth::ready( $key, $output );
+		}
 		$methods = $current['login_methods'];
 		if ( isset( $input['login_methods_present'] ) || array_key_exists( 'login_methods', $input ) ) {
 			$raw_methods = $input['login_methods'] ?? array();
 			$chosen = self::normalize_methods( $raw_methods );
-			if ( is_array( $raw_methods ) && ( $chosen || ( $output['google_enabled'] && self::google_configured( $output ) ) ) ) {
+			if ( is_array( $raw_methods ) && ( $chosen || $social_ready || ( $output['google_enabled'] && self::google_configured( $output ) ) ) ) {
 				$methods = $chosen;
 			} else {
-				foreach ( array( 'google_enabled', 'google_client_id', 'google_secret' ) as $key ) {
+				foreach ( array( 'google_enabled', 'google_client_id', 'google_secret', 'social_accounts', 'firebase' ) as $key ) {
 					$output[ $key ] = $current[ $key ];
 				}
 				if ( function_exists( 'add_settings_error' ) ) {
@@ -303,7 +355,7 @@ final class Settings {
 			$methods = 'email' === $identity_mode ? array( 'email' ) : ( 'phone' === $identity_mode ? array( 'sms' ) : array( 'sms', 'email' ) );
 		}
 		$output['login_methods'] = $methods;
-		$output['identity_mode'] = ! $methods ? 'none' : ( in_array( 'email', $methods, true ) ? ( array_intersect( $methods, array( 'sms', 'bale' ) ) ? 'both' : 'email' ) : 'phone' );
+		$output['identity_mode'] = ! $methods ? 'none' : ( in_array( 'email', $methods, true ) ? ( array_intersect( $methods, self::mobile_methods() ) ? 'both' : 'email' ) : 'phone' );
 		$output['default_role']        = isset( $input['default_role'] ) && self::is_assignable_role( $input['default_role'] ) ? sanitize_key( $input['default_role'] ) : 'subscriber';
 		$output['login_redirect']      = isset( $input['login_redirect'] ) ? esc_url_raw( $input['login_redirect'] ) : '';
 		$profile_step                  = sanitize_key( $input['profile_step'] ?? $current['profile_step'] );
@@ -321,10 +373,10 @@ final class Settings {
 		$output['login_provider'] = sanitize_key( $input['login_provider'] ?? $current['login_provider'] );
 		$output['sms_provider']        = sanitize_key( $input['sms_provider'] ?? $current['sms_provider'] );
 		$output['sms_provider_confirmed'] = isset( $input['sms_provider'] ) ? (int) ( '' !== $output['sms_provider'] ) : (int) $current['sms_provider_confirmed'];
-		if ( 'bale' === $output['sms_provider'] ) {
+		if ( in_array( $output['sms_provider'], self::messengers(), true ) ) {
 			$output['sms_provider'] = $current['sms_provider'];
 		}
-		if ( 'bale' === $output['login_provider'] ) {
+		if ( in_array( $output['login_provider'], self::messengers(), true ) ) {
 			$output['login_provider'] = '';
 		}
 		$output['sms_message']         = sanitize_textarea_field( $input['sms_message'] ?? $current['sms_message'] );
@@ -361,7 +413,7 @@ final class Settings {
 					$sanitized[ $field ] = (string) ( $old[ $field ] ?? '' );
 					continue;
 				}
-				if ( in_array( $field, $secret_fields, true ) && empty( $raw[ $field ] ) ) {
+				if ( ( self::is_secret_field( $field ) || in_array( $field, $secret_fields, true ) ) && empty( $raw[ $field ] ) ) {
 					$sanitized[ $field ] = (string) ( $old[ $field ] ?? '' );
 				} else {
 					$sanitized[ $field ] = $this->sanitize_field( $raw[ $field ] ?? '', self::field_definition( $definition ) );

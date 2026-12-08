@@ -59,6 +59,14 @@ final class ScopedSettingsTest extends TestCase {
 		$this->assertSame( 'kavenegar', $GLOBALS['anar_test_options'][ Settings::OPTION_KEY ]['sms_provider'] );
 	}
 
+	public function test_messenger_can_save_without_a_configured_sms_account_and_cannot_replace_sms() {
+		$GLOBALS['anar_test_options'][ Settings::OPTION_KEY ] = array( 'sms_provider' => 'melipayamak' );
+		$value = ScopedSettings::values( 'connections', array( 'connection_category' => 'messengers', 'connection_provider' => 'telegram', 'provider_telegram' => array( 'token' => 'QA-SECRET' ), 'sms_provider' => 'twilio' ) );
+		$this->assertIsArray( $value );
+		$this->assertSame( 'melipayamak', $value['sms_provider'] );
+		$this->assertSame( 'QA-SECRET', $value['provider_telegram']['token'] );
+	}
+
 	public function test_unknown_or_messenger_provider_cannot_become_active_sms() {
 		foreach ( array( 'bale', 'not-a-provider' ) as $key ) {
 			$this->assertSame( 'anar_provider', ScopedSettings::values( 'connections', array( 'sms_provider' => $key ) )->get_error_code() );

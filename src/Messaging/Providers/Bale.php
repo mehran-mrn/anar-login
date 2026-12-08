@@ -11,6 +11,17 @@ use Anar\Login\Messaging\AbstractProvider;
 use WP_Error;
 defined( 'ABSPATH' ) || exit;
 final class Bale extends AbstractProvider {
+	public function category() {
+		return 'messengers';
+	}
+
+	public function supports_template() {
+		return false;
+	}
+
+	public function code_only() {
+		return true;
+	}
 	public function key() {
 		return 'bale'; }
 	public function title() {

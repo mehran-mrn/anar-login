@@ -113,7 +113,7 @@ final class StatusPanel {
 	}
 
 	public static function credit() {
-		if ( ! current_user_can( 'manage_options' ) ) {
+		if ( ! Features::enabled( 'balance' ) || ! current_user_can( 'manage_options' ) ) {
 			return;
 		}
 		$enabled  = Features::enabled( 'balance' );

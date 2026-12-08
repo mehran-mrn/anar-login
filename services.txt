@@ -1,4 +1,4 @@
-Anar Toolkit 0.7.0 — External services and request inventory
+Anar Toolkit 2.0.0 — External services and request inventory
 
 All integrations use accounts configured by the site administrator. The plugin makes no telemetry, licensing or analytics requests to MRNWP or its author. Provider service fees and contracts are independent of the free plugin.
 
@@ -104,3 +104,205 @@ Gravatar privacy: https://automattic.com/privacy/
 When an administrator enables the corresponding module, the selected SMS provider also receives recipient numbers and the explicitly configured variables for order status/shipment, cart recovery/discounts, lifecycle, predicted reorder dates, product offers, bulk messages, stock verification/notification, surveys, next-purchase gifts, birthday messages and invoices. Variables can include customer first name, order number, product title/URL, tracking details, coupon code, scoped survey/invoice URL and unsubscribe URL. Template IDs and transport credentials use the endpoints documented above. The plugin does not send these customer records to its author or to a separate marketing/AI service.
 
 Prediction, games, referrals, invoices and reports run locally. Optional traffic counting sends a first-party random browser identifier and referring hostname only to this site's WordPress AJAX endpoint, storing daily keyed hashes locally. It starts disabled, excludes account/checkout/admin pages and does not contact an external analytics provider. The random browser identifier expires after up to 30 days. Local exports do not remove provider-side copies; use the selected provider's data tools for those.
+
+
+= Version 2 international authentication and gateway library =
+
+The full sender catalog is local and is never fetched over the network. Only a selected, configured account is contacted during an enabled send or explicit test. All SMS data processing described above applies to these transports. WSMS is not required. Its GPL gateway code is independently bundled in src/Vendor/Wsms, with original source hashes and license. No third-party analytics, dashboard, subscription or WSMS account service is included. Legacy HTTP service URLs are upgraded to HTTPS, with no plaintext fallback. SOAP adapters require the PHP SOAP extension.
+
+Telegram Gateway: https://gatewayapi.telegram.org/sendVerificationMessage receives the phone, locally generated numeric code, configured lifetime and bearer access token. https://core.telegram.org/gateway/api .
+WhatsApp Cloud API: https://graph.facebook.com/{version}/{phone-id}/messages receives the phone, approved authentication template name/language, body/button code and bearer token. https://developers.facebook.com/docs/whatsapp/cloud-api/ .
+UltraMsg: https://api.ultramsg.com/{instance}/messages/chat receives the phone, OTP text and token. https://docs.ultramsg.com/ . SendApp WhatsApp uses its independently bundled transport and administrator-provided account.
+
+Facebook: facebook.com authorization and graph.facebook.com token/profile endpoints. GitHub: github.com authorization/token and api.github.com profile. Microsoft: login.microsoftonline.com authorization/token and graph.microsoft.com profile. Only chosen/enabled services run. Application credentials, code and callback are exchanged server-side. The provider-specific account ID and display name identify the WordPress account; an unverified email never adopts an existing account. State is browser-bound and single-use; GitHub/Microsoft use PKCE. Tokens are not retained. See the privacy links in readme.txt.
+
+Firebase: selecting Firebase phone sign-in loads firebase-app.js and firebase-auth.js version 11.10.0 from www.gstatic.com plus Google's reCAPTCHA. Phone verification is handled by the configured Firebase project. The WordPress server verifies the fresh ID token using identitytoolkit.googleapis.com/v1/accounts:lookup and checks its project, identity, lifetime, phone and replay state. Firebase/reCAPTCHA service terms and Google's regional/billing rules apply. Documentation: https://firebase.google.com/docs/auth/web/phone-auth ; privacy: https://firebase.google.com/support/privacy .
+
+Built-in service inventory (provider name; referenced service/API hosts). A host list identifies service destinations, not a verified privacy-policy URL. Provider contracts and current API availability must be checked with the selected service:
+
+- Kavenegar: api.kavenegar.com, kavenegar.com, wsms.io
+- Meli Payamak: rest.payamak-panel.com, www.melipayamak.com
+- IPPanel: docs.ippanel.com, edge.ippanel.com, ippanel.com, wsms.io
+- Panelchi: See the corresponding service section and configured account endpoint.
+- MaxSMS: See the corresponding service section and configured account endpoint.
+- Faraz SMS: api.iranpayamak.com, iranpayamak.com, wsms.io
+- SMS.ir: See the corresponding service section and configured account endpoint.
+- Bale: See the corresponding service section and configured account endpoint.
+- Custom gateway: wsms.io
+- Webruno SMS: rest.payamak-panel.com
+- DrPayamak: rest.payamak-panel.com
+- Twilio: api.twilio.com
+- Vonage (Nexmo): rest.nexmo.com
+- MessageBird: rest.messagebird.com
+- Plivo: api.plivo.com
+- ClickSend: rest.clicksend.com
+- Clickatell: platform.clickatell.com
+- Telnyx: api.telnyx.com
+- Brevo: api.brevo.com
+- GatewayAPI: gatewayapi.com
+- BulkSMS: api.bulksms.com
+- Amazon SNS: sns.{region}.amazonaws.com
+- Alibaba Cloud SMS: dysmsapi.ap-southeast-1.aliyuncs.com
+- MSG91: api.msg91.com
+- 2Factor: 2factor.in
+- Textlocal: api.textlocal.in
+- TrustSignal: api.trustsignal.io
+- Taqnyat: api.taqnyat.sa
+- kwtSMS: www.kwtsms.com
+- Netgsm: api.netgsm.com.tr
+- Telegram Gateway: See the corresponding service section and configured account endpoint.
+- WhatsApp Cloud API (Meta): See the corresponding service section and configured account endpoint.
+- WhatsApp (UltraMsg): See the corresponding service section and configured account endpoint.
+-  0098Sms: webservice.0098sms.com, www.0098sms.com
+-  160Au: wsms.io, www.160.com.au
+-  18Sms: 18sms.ir
+-  1S2U: 1s2u.com, api.1s2u.io
+-  Ebulksms: api.ebulksms.com, ebulksms.com
+-  Textplode: api.textplode.com, www.textplode.com
+- Adpdigital: adpdigital.com, ws.adpdigital.com
+- Adspanel: adspanel.ir
+- Afe: afe.ir, www.afe.ir
+- Afilnet: www.afilnet.com
+- Africastalking: africastalking.com, api.africastalking.com, help.africastalking.com, wsms.io
+- Altiria: wsms.io, www.altiria.net
+- Aobox: aobox.it, www.aobox.it
+- Aradsms: arad-sms.ir, panel.arad-sms.ir
+- Arkapayamak: api.payamak-panel.com, www.arkapayamak.ir
+- Aruba: adminsms.aruba.it
+- Asanak: asanak.ir, panel.asanak.ir, wsms.io
+- Aspsms: aspsms.com, json.aspsms.com, wsms.io
+- Avalpayam: avalpayam.com, www.avalpayam.com
+- Bandarsms: bandarsms.ir
+- Bestit: panelsms.bestit.co
+- Bulkgate: portal.bulkgate.com, wsms.io, www.bulkgate.com
+- Bulutfon: api.bulutfon.com, bulutfon.com
+- Callifony: access.globalsms.ae, callifony.com, push.globalsms.ae, wsms.io
+- Candoosms: candoosms.com, my.candoosms.com
+- Cellsynt: se-1.cellsynt.net, wsms.io, www.cellsynt.com
+- Chapargah: chapargah.ir, panel.chapargah.ir
+- Cheapglobalsms: cheapglobalsms.com, wsms.io
+- Comilio: api.comilio.it, www.comilio.it
+- Cpsms: api.cpsms.dk
+- Deewan: apis.deewan.sa, deewan.sa
+- Dexatel: api.dexatel.com, dexatel.com
+- Directsend: directsend.co.kr
+- Easysendsms: api.easysendsms.app, easysendsms.com, wsms.io
+- Eazismspro: dashboard.eazismspro.com, eazismspro.com
+- Engy: api.engy.solutions
+- Espay: api.espay.id, espay.id
+- Eurosms: as.eurosms.com, www.eurosms.com
+- Experttexting: experttexting.com, www.experttexting.com
+- Farapayamak: api.payamak-panel.com, www.farapayamak.com
+- Fast2Sms: wsms.io, www.fast2sms.com
+- Firstpayamak: firstpayamak.ir, ui.firstpayamak.ir
+- Fortytwo: controlpanel.fortytwo.com, fortytwo.com, rest.fortytwo.com
+- Gateway: rest.gateway.sa, sms.gateway.sa
+- Ghasedak: gateway.ghasedak.me, gateway.ghasedaksms.com, ghasedak.me
+- Globalvoice: global-voice.net, rest.global-voice.net, retail.global-voice.net
+- Gunisms: api.gunisms.com.au, support.gunisms.com.au
+- Hellosms: api.hellosms.se, dashboard.hellosms.se
+- Hirosms: my.hiro-sms.com, www.hiro-sms.com
+- Hostiran: rest.payamak-panel.com, sms.hostiran.net
+- Hostpinnacle: smsportal.hostpinnacle.co.ke, www.hostpinnacle.co.ke
+- Idehpayam: 87.107.124.66, wsms.io, www.idehpayam.com
+- Imencms: imencms.ir, www.imencms.ir
+- Instantalerts: instantalerts.co, www.springedge.com
+- Iransmspanel: iransmspanel.ir, www.2972.ir
+- Iranspk: iranspk.ir
+- Ismsie: isms.ir, ws3584.isms.ir
+- Jahanpayamak: jahanpayamak.ir, www.jahanpayamak.info
+- Jawalbsms: jawalbsms.ws, www.jawalbsms.ws
+- Jusibe: api.jusibe.com, dashboard.jusibe.com, jusibe.com
+- Labsmobile: api.labsmobile.com, www.labsmobile.com
+- Liveall: sms.liveall.eu, wsms.io, www.liveall.eu
+- Loginpanel: loginpanel.ir, www.loginpanel.ir
+- Logisticsms: api.logisticsms.ir, logisticsms.ir
+- Markazpayamak: api.payamak-panel.com, www.markazpayamak.ir
+- Matinsms: api.kavenegar.com, matinsms.ir
+- Mdpanel: ippanel.com
+- Mediana: api.mediana.ir, apidoc.mediana.ir, developer.mediana.ir, mediana.ir, wsms.io
+- Mensatek: api.mensatek.com, www.mensatek.com
+- Messente: api2.messente.com, wsms.io, www.messente.com
+- Mitto: mitto.ch, rest.mittoapi.com, wsms.io
+- Mobiledotnet: mobile.net.sa
+- Mobilemessage: api.mobilemessage.com.au, wsms.io
+- Msegat: www.msegat.com
+- Mtarget: api-public-2.mtarget.fr, developers.mtarget.fr, mtarget.fr
+- Mydnspanel: mydnspanel.com
+- Nasrpayam: nasrpayam.ir
+- Nesssolution: help.sales.lv, texti.fi, traffic.sales.lv
+- Novin1Sms: www.novin1sms.ir
+- Octopush: api.octopush.com, wsms.io, www.octopush.com
+- Onewaysms: gateway.onewaysms.com.my, onewaysms.com, wsms.io
+- Onlinepanel: 87.107.121.52, onlinepanel.ir
+- Oursms: api.oursms.com, wsms.io, www.oursms.net, www.youtube.com
+- Oxemis: api.oxisms.com, www.oxemis.com
+- Paaz: sms.paaz.ir
+- Parsasms: parsasms.com, www.parsasms.com
+- Parsgreen: login.parsgreen.com, www.parsgreen.com
+- Payamakaria: api.payamak-panel.com, www.payamakaria.ir
+- Payamakpanel: api.payamak-panel.com, payamak-panel.com
+- Payameroz: payameroz.ir, sms.payameroz.ir
+- Payamresan: wsms.io, www.payam-resan.com
+- Persiansms: persian-sms.com, www.persian-sms.com
+- Primotexto: api.primotexto.com, www.primotexto.com
+- Prosms: api.prosms.se, prosms.se, wsms.io
+- Prosmsdk: See the corresponding service section and configured account endpoint.
+- Rayansmspanel: api.payamak-panel.com, rayansmspanel.ir
+- Raygansms: raygansms.com, smspanel.trez.ir, wsms.io
+- Rayo: api.rayosms.com, sms-api-docs.rayo.gr, sms-api.rayo.gr, wsms.io, www.rayo.gr
+- Razpayamak: api.payamak-panel.com, razpayamak.com
+- Reachinteractive: api.reach-interactive.com, reach-interactive.com, wsms.io
+- Revesms: smpp.ajuratech.com
+- Sabanovin: api.sabanovin.com, sabanovin.com
+- Safasms: www.safa-sms.com
+- Sendapp: sendapp.live, sms.sendapp.live
+- Sendappwhatsapp: sendapp.cloud
+- Shreesms: ip.shreesms.net, www.shreesms.net
+- Signalads: panel.signalads.com, signalads.com, wsms.io
+- Slinteractive: slinteractive.com.au, wsms.io, www.slinteractive.com.au
+- Smartsmsgateway: smartsmsgateway.com
+- Sms: api.sms.ir, sms.ir
+- Sms77: gateway.seven.io, wsms.io, www.seven.io
+- Smsapi: api.smsapi.pl, smsapi.pl, ssl.smsapi.pl, wsms.io
+- Smsban: smsban.ir
+- Smsbartar: sms.sms-bartar.com, www.sms-bartar.com
+- Smsbox: core.smsbox.be, smsbox.be, wsms.io, www.jaan.be
+- Smsc: smsc.ua
+- Smscall: webservice.smscall.ir, www.smscall.ir
+- Smsclick: smsclick.info, smsclick.ir
+- Smsdk: api.sms.dk, sms.dk
+- Smsense: retail.smsense.com, smsense.com
+- Smses: 194.0.137.110, sms.es, wsms.io
+- Smsgatewayat: www.sms-gateway.at
+- Smsgatewaycenter: www.smsgateway.center
+- Smsgatewayhub: wsms.io, www.smsgatewayhub.com
+- Smsglobal: api.smsglobal.com, knowledgebase.smsglobal.com, smsglobal.com, smsportal.hostpinnacle.co.ke, wsms.io
+- Smshooshmand: smshooshmand.com
+- Smshosting: api.smshosting.it, www.smshosting.it
+- Smsline: webservice.smsline.ir, www.smsline.ir
+- Smsmelli: smsmelli.com
+- Smsozone: ozonecmc.com, smsozone.com
+- Smspoint: app.smspoint.de
+- Smsservice: mihansmscenter.com, smsservice.ir
+- Smssolutions: eziapi.com, wsms.io, www.smssolutionsaustralia.com.au
+- Smsto: api.sms.to, auth.sms.to, wsms.io
+- Smstoos: 87.107.121.52, smstoos.ir
+- Sonoratecnologia: sonoratecnologia.ddns.net, www.sonoratecnologia.com.br
+- Spirius: get.spiricom.spirius.com, wsms.io, www.spirius.com
+- Ssmss: www.ssmss.ir
+- Sunwaysms: sms.sunwaysms.com, sunwaysms.com
+- Suresms: api.suresms.com, www.suresms.com
+- Textanywhere: api.textanywhere.com, developer.textapp.net, www.textanywhere.net, www.textapp.net
+- Textsms: www.textsms.ir
+- Torpedos: smsplus.com.br
+- Tripadasmsbox: tripadasmsbox.com
+- Tsms: sms.tsms.ir, www.tsms.ir
+- Tubelightcommunications: portal.tubelightcommunications.com
+- Unifonic: basic.unifonic.com, software.unifonic.com, www.unifonic.com
+- Unisender: api.unisender.com, www.unisender.com
+- Uwaziimobile: restapi.uwaziimobile.com, www.uwaziimobile.com
+- Verimor: sms.verimor.com.tr, www.verimor.com.tr
+- Wali: api.wali.chat, app.wali.chat, en.wikipedia.org, wali.chat
+- Websmscy: www.websms.com.cy
+- Zain: www.zain.im

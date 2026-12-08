@@ -5,7 +5,7 @@
 	if (!root) return;
 	const connection = document.getElementById('anar-connections-form');
 	const usage = root.querySelector('[data-active-messages]');
-	const snapshot = () => connection ? JSON.stringify([...new FormData(connection).entries()]) : '';
+	const snapshot = () => connection ? JSON.stringify([...connection.elements].filter(field => field.name && !field.disabled && !field.name.startsWith('anar_connection_view_') && !/\[connection_(category|provider)\]$/.test(field.name) && !(field.dataset.lazyDefault !== undefined && field.dataset.lazyDefault === field.value) && (!['checkbox', 'radio'].includes(field.type) || field.checked)).map(field => [field.name, field.value])) : '';
 	let savedConnection = snapshot();
 	function draft() {
 		if (!usage || !connection) return;
@@ -23,6 +23,7 @@
 	}
 	async function submit(form, check) {
 		if (!form.reportValidity() || form.dataset.busy === '1') return;
+		if (Number(form.dataset.pendingPanels || 0) > 0) { report(form.dataset.scopedSettings, config.loadingProvider, true); return; }
 		const scope = form.dataset.scopedSettings;
 		const data = new FormData(form); data.set('action', check ? 'anar_connection_check' : 'anar_settings_save');
 		const buttons = [...root.querySelectorAll('[form="' + form.id + '"][type="submit"], [data-connection-check]')];

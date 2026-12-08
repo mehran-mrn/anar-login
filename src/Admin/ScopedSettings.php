@@ -42,12 +42,14 @@ final class ScopedSettings {
 				$input[ $key ] = $number;
 			}
 		} elseif ( 'connections' === $scope ) {
-			$selected = is_scalar( $input['sms_provider'] ?? null ) ? sanitize_key( $input['sms_provider'] ) : '';
-			if ( 'bale' === $selected || ! isset( $providers[ $selected ] ) ) {
-				return new WP_Error( 'anar_provider', __( 'Choose an available SMS provider.', 'anar-toolkit' ) );
+			$messenger = 'messengers' === ( $input['connection_category'] ?? '' );
+			$raw_selected = $messenger ? ( $input['connection_provider'] ?? '' ) : ( $input['sms_provider'] ?? '' );
+			$selected = is_scalar( $raw_selected ) ? sanitize_key( (string) $raw_selected ) : '';
+			if ( ! isset( $providers[ $selected ] ) || in_array( $selected, Settings::messengers(), true ) !== $messenger ) {
+				return new WP_Error( 'anar_provider', __( 'Choose an available provider in this category.', 'anar-toolkit' ) );
 			}
 			$keys = array_merge(
-				array( 'sms_provider', 'sms_provider_confirmed' ),
+				$messenger ? array() : array( 'sms_provider', 'sms_provider_confirmed' ),
 				array_map(
 					static function ( $key ) {
 						return 'provider_' . $key;
@@ -61,8 +63,8 @@ final class ScopedSettings {
 		$merged = array_replace( $current, array_intersect_key( $input, array_flip( $keys ) ) );
 		$clean = $settings->sanitize( $merged, $providers );
 		if ( 'connections' === $scope ) {
-			$key = $clean['sms_provider'];
-			if ( ! isset( $providers[ $key ] ) || 'bale' === $key ) {
+			$key = $selected;
+			if ( ! isset( $providers[ $key ] ) ) {
 				return new WP_Error( 'anar_provider', __( 'Choose an available SMS provider.', 'anar-toolkit' ) );
 			}
 			$ready = ProviderStatus::ready_config( $providers[ $key ], $clean[ 'provider_' . $key ] ?? array() );
@@ -88,7 +90,9 @@ final class ScopedSettings {
 		if ( ! is_wp_error( $values ) ) {
 			update_option( Settings::OPTION_KEY, $values, false );
 			$saved = (array) get_option( Settings::OPTION_KEY );
-			$verify = 'otp' === $scope ? array_keys( self::otp_fields() ) : array( 'sms_provider', 'provider_' . $values['sms_provider'] );
+			$messenger = 'connections' === $scope && 'messengers' === ( $input['connection_category'] ?? '' );
+			$connection_key = $messenger ? sanitize_key( $input['connection_provider'] ?? '' ) : $values['sms_provider'];
+			$verify = 'otp' === $scope ? array_keys( self::otp_fields() ) : ( $messenger ? array( 'provider_' . $connection_key ) : array( 'sms_provider', 'provider_' . $connection_key ) );
 			foreach ( $verify as $key ) {
 				if ( ( $saved[ $key ] ?? null ) !== $values[ $key ] ) {
 					$values = new WP_Error( 'anar_save_failed', __( 'Settings could not be saved. Your changes are still here; please try again.', 'anar-toolkit' ) );
@@ -96,7 +100,7 @@ final class ScopedSettings {
 				}
 			}
 		}
-		$text = is_wp_error( $values ) ? $values->get_error_message() : ( 'otp' === $scope ? __( 'Code generation settings saved.', 'anar-toolkit' ) : __( 'Connection settings saved. This provider now sends all SMS.', 'anar-toolkit' ) );
+		$text = is_wp_error( $values ) ? $values->get_error_message() : ( 'otp' === $scope ? __( 'Code generation settings saved.', 'anar-toolkit' ) : ( 'messengers' === ( $input['connection_category'] ?? '' ) ? __( 'Messenger connection saved.', 'anar-toolkit' ) : __( 'Connection settings saved. This provider now sends all SMS.', 'anar-toolkit' ) ) );
 		if ( wp_doing_ajax() ) {
 			if ( is_wp_error( $values ) ) {
 				wp_send_json_error( array( 'text' => $text ), 422 );
@@ -144,6 +148,7 @@ final class ScopedSettings {
 		foreach ( array( 'connections' ) as $scope ) {
 			?>
 			<form id="anar-<?php echo esc_attr( $scope ); ?>-form" data-scoped-settings="<?php echo esc_attr( $scope ); ?>" action="<?php echo esc_url( admin_url( 'admin-post.php' ) ); ?>" method="post">
+				<input type="hidden" name="<?php echo esc_attr( Settings::OPTION_KEY ); ?>[connection_category]" value="sms"><input type="hidden" name="<?php echo esc_attr( Settings::OPTION_KEY ); ?>[connection_provider]" value="<?php echo esc_attr( ( new Settings() )->get( 'sms_provider' ) ); ?>">
 				<input type="hidden" name="action" value="anar_settings_save"><input type="hidden" name="scope" value="<?php echo esc_attr( $scope ); ?>"><?php wp_nonce_field( 'anar_settings_save' ); ?>
 			</form>
 			<?php

@@ -45,7 +45,7 @@ final class ProviderStatus {
 		$ready = array();
 		$incomplete = array();
 		foreach ( $providers as $key => $provider ) {
-			if ( $sms_only && 'bale' === $key ) {
+			if ( $sms_only && $provider instanceof AbstractProvider && 'messengers' === $provider->category() ) {
 				continue;
 			}
 			if ( self::ready( $provider ) ) {

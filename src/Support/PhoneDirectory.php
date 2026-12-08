@@ -36,6 +36,9 @@ final class PhoneDirectory {
 	 * @return string[]
 	 */
 	public static function spellings( $phone ) {
+		if ( 0 !== strpos( $phone, '+98' ) ) {
+			return array( $phone, '00' . ltrim( $phone, '+' ) );
+		}
 		return array_values( array_unique( array( $phone, ltrim( $phone, '+' ), Identity::local_phone( $phone ) ) ) );
 	}
 

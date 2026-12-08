@@ -107,8 +107,24 @@
 		card.dataset.anarReady = '1';
 		// Read on use: the popup updates data-redirect to match the link that opened it.
 		const cardRedirect = () => card.dataset.redirect || redirectTo;
+		card.querySelectorAll('[data-firebase]').forEach(root => {
+			root.addEventListener('submit', event => event.preventDefault());
+			root.addEventListener('toggle', async () => {
+				if (!root.open || root.dataset.ready) return;
+				root.dataset.ready = '1'; const button = root.querySelector('button'); button.disabled = true;
+				try { const module = await import(config.firebaseScript); await module.connect(root, request, cardRedirect); }
+				catch (error) { root.dataset.ready = ''; root.querySelector('[data-firebase-status]').textContent = strings.network; }
+				finally { button.disabled = false; }
+			});
+		});
 		const identityForm = card.querySelector('.anar-form--identity');
 		const codeForm = card.querySelector('.anar-form--code');
+		card.querySelectorAll('[data-social-login]').forEach(button => button.addEventListener('click', () => {
+			const url = new URL(button.href); url.searchParams.set('return', window.location.href);
+			if (cardRedirect()) url.searchParams.set('redirect', cardRedirect());
+			else url.searchParams.delete('redirect');
+			button.href = url.toString();
+		}));
 		const google = card.querySelector('.anar-btn--google');
 		if (google) {
 			google.addEventListener('click', () => {
@@ -131,10 +147,48 @@
 		});
 		if (!identityForm || !codeForm) return;
 		const identityInput = identityForm.querySelector('[name="identity"]');
+		const country = identityForm.querySelector('[data-phone-country]');
+		if (country) {
+			const prefix = identityForm.querySelector('[data-phone-country-label]');
+			const syncCountry = () => {
+				const value = latinDigits(identityInput.value).trim();
+				country.closest('.anar-country').hidden = value.includes('@');
+				const international = value.replace(/^00/, '+').replace(/[\s().-]/g, '');
+				if (international.startsWith('+')) {
+					const match = [...country.options].filter(option => international.startsWith(option.value)).sort((a, b) => b.value.length - a.value.length)[0];
+					if (match) {
+						country.value = match.value;
+						identityInput.value = international.slice(match.value.length);
+					}
+				}
+				prefix.textContent = country.value;
+			};
+			country.addEventListener('change', () => { prefix.textContent = country.value; });
+			identityInput.addEventListener('input', syncCountry);
+			syncCountry();
+		}
 		const identitySubmit = identityForm.querySelector('[type="submit"]');
 		const honeypot = identityForm.querySelector('[name="website"]');
 		const codeInput = codeForm.querySelector('[name="code"]');
 		const codeSubmit = codeForm.querySelector('[type="submit"]');
+		// One real input preserves paste, password-manager autofill and WebOTP.
+		if (codeInput.dataset.codeStyle === 'boxes') {
+			const wrap = document.createElement('div'); wrap.className = 'anar-otp-boxes';
+			wrap.style.setProperty('--anar-digits', otpLength);
+			const cells = document.createElement('div'); cells.className = 'anar-otp-boxes__cells';
+			cells.setAttribute('aria-hidden', 'true');
+			for (let i = 0; i < otpLength; i++) cells.appendChild(document.createElement('span'));
+			codeInput.before(wrap); wrap.append(cells, codeInput);
+			const sync = () => {
+				const value = latinDigits(codeInput.value).replace(/\D/g, '').slice(0, otpLength);
+				[...cells.children].forEach((cell, index) => {
+					cell.textContent = value[index] || '';
+					cell.classList.toggle('is-current', document.activeElement === codeInput && index === Math.min(codeInput.selectionStart || 0, otpLength - 1));
+				});
+			};
+			['input', 'focus', 'blur', 'keyup', 'click'].forEach(name => codeInput.addEventListener(name, sync));
+			new MutationObserver(sync).observe(codeForm, { attributes: true, attributeFilter: ['hidden'] }); sync();
+		}
 		const remember = codeForm.querySelector('[name="remember"]');
 		const sentLabel = card.querySelector('.anar-code-copy__identity');
 		const notice = card.querySelector('.anar-notice');
@@ -210,7 +264,7 @@
 			}
 			loading(trigger, false);
 			sentTo = identity;
-			sentLabel.textContent = identity;
+			sentLabel.textContent = result.masked_identity || identity;
 			codeInput.value = '';
 			codeInput.classList.remove('is-invalid');
 			showStep('code');
@@ -333,6 +387,9 @@
 		identityForm.addEventListener('submit', (event) => {
 			event.preventDefault();
 			identity = latinDigits(identityInput.value).trim();
+			if (country && identity && !identity.includes('@') && !/^(?:\+|00)/.test(identity)) {
+				identity = country.value + identity.replace(/^0/, '').replace(/[\s().-]/g, '');
+			}
 			if (!identity) {
 				message(strings.identityRequired, 'error');
 				identityInput.focus();

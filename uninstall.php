@@ -71,6 +71,12 @@ $wpdb->delete( $wpdb->usermeta, array( 'meta_key' => '_anar_digits_migration_not
 $wpdb->delete( $wpdb->usermeta, array( 'meta_key' => '_anar_google_setup_test' ), array( '%s' ) );
 $wpdb->delete( $wpdb->usermeta, array( 'meta_key' => '_anar_google_sub' ), array( '%s' ) );
 $wpdb->delete( $wpdb->usermeta, array( 'meta_key' => '_anar_google_avatar' ), array( '%s' ) );
+foreach ( array( 'facebook', 'github', 'microsoft' ) as $anar_social_provider ) {
+	$wpdb->delete( $wpdb->usermeta, array( 'meta_key' => '_anar_social_' . $anar_social_provider ), array( '%s' ) );
+}
+foreach ( array( 'anar_social_create_', '_transient_anar_social_', '_transient_timeout_anar_social_', '_transient_anar_firebase_', '_transient_timeout_anar_firebase_' ) as $anar_auth_prefix ) {
+	$wpdb->query( $wpdb->prepare( 'DELETE FROM %i WHERE option_name LIKE %s', $wpdb->options, $wpdb->esc_like( $anar_auth_prefix ) . '%' ) );
+}
 delete_option( 'anar_login_settings' );
 delete_option( 'anar_login_db_version' );
 delete_option( 'anar_login_theme_logo' );

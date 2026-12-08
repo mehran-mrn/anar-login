@@ -96,7 +96,7 @@ final class OtpService {
 
 		$sent = $this->send_code( $identity );
 
-		return is_wp_error( $sent ) ? $sent : $this->generic_request_response( $identity['channel'] );
+		return is_wp_error( $sent ) ? $sent : array_merge( $this->generic_request_response( $identity['channel'] ), array( 'masked_identity' => Identity::mask( $identity['identity'] ) ) );
 	}
 
 	/**
@@ -230,7 +230,7 @@ final class OtpService {
 			return $identity;
 		}
 		if ( 'sms' !== $identity['channel'] ) {
-			return new WP_Error( 'anar_invalid_identity', __( 'Please enter a valid Iranian mobile number.', 'anar-toolkit' ), array( 'status' => 400 ) );
+			return new WP_Error( 'anar_invalid_identity', __( 'Please enter a valid mobile number with its country code.', 'anar-toolkit' ), array( 'status' => 400 ) );
 		}
 
 		$code = CodeChallenge::generate( absint( $this->settings->get( 'otp_length', 5 ) ) );
@@ -270,9 +270,12 @@ final class OtpService {
 			return $identity;
 		}
 
+		$policy = IdentityPolicy::check( $identity, $this->settings );
+		if ( is_wp_error( $policy ) ) {
+			return $policy; }
 		$mode = (string) $this->settings->get( 'identity_mode', 'both' );
 		if ( 'phone' === $mode && 'sms' !== $identity['channel'] ) {
-			return new WP_Error( 'anar_invalid_identity', __( 'Please enter a valid Iranian mobile number.', 'anar-toolkit' ), array( 'status' => 400 ) );
+			return new WP_Error( 'anar_invalid_identity', __( 'Please enter a valid mobile number with its country code.', 'anar-toolkit' ), array( 'status' => 400 ) );
 		}
 		if ( 'email' === $mode && 'email' !== $identity['channel'] ) {
 			return new WP_Error( 'anar_invalid_identity', __( 'Please enter a valid email address.', 'anar-toolkit' ), array( 'status' => 400 ) );

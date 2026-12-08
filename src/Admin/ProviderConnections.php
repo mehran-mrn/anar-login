@@ -35,7 +35,7 @@ final class ProviderConnections {
 					$group = array_filter(
 						$providers,
 						static function ( $provider ) use ( $category ) {
-							return ( 'bale' === $provider->key() ) === ( 'messengers' === $category );
+							return ( $provider instanceof AbstractProvider && 'messengers' === $provider->category() ) === ( 'messengers' === $category );
 						}
 					);
 					$view = 'sms' === $category ? $value['sms_provider'] : 'bale';
@@ -43,12 +43,17 @@ final class ProviderConnections {
 						?>
 
 					<?php else : ?>
-					<p><?php esc_html_e( 'Bale sends verification codes only. No message template is needed.', 'anar-toolkit' ); ?></p>
+					<p><?php esc_html_e( 'Configure each messenger separately. Only enable the services you want in Sign-in methods.', 'anar-toolkit' ); ?></p>
 					<?php endif; ?>
 
-						<div class="anar-provider-grid" data-provider-connections>
+						<div class="anar-provider-filters">
+			<label><?php esc_html_e( 'Search providers', 'anar-toolkit' ); ?><input type="search" data-provider-search autocomplete="off"></label>
+			<label><?php esc_html_e( 'Region', 'anar-toolkit' ); ?><select data-provider-region><option value=""><?php esc_html_e( 'All regions', 'anar-toolkit' ); ?></option><option value="iran"><?php esc_html_e( 'Iran', 'anar-toolkit' ); ?></option><option value="international"><?php esc_html_e( 'International', 'anar-toolkit' ); ?></option></select></label>
+			<label><input type="checkbox" data-provider-configured> <?php esc_html_e( 'Configured only', 'anar-toolkit' ); ?></label>
+		</div>
+		<div class="anar-provider-grid" data-provider-connections>
 							<?php foreach ( $group as $key => $provider ) : ?>
-								<label class="anar-provider <?php echo $key === $view ? 'is-selected' : ''; ?>">
+								<label title="<?php echo esc_attr( $provider->title() ); ?>" data-provider-card data-search="<?php echo esc_attr( $key . ' ' . $provider->title() ); ?>" data-region="<?php echo ( method_exists( $provider, 'region' ) && 'iran' === $provider->region() ) || in_array( $key, array( 'kavenegar', 'melipayamak', 'ippanel', 'panelchi', 'maxsms', 'farazsms', 'smsir', 'bale', 'webruno', 'drpayamak' ), true ) ? 'iran' : 'international'; ?>" data-configured="<?php echo ProviderStatus::ready( $provider ) ? '1' : '0'; ?>" class="anar-provider <?php echo $key === $view ? 'is-selected' : ''; ?>">
 									<input form="anar-connections-form" type="radio" name="<?php echo 'sms' === $category ? esc_attr( Settings::OPTION_KEY . '[sms_provider]' ) : 'anar_connection_view_messengers'; ?>" value="<?php echo esc_attr( $key ); ?>" <?php checked( $view, $key ); ?>>
 									<?php
 									if ( 'melipayamak' === $key ) :
@@ -64,8 +69,47 @@ final class ProviderConnections {
 							<?php endforeach; ?>
 						</div>
 
-						<?php foreach ( $group as $key => $provider ) : ?>
-							<div class="anar-card anar-provider-settings" data-provider="<?php echo esc_attr( $key ); ?>" data-required-fields="<?php echo esc_attr( wp_json_encode( self::required( $provider ) ) ); ?>" <?php echo $key === $view ? '' : 'hidden'; ?>>
+						<p data-provider-count role="status" aria-live="polite"></p><button type="button" class="button" data-provider-more><?php esc_html_e( 'Show all providers', 'anar-toolkit' ); ?></button>
+						<div data-provider-panel-status role="status" hidden></div>
+						<?php
+						foreach ( $group as $key => $provider ) {
+							if ( $key === $view ) {
+								self::panel( $provider, $value ); }
+						}
+						?>
+
+
+				<?php endif; ?>
+			</div>
+			<?php
+		endforeach;
+		?>
+		<div class="anar-scoped-actions"><button type="submit" form="anar-connections-form" class="button button-primary"><?php esc_html_e( 'Save connection settings', 'anar-toolkit' ); ?></button><button type="button" class="button" data-connection-check><?php esc_html_e( 'Check connection', 'anar-toolkit' ); ?></button><?php Help::button( __( 'Checks the selected account without sending an SMS. It does not save your changes.', 'anar-toolkit' ) ); ?><span data-scoped-feedback="connections" role="status" aria-live="polite" hidden></span></div>
+		<?php
+		self::usage();
+	}
+
+	public static function register() {
+		add_action( 'wp_ajax_anar_provider_panel', array( self::class, 'load_panel' ) );
+	}
+
+	public static function load_panel() {
+		if ( ! current_user_can( 'manage_options' ) ) {
+			wp_send_json_error( array(), 403 ); }
+		check_ajax_referer( 'anar_settings_save', 'nonce' );
+		$key = isset( $_GET['provider'] ) && is_string( $_GET['provider'] ) ? sanitize_key( $_GET['provider'] ) : '';
+		$provider = \Anar\Login\Messaging\ProviderRegistry::shared()->all()[ $key ] ?? null;
+		if ( ! $provider ) {
+			wp_send_json_error( array(), 404 ); }
+		ob_start();
+		self::panel( $provider, ( new Settings() )->all() );
+		wp_send_json_success( array( 'html' => ob_get_clean() ) );
+	}
+
+	public static function panel( $provider, $value ) {
+		$key = $provider->key();
+		?>
+<div class="anar-card anar-provider-settings" data-provider="<?php echo esc_attr( $key ); ?>" data-required-fields="<?php echo esc_attr( wp_json_encode( self::required( $provider ) ) ); ?>" >
 								<?php
 								if ( 'melipayamak' === $key ) {
 									MeliOffer::card(); }
@@ -90,11 +134,15 @@ final class ProviderConnections {
 
 										$config     = isset( $value[ 'provider_' . $key ] ) ? $value[ 'provider_' . $key ] : array();
 										$definition = Settings::field_definition( $definition );
-										$is_secret  = in_array( $field, ( new Settings() )->secret_fields(), true );
+										$is_secret  = ( Settings::is_secret_field( $field ) || in_array( $field, ( new Settings() )->secret_fields(), true ) );
 										$name       = Settings::OPTION_KEY . '[provider_' . $key . '][' . $field . ']';
 										$current    = (string) ( $config[ $field ] ?? '' );
 										?>
-										<label class="<?php echo 'textarea' === $definition['type'] || 'url' === $definition['type'] ? 'anar-fields-grid__wide' : ''; ?>">
+										<?php
+										if ( 'recipient_format' === $field ) :
+											?>
+											<details class="anar-advanced"><summary><?php esc_html_e( 'Advanced provider settings', 'anar-toolkit' ); ?></summary><?php endif; ?>
+<label class="<?php echo 'textarea' === $definition['type'] || 'url' === $definition['type'] ? 'anar-fields-grid__wide' : ''; ?>">
 											<span><?php echo esc_html( $definition['label'] ); ?></span>
 											<?php if ( 'select' === $definition['type'] ) : ?>
 												<select form="anar-connections-form" name="<?php echo esc_attr( $name ); ?>">
@@ -111,22 +159,16 @@ final class ProviderConnections {
 												<small><?php echo esc_html( $definition['help'] ); ?></small>
 											<?php endif; ?>
 										</label>
+										<?php
+										if ( 'recipient_format' === $field ) :
+											?>
+											</details><?php endif; ?>
 									<?php endforeach; ?>
 								</div>
 
 
 							</div>
-						<?php endforeach; ?>
-
-
-				<?php endif; ?>
-			</div>
-			<?php
-		endforeach;
-		?>
-		<div class="anar-scoped-actions"><button type="submit" form="anar-connections-form" class="button button-primary"><?php esc_html_e( 'Save connection settings', 'anar-toolkit' ); ?></button><button type="button" class="button" data-connection-check><?php esc_html_e( 'Check connection', 'anar-toolkit' ); ?></button><?php Help::button( __( 'Checks the selected account without sending an SMS. It does not save your changes.', 'anar-toolkit' ) ); ?><span data-scoped-feedback="connections" role="status" aria-live="polite" hidden></span></div>
 		<?php
-		self::usage();
 	}
 
 	private static function required( $provider ) {

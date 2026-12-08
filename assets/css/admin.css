@@ -1209,3 +1209,8 @@
 .anar-google-test [data-google-test-result]{padding:10px 12px;border-radius:8px;background:#fff;overflow-wrap:anywhere}
 .anar-google-test [data-status="success"]{background:#e3f5eb;color:#1d6b49}
 .anar-google-test [data-status="stale"],.anar-google-test [data-status="unknown"],.anar-google-test [data-status="client"],.anar-google-test [data-status="network"],.anar-google-test [data-status="redirect"]{background:#fff4e5;color:#8a4b00}
+
+.anar-provider-filters {display:flex;flex-wrap:wrap;gap:12px;align-items:end;margin:16px 0;}
+.anar-provider-filters label {display:flex;flex-direction:column;gap:6px;}
+.anar-provider-filters input[type="search"] {min-width:220px;}
+.anar-admin [data-provider-card][hidden] {display:none!important;}

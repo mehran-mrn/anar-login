@@ -14,6 +14,18 @@ use WP_Error;
 defined( 'ABSPATH' ) || exit;
 
 abstract class AbstractProvider implements SmsProviderInterface {
+	/** Capabilities keep third-party provider contracts backward compatible. */
+	public function supports_template() {
+		return true;
+	}
+
+	public function category() {
+		return 'sms';
+	}
+
+	public function code_only() {
+		return false;
+	}
 	/**
 	 * Settings.
 	 *

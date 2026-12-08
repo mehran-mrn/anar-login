@@ -23,6 +23,26 @@ final class LoginSetup {
 		$methods = $value['login_methods'];
 		$status = SignInMethods::status( $value );
 		$labels = SignInMethods::labels();
+		$providers = \Anar\Login\Messaging\ProviderRegistry::shared()->all();
+		foreach ( Settings::messengers() as $key ) {
+			if ( isset( $providers[ $key ] ) ) {
+				$labels[ $key ] = $providers[ $key ]->title();
+				$status[ $key ] = array( 'ready' => \Anar\Login\Messaging\ProviderStatus::ready( $providers[ $key ] ), 'status' => __( 'Needs configuration', 'anar-toolkit' ) );
+			}
+		}
+		foreach ( \Anar\Login\Auth\SocialAuth::providers() as $key => $label ) {
+			if ( ! empty( $value['social_accounts'][ $key ]['enabled'] ) ) {
+				$methods[] = $key;
+				$labels[ $key ] = $label;
+				$status[ $key ] = array( 'ready' => \Anar\Login\Auth\SocialAuth::ready( $key, $value ), 'status' => __( 'Needs configuration', 'anar-toolkit' ) );
+			}
+		}
+		if ( ! empty( $value['firebase']['enabled'] ) ) {
+			$methods[] = 'firebase';
+			$labels['firebase'] = 'Firebase';
+			$status['firebase'] = array( 'ready' => \Anar\Login\Auth\FirebaseAuth::ready( $value ), 'status' => __( 'Needs configuration', 'anar-toolkit' ) );
+		}
+
 		$enabled = array_intersect_key( $labels, array_flip( $methods ) );
 		if ( ! empty( $value['google_enabled'] ) ) {
 			$enabled['google'] = $labels['google'];
@@ -35,7 +55,7 @@ final class LoginSetup {
 		}
 		$first_missing = (string) key( $missing );
 		$connect_action = array( 'general', __( 'Open sign-in methods', 'anar-toolkit' ), '' );
-		if ( 'sms' === $first_missing || 'bale' === $first_missing ) {
+		if ( in_array( $first_missing, Settings::mobile_methods(), true ) ) {
 			$connect_action = array( 'sms', __( 'Open service providers', 'anar-toolkit' ), 'sms' === $first_missing ? 'sms' : 'messengers' );
 		}
 		$message_errors = in_array( 'sms', $methods, true ) ? \Anar\Login\Messaging\MessageSettings::errors( 'login_otp', \Anar\Login\Messaging\MessageSettings::get( 'login_otp' ) ) : array();

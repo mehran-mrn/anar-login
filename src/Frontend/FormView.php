@@ -21,8 +21,9 @@ final class FormView {
 	public static function open( Settings $settings, $class, $redirect, $title, $intro = '', $badge = '' ) {
 		$direction = is_rtl() ? 'rtl' : 'ltr';
 		ob_start();
+		echo FormStyle::custom( $settings ); // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped -- Restricted scoped CSS.
 		?>
-		<section class="anar-auth <?php echo esc_attr( $class . ' anar-auth--' . $settings->get( 'form_preset', 'card' ) ); ?>" dir="<?php echo esc_attr( $direction ); ?>" data-redirect="<?php echo esc_url( $redirect ? wp_validate_redirect( $redirect, '' ) : '' ); ?>" style="--anar-accent:<?php echo esc_attr( $settings->get( 'brand_color', '#d81b3f' ) ); ?>">
+		<section class="anar-auth <?php echo esc_attr( $class . ' anar-auth--' . $settings->get( 'form_preset', 'card' ) ); ?>" dir="<?php echo esc_attr( $direction ); ?>" data-redirect="<?php echo esc_url( $redirect ? wp_validate_redirect( $redirect, '' ) : '' ); ?>" style="<?php echo esc_attr( FormStyle::variables( $settings ) ); ?>">
 			<div class="anar-auth__glow" aria-hidden="true"></div>
 			<header class="anar-auth__header">
 				<?php $logo = self::logo( $settings ); ?>

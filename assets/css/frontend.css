@@ -228,6 +228,54 @@ body.anar-wp-login .anar-registration .mrnf-form {
 	position: relative;
 }
 
+.anar-input-wrap--country {
+	display: flex;
+	align-items: center;
+	direction: ltr;
+	min-width: 0;
+	border: 1px solid var(--anar-line, #ded6d9);
+	border-radius: var(--anar-input-radius, 14px);
+	background: var(--anar-surface, #fff);
+	transition: border-color .2s, box-shadow .2s;
+}
+
+.anar-input-wrap--country:focus-within {
+	border-color: var(--anar-accent);
+	box-shadow: 0 0 0 4px color-mix(in srgb, var(--anar-accent) 10%, transparent);
+}
+
+.anar-country {
+	position: relative;
+	display: inline-flex;
+	align-items: center;
+	justify-content: center;
+	gap: 7px;
+	flex: 0 0 88px;
+	align-self: stretch;
+	margin: 8px 0;
+	border-right: 1px solid var(--anar-line, #ded6d9);
+	color: var(--anar-ink);
+	font: 700 14px var(--anar-font);
+}
+
+.anar-country[hidden] { display: none; }
+.anar-country select {
+	position: absolute;
+	inset: 0;
+	width: 100%;
+	height: 100%;
+	margin: 0;
+	opacity: 0;
+	cursor: pointer;
+	font: 400 16px var(--anar-font);
+}
+
+.anar-country:focus-within {
+	outline: 2px solid var(--anar-accent);
+	outline-offset: -3px;
+	border-radius: 8px;
+}
+
 .anar-input-wrap svg {
 	position: absolute;
 	top: 50%;
@@ -267,6 +315,26 @@ body.anar-wp-login .anar-registration .mrnf-form {
 .anar-fields input:focus {
 	border-color: var(--anar-accent);
 	box-shadow: 0 0 0 4px color-mix(in srgb, var(--anar-accent) 10%, transparent);
+}
+
+.anar-input-wrap--country > svg { display: none; }
+.anar-input-wrap .anar-country svg {
+	position: static;
+	width: 12px;
+	height: 12px;
+	transform: none;
+	pointer-events: none;
+}
+.anar-auth .anar-form .anar-input-wrap--country > input {
+	flex: 1 1 0;
+	min-width: 0;
+	width: 0;
+	height: 50px;
+	padding: 0 14px;
+	border: 0;
+	border-radius: var(--anar-input-radius, 14px);
+	background: transparent;
+	box-shadow: none;
 }
 
 .anar-btn {
@@ -409,7 +477,7 @@ body.anar-wp-login .anar-registration .mrnf-form {
 
 .anar-code-copy {
 	display: grid;
-	gap: 5px;
+	gap: 12px;
 	margin: 5px 0 10px;
 	text-align: center;
 }
@@ -421,6 +489,21 @@ body.anar-wp-login .anar-registration .mrnf-form {
 .anar-code-copy span {
 	color: var(--anar-muted);
 	font-size: 12px;
+}
+
+.anar-code-copy .anar-code-copy__identity {
+	justify-self: center;
+	max-width: 100%;
+	padding: 10px 20px;
+	border: 1px solid var(--anar-line, #eee7e9);
+	border-radius: var(--anar-input-radius, 14px);
+	background: color-mix(in srgb, var(--anar-accent) 4%, var(--anar-surface, #fff));
+	color: var(--anar-ink);
+	font-size: 15px;
+	font-weight: 700;
+	font-variant-numeric: tabular-nums;
+	letter-spacing: 1px;
+	overflow-wrap: anywhere;
 }
 
 .anar-form .anar-code-input {
@@ -1296,3 +1379,13 @@ body.anar-wp-login .anar-security-card form { margin: 0; padding: 0; border: 0; 
 }
 
 .anar-recovery-alternative{margin-top:20px;padding:16px;border:1px solid #e5e7eb;border-radius:12px}.anar-recovery-alternative summary{cursor:pointer;font-weight:600}.anar-recovery-alternative p{line-height:1.9}.anar-recovery-codes{white-space:pre-wrap;overflow-wrap:anywhere;padding:16px;background:#f3f5f8;border-radius:10px;font:12px/2 monospace;text-align:left}
+
+/* No extra requests for embedded or lazy-loaded forms. */
+.anar-auth { background:var(--anar-surface,#fff); border:var(--anar-border-width,1px) solid var(--anar-line,#eee7e9); border-radius:var(--anar-radius,28px); }
+.anar-auth input:not([type="checkbox"]):not([type="radio"]), .anar-auth .anar-btn { border-radius:var(--anar-input-radius,14px); }
+.anar-otp-boxes { position:relative; direction:ltr; width:100%; min-width:0; }
+.anar-otp-boxes__cells { display:grid; grid-template-columns:repeat(var(--anar-digits),minmax(0,1fr)); gap:clamp(3px,1.5vw,9px); }
+.anar-otp-boxes__cells span { display:grid; place-items:center; height:56px; border:1px solid var(--anar-line); border-radius:var(--anar-input-radius,14px); background:var(--anar-surface,#fff); color:var(--anar-ink); font-size:24px; font-weight:700; }
+.anar-otp-boxes__cells .is-current { outline:2px solid var(--anar-accent); outline-offset:1px; }
+.anar-auth .anar-otp-boxes input.anar-code-input { position:absolute; inset:0; width:100%; height:100%; margin:0; opacity:0; color:transparent; caret-color:transparent; background:transparent; border:0; cursor:text; font-size:24px; }
+.anar-otp-boxes:has(.is-invalid) .anar-otp-boxes__cells span { border-color:#c92a2a; }

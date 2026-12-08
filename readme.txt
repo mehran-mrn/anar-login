@@ -1,27 +1,36 @@
 === Anar Toolkit – SMS Login, Recovery & Marketing for WooCommerce ===
 Contributors: mrnwp
-Tags: sms, woocommerce, abandoned-cart, otp, notifications
+Tags: otp, sms, social-login, woocommerce, abandoned-cart
 Requires at least: 6.2
 Tested up to: 7.2
 Requires PHP: 7.4
-Stable tag: 1.17.1
+Stable tag: 2.0.0
 License: GPLv2 or later
 License URI: https://www.gnu.org/licenses/gpl-2.0.html
 
-SMS login, password reset, cart recovery, order alerts and customer campaigns for WooCommerce.
+SMS OTP and social login with 180 SMS providers, WhatsApp, Telegram, Google and Facebook. Includes cart recovery and WooCommerce notifications.
 
 == Description ==
 
-Anar Toolkit adds modular sign-in, purchase recovery and customer communication tools to WordPress and WooCommerce. Enable only the capabilities your store needs.
+Anar Toolkit brings SMS OTP login, email verification, social login and abandoned cart recovery to WordPress and WooCommerce. Choose from 180 built-in SMS providers, a custom HTTPS gateway and five messenger connections. Use Twilio, Vonage, MessageBird, Plivo, Kavenegar, Meli Payamak and many regional services from one compact settings screen. Enable the sign-in, recovery and customer communication tools your site needs.
 
 **Questions, problems, or suggestions?** Visit the [Anar homepage and support discussion](https://mrnwp.ir/anar/#respond). I will do my best to help you and resolve your issue as quickly as possible. Email and phone are optional and are not displayed publicly. You can ask a question without leaving a rating.
 
 = Sign-in and accounts =
-* Iranian SMS codes, email codes, Google sign-in and optional Bale OTP.
+* International SMS/email codes; Google, Facebook, GitHub and Microsoft sign-in; optional Firebase phone authentication.
+* Telegram Gateway, WhatsApp Cloud API (Meta), WhatsApp via UltraMsg or SendApp, and Bale verification.
+* Single-field or digit-box code entry; form colors, borders, radius and scoped popup CSS.
+* Optional inline country selector, country-code restrictions and phone/email-domain blocklists; a styled, masked destination card when entering the code.
 * SMS password recovery, two-step verification, authenticator apps and passkeys.
 * Verified mobile-number changes, adaptive bot checks and optional MRN Forms registration.
 * On-demand popup, WooCommerce account/checkout integration and block-editor blocks.
+* Optional required Anar sign-in before classic or block checkout, returning customers to their cart at checkout.
 * Elementor widgets for sign-in, the account button and cart recovery.
+
+= Built-in international and regional gateways =
+The installable package includes 186 sender connectors, including a custom HTTP gateway and five messenger transports. No WP SMS installation, paid Anar extension or remote code download is required. Six initial cards, instant search, region/configuration filters and on-demand settings keep setup compact. The full catalog is limited to administration; delivery loads only the selected definition and transport. Template/text controls follow each adapter's capabilities. Provider accounts, regional availability and service charges remain separate. Test with your own account before production use.
+
+SMS providers: Kavenegar, Meli Payamak, IPPanel, Panelchi, MaxSMS, Faraz SMS, SMS.ir, Webruno SMS, DrPayamak, Twilio, Vonage (Nexmo), MessageBird, Plivo, ClickSend, Clickatell, Telnyx, Brevo, GatewayAPI, BulkSMS, Amazon SNS, Alibaba Cloud SMS, MSG91, 2Factor, Textlocal, TrustSignal, Taqnyat, kwtSMS, Netgsm, 0098Sms, 160Au, 18Sms, 1S2U, Ebulksms, Textplode, Adpdigital, Adspanel, Afe, Afilnet, Africastalking, Altiria, Aobox, Aradsms, Arkapayamak, Aruba, Asanak, Aspsms, Avalpayam, Bandarsms, Bestit, Bulkgate, Bulutfon, Callifony, Candoosms, Cellsynt, Chapargah, Cheapglobalsms, Comilio, Cpsms, Deewan, Dexatel, Directsend, Easysendsms, Eazismspro, Engy, Espay, Eurosms, Experttexting, Farapayamak, Fast2Sms, Firstpayamak, Fortytwo, Gateway, Ghasedak, Globalvoice, Gunisms, Hellosms, Hirosms, Hostiran, Hostpinnacle, Idehpayam, Imencms, Instantalerts, Iransmspanel, Iranspk, Ismsie, Jahanpayamak, Jawalbsms, Jusibe, Labsmobile, Liveall, Loginpanel, Logisticsms, Markazpayamak, Matinsms, Mdpanel, Mediana, Mensatek, Messente, Mitto, Mobiledotnet, Mobilemessage, Msegat, Mtarget, Mydnspanel, Nasrpayam, Nesssolution, Novin1Sms, Octopush, Onewaysms, Onlinepanel, Oursms, Oxemis, Paaz, Parsasms, Parsgreen, Payamakaria, Payamakpanel, Payameroz, Payamresan, Persiansms, Primotexto, Prosms, Prosmsdk, Rayansmspanel, Raygansms, Rayo, Razpayamak, Reachinteractive, Revesms, Sabanovin, Safasms, Sendapp, Shreesms, Signalads, Slinteractive, Smartsmsgateway, Sms, Sms77, Smsapi, Smsban, Smsbartar, Smsbox, Smsc, Smscall, Smsclick, Smsdk, Smsense, Smses, Smsgatewayat, Smsgatewaycenter, Smsgatewayhub, Smsglobal, Smshooshmand, Smshosting, Smsline, Smsmelli, Smsozone, Smspoint, Smsservice, Smssolutions, Smsto, Smstoos, Sonoratecnologia, Spirius, Ssmss, Sunwaysms, Suresms, Textanywhere, Textsms, Torpedos, Tripadasmsbox, Tsms, Tubelightcommunications, Unifonic, Unisender, Uwaziimobile, Verimor, Wali, Websmscy, Zain.
 
 = Store and marketing tools =
 * Abandoned-cart capture, three reminder stages and single-use recovery coupons with expiry and optional tax-inclusive discount ceilings.
@@ -31,13 +40,15 @@ Anar Toolkit adds modular sign-in, purchase recovery and customer communication 
 * Simple-print and branded invoices with display controls and protected sample/order previews.
 
 = Setup and language =
-Manage capabilities inside Settings. Configure SMS, email and messenger connections separately. Choose SMS, Email and/or Bale for sign-in. All SMS features use the single provider selected in Service providers. Customer-facing features load their files only when needed.
+Manage capabilities inside Settings. Configure SMS, email and messenger connections separately. Choose SMS, email, messengers and/or configured social accounts for sign-in. All SMS features use the single provider selected in Service providers. Customer-facing features load their files only when needed.
 
 Persian RTL translations are bundled; English LTR is supported. Anar is 100% free, forever; SMS providers charge separately.
 
 [Setup guide](https://github.com/mehran-mrn/anar-login/blob/main/guide-fa.txt) | [Source and support](https://github.com/mehran-mrn/anar-login) | [Product website](https://mrnwp.ir/anar/)
 
-انار جعبه‌ابزار ورود و ثبت‌نام پیامکی، بازیابی سبد خرید رهاشده، بازاریابی پیامکی و بازی‌های آنلاین فروشگاهی برای وردپرس و ووکامرس است. پنل تنظیمات و فرم‌ها به فارسی راست‌چین و انگلیسی چپ‌چین در دسترس‌اند. هر قابلیت را می‌توان جداگانه فعال کرد.
+انار، ورود پیامکی و بازیابی سبد خرید را در یک رابط ساده، سبک و زیبا کنار هم قرار می‌دهد. فرم ورود پاپ‌آپ، ورود کد در باکس‌های تک‌رقمی، انتخاب رنگ و حاشیه و تنظیمات پیشرفتهٔ جمع‌شونده به شما کمک می‌کنند فرم را با ظاهر فروشگاه هماهنگ کنید. هر قابلیت جداگانه فعال می‌شود و کد درگاه منتخب هنگام نیاز بارگذاری می‌شود.
+
+نسخهٔ ۲ از ۱۸۰ سرویس پیامکی مستقل، درگاه سفارشی، تلگرام، واتساپ و بله پشتیبانی می‌کند. پنل‌های ایرانی شامل کاوه‌نگار، ملی‌پیامک، آی‌پی‌پنل (IPPanel)، فراز پیامک، SMS.ir، پنل‌چی، مکث‌اس‌ام‌اس، قاصدک، مدیانا و پارس‌گرین هستند؛ Twilio، Vonage، MessageBird، Plivo و دیگر سرویس‌های جهانی نیز در همان افزونه قرار دارند. ورود با گوگل، فیسبوک، گیت‌هاب و مایکروسافت در کنار پیامک و ایمیل قابل تنظیم است. جست‌وجو و فیلتر، انتخاب سرویس را در یک فهرست جمع‌وجور ممکن می‌کند. تمام امکانات انار رایگان‌اند؛ حساب و هزینهٔ ارسال هر سرویس جداست. رابط فارسی راست‌چین و انگلیسی چپ‌چین همراه افزونه عرضه می‌شود.
 
 سؤال، مشکل یا پیشنهاد خود را از [بخش پرسش‌وپاسخ صفحه اصلی انار](https://mrnwp.ir/anar/#respond) ارسال کنید. تمام تلاشم را می‌کنم تا در سریع‌ترین زمان ممکن به شما کمک کنم و مشکلتان را برطرف کنم. ایمیل و شماره تماس اختیاری و خصوصی‌اند؛ برای پرسیدن سؤال نیازی به ثبت امتیاز ندارید.
 
@@ -46,7 +57,7 @@ Persian RTL translations are bundled; English LTR is supported. Anar is 100% fre
 1. Install and activate Anar Toolkit. If replacing a pre-release copy in an anar-login folder, deactivate that copy first.
 2. For Persian, choose Persian in Settings > General or the user's Profile language. The translation is included in the plugin.
 3. Open Anar Toolkit > Features. Select the capabilities you need, then use each active feature's Configure link. New store and campaign modules start disabled.
-4. In Service providers, select one SMS provider and enter its connection credentials. In Sign-in methods, select SMS, Email, Bale and/or Google. Configure the SMS code message from its message editor. Email uses your site's mail transport; Google sign-in needs your own OAuth web application.
+4. In Service providers, select an SMS provider and save its credentials. Configure Telegram, WhatsApp or Bale separately under Messengers. In Sign-in methods, choose SMS/email, the configured messengers and/or Google, Facebook, GitHub or Microsoft. Social login needs your own OAuth application; WhatsApp Cloud API needs an approved authentication template. Email uses your site's mail transport.
 5. Use [anar_account] for the account page, [anar_login] for a standalone form and [anar_login_button] for a popup button.
 6. Configure each event's schedule, audience, approved template and exact provider variable names. Keep login and campaign templates separate. Recovery mappings require {code}, {recovery_page} and {unsubscribe_url}; marketing messages require {unsubscribe_url}, surveys require {action_url}, and discount messages require {coupon_code}.
 7. Place [anar_recover_cart] beside Cart/Checkout blocks. Automatic capture uses a linked account or checkout phone with a visible notice and no separate checkbox. Explicit preference mode is optional; existing unsubscribes always remain effective.
@@ -69,6 +80,20 @@ The directory's language badge reports approved translations on translate.wordpr
 = Is every feature free? =
 
 Yes. No Pro edition, plugin subscription, license key or feature paywall exists. Your provider sets any account, template and SMS-credit charges. Email uses your existing mail service.
+
+= Which SMS gateways and messenger logins are included? =
+
+All 180 named SMS adapters listed above are bundled, alongside a custom HTTPS adapter and five messenger connections: Telegram Gateway, WhatsApp Cloud API, UltraMsg, SendApp WhatsApp and Bale. You do not need WP SMS, another gateway plugin or an Anar Pro plan. Each service needs its own account, valid credentials and any required sender or template approval. Regional and legacy APIs can change, so test your account and recipient format before launch.
+
+Google, Facebook, GitHub and Microsoft use separate OAuth applications. WhatsApp is an OTP delivery channel, not a Facebook-style social identity button. Firebase Phone Authentication is optional and uses your Firebase project.
+
+= Will the larger provider catalog load on every page? =
+
+No remote gateway code is downloaded. The ordinary delivery path loads the selected provider definition and transport when needed. The complete searchable catalog is used in administration. Provider cards keep their compact size as results change, and connection panels load when selected. Popup assets and optional Firebase SDKs load only when the corresponding flow is opened.
+
+= Can I customize the OTP form without a page builder? =
+
+Choose one code field or one box per digit. Digit boxes retain paste, keyboard input and compatible one-time-code autofill. Change the brand color, background, text, border and corner radius. Advanced controls stay collapsed until opened; restricted custom CSS applies to the login popup. No page builder is required.
 
 = Can I use only SMS login? =
 
@@ -100,6 +125,8 @@ No. SMS reset requires a previously linked Anar or compatible verified identity 
 
 WooCommerce login integration uses My Account and classic checkout; it does not add a native Checkout Block login component. Place the recovery/preference shortcodes beside blocks. The optional WoodMart adapter still needs testing with your actual theme version and customizations. Keep a password login route available during setup.
 
+Enable "Require sign-in before checkout" in the WooCommerce settings card to send guests to the Anar form before classic or block checkout. After sign-in or registration, they return to checkout with their cart. This is off by default and independent of the checkout login reminder, popup and native login replacement. Existing order-payment and order-confirmation links remain accessible.
+
 = How do invoices, birthdays, referrals and games work? =
 
 Customers print/save invoices as PDF from My Account or an expiring scoped link. Use [anar_customer_preferences] for birthday month/day, [anar_referrals] for referrals and [anar_game type="wheel"] for a game. Other types: scratch, boxes, cards, slots, treasure, daily, quiz, memory and milestone. Server-side rules enforce coupon rewards and daily limits; there is no paid entry or cash prize. Persian birthday dates require PHP Intl.
@@ -111,109 +138,59 @@ Recovery coupons support an optional maximum monetary discount including tax (0 
 
 == External services ==
 
+Services are optional and administrator-configured. Sending discloses the destination, message/code or template variables, sender and authentication credentials to the selected provider. Campaign variables can include customer/order information and recovery/unsubscribe links. Providers see the server IP and HTTP metadata. No provider registry is fetched remotely. See the bundled services.txt for the full endpoint inventory and existing detailed disclosures.
+
 = Bale Safir OTP (optional) =
-Bale is used only for verification codes when selected by the administrator. SMS and Bale can send the same code for one mobile challenge; email goes only to the address entered. Bale is not used for store or marketing messages. For legacy v2 accounts, Anar sends the configured client ID and secret to https://safir.bale.ai/api/v2/auth/token and temporarily caches the access token. It sends the international phone and numeric OTP to https://safir.bale.ai/api/v2/send_otp with that token. Existing v3 accounts remain usable for OTP: the configured API key goes in the header, and the bot ID, phone, request ID and OTP go to https://safir.bale.ai/api/v3/send_message. A Bale account is needed to receive the code. A failure in one enabled mobile sender does not stop the other. Uncertain delivery keeps the challenge valid. [Bale documentation](https://docs.bale.ai/safir).
+Uses the configured Safir account to send numeric verification codes through Bale. No commerce text or SMS pattern is sent. Documentation: https://docs.bale.ai/ and https://safir.bale.ai/ .
 
-
-All integrations use accounts configured by the site administrator. The plugin makes no telemetry, licensing or analytics requests to MRNWP or its author. Provider service fees and contracts are independent of the free plugin.
-
-SMS services are contacted when a visitor requests or resends a code for sign-in or a connected MRN Forms form, a password sign-in requires a second step, an administrator explicitly sends a test SMS, or an enabled module processes a queued order notification, purchase reminder or customer campaign. Commerce requests can run in the background. No delivery-status polling occurs. The selected provider receives the destination mobile number, the code or message, sender/template identifiers and the provider credentials needed for the request. For commerce, the provider receives configured template values which can include first name, order number, amount, currency, site name, recovery code, code validity, recovery entry-page URL and unsubscribe URL. An administrator notification contains the order variables and the administrator recipient number. The provider also sees the server IP address and standard HTTP metadata. The plugin User-Agent contains its name/version, not the site URL. A configured message may contain the site name or domain.
+= International SMS and messenger services =
+The named SMS services above receive only requests for the selected account's enabled features. Legacy HTTP endpoints are upgraded to HTTPS without plaintext fallback; SOAP adapters require the PHP SOAP extension. A provider may require local number formatting, an approved sender, regional registration or a template. Advanced connection settings offer number-format overrides.
+Telegram Gateway receives phone, code and lifetime at https://gatewayapi.telegram.org/sendVerificationMessage (https://core.telegram.org/gateway/api).
+WhatsApp Cloud API receives phone, approved authentication template, language and code at https://graph.facebook.com/{version}/{phone-id}/messages (https://developers.facebook.com/docs/whatsapp/cloud-api/).
+UltraMsg uses https://api.ultramsg.com/{instance}/messages/chat. SendApp uses its configured account endpoint. These services have their own account terms. Sending is initiated only by an enabled feature or explicit test.
 
 = Kavenegar =
-
-Endpoint: https://api.kavenegar.com/v1/{your-api-key}/verify/lookup.json
-Data: API key in the URL path; recipient, OTP and template name in the query string. Purpose and timing are described above.
-Official service: https://kavenegar.com/وب-سرویس-پیامک.html
-Official API documentation: https://kavenegar.com/rest.html
-Official terms and limited account-data-use notice: https://console.kavenegar.com/membership/signup (open the public terms popover beside the consent checkbox; no account or acceptance is required to read it). The notice addresses account-verification documents. A separate privacy policy covering all SMS recipient/message processing has not been verified. This remains an external-documentation review dependency; the service homepage is not represented as a privacy policy.
+Uses https://api.kavenegar.com/ for verification and configured text delivery. Documentation: https://kavenegar.com/rest.html . Account terms: https://console.kavenegar.com/membership/signup (public terms beside consent). A comprehensive recipient-processing privacy policy has not been verified; consult the provider.
 
 = Optional SMS account balance monitoring =
-
-An administrator can explicitly click Check connection in Service providers to validate the entered account credentials through its credit endpoint, even when credit monitoring is off. This check does not save settings or send an SMS. Unsupported providers can be tested through a configured message instead.
-
-The SMS credit feature is off by default. Enable it from the feature catalog or SMS credit page. An administrator can explicitly check a configured account, opt it into periodic monitoring and independently enable or disable low-credit warnings and set the threshold. Enabling periodic monitoring authorizes authenticated, server-side balance requests to that provider about every 30 minutes through WordPress scheduled tasks; actual timing depends on scheduled-task execution. No balance requests run on normal storefront requests or when rendering administrator pages.
-
-The supported read-only endpoints are https://rest.payamak-panel.com/api/SendSMS/GetCredit (Meli Payamak sending username/password), https://api.kavenegar.com/v1/{API-KEY}/account/info.json, https://edge.ippanel.com/v1/api/payment/credit/mine, https://api.panelchi.com/account/info (Panelchi and MaxSMS), https://api.sms.ir/v1/credit and https://api.iranpayamak.com/ws/v1/account/balance (Faraz). The corresponding account API key/token authenticates each request. Faraz requires its new Api-Key separately from the legacy sending password. Meli Payamak affiliate credentials are not used. No recipient numbers, OTPs, order details or message bodies are sent for balance checks.
-
-Only the validated amount, native unit, timestamps, a keyed account fingerprint and a generic error code are saved locally. Credentials remain in the existing private sending settings and are never included in balance-page scripts, notices or cached records. A failed request retains the last successful amount and marks it outdated/failed; it is not interpreted as zero credit. Account credential changes invalidate the old displayed balance. Thresholds use the displayed provider unit; currencies and SMS units are not silently converted. Only administrators with manage_options can configure or view balance information. No warning SMS or email is sent by this feature.
-
-Provider terms and privacy references are listed in the corresponding service sections below. Additional balance documentation: https://github.com/Melipayamak/melipayamak-php | https://kavenegar.com/rest.html | https://ippanelcom.github.io/Edge-Document/docs/payment/my-credit/ | https://docs.panelchi.com/redoc/ | https://github.com/IPeCompany/SmsPanelV2.TypeScript | https://docs.farazsms.com/service/get-ws-v1-account-balance
+This is off by default. Check connection explicitly validates supported accounts through their credit endpoint without sending SMS or saving settings. Opt-in monitoring requests credit about every 30 minutes using WordPress scheduled tasks. No recipient, OTP or order data is sent. Supported endpoints include payamak-panel.com/SendSMS/GetCredit, Kavenegar account/info, IPPanel payment/credit/mine, Panelchi account/info (also MaxSMS), SMS.ir credit and Faraz account/balance. Only validated balance, native unit, timestamps, account fingerprint and generic errors are cached. Failed checks preserve the previous amount. No balance requests run during ordinary storefront or admin rendering; no warning messages are sent. Detailed endpoint and credential descriptions are in services.txt.
 
 = Meli Payamak =
-
-Endpoints: https://rest.payamak-panel.com/api/SendSMS/BaseServiceNumber and https://rest.payamak-panel.com/api/SendSMS/SendSMS
-Data: account username/password, recipient and template body ID plus OTP, or sender and configured message for dedicated-number delivery.
-Official terms: https://www.melipayamak.com/rules/
-A separate public privacy-policy link could not be verified during release preparation. Request the applicable privacy notice from Meli Payamak before using it.
+Uses https://rest.payamak-panel.com/api/SendSMS/BaseServiceNumber or /SendSMS with account username/password, recipient and template variables or sender/text. Webruno SMS and DrPayamak use this same documented sending infrastructure with separate saved credentials. Terms: https://www.melipayamak.com/rules/ . Request the applicable privacy notice from the provider.
 
 = Optional Meli Payamak partner registration =
-
-The Meli Payamak settings show the copyable account top-up discount code MPSMVDR and the direct affiliate link https://melipayamak.com/?aff=SMVDR. Anar receives commission from referred purchases and usage. Registration is optional; existing accounts and all other providers remain available. Listing Meli Payamak first does not change the saved provider.
-
-Only when an administrator chooses registration, the plugin contacts https://mrnwp.ir/wp-json/mrnwp-partners/v1/melipayamak/products to check availability and plans. There are no automatic signup-service requests on page loads or provider selection. Without a configured service, valid plans or JavaScript support, the direct affiliate registration link is used.
-
-After deliberately submitting the clearly labelled registration form, first name, last name, mobile number, plan code and a short-lived request ticket are sent to https://mrnwp.ir/wp-json/mrnwp-partners/v1/melipayamak/register. MRNWP forwards the four registration fields to https://affiliate.melipayamak.com/api/v1/affiliate/fast-register. It retrieves plans from https://affiliate.melipayamak.com/api/v1/affiliate/products using a private affiliate token and matching affiliate mobile held only on the MRNWP server. No affiliate token is shipped in this plugin, localized to JavaScript or requested from merchant sites.
-
-MRNWP does not retain submitted names or raw phone numbers in its application records. It temporarily retains keyed abuse-prevention identifiers, request status and successful invoice links, with daily bounded cleanup of records older than one hour. Hosting access/security logs may separately retain connection metadata according to host policy. Payment happens at https://sign.melipayamak.com/invoice/ and is not confirmed by Anar. Account activation, service credentials and approved patterns remain separate. The discount code is for account top-ups and is copied manually; it is not sent to the registration API or applied to the registration invoice. Prices are displayed only if their currency has been confirmed by the service operator.
-
-MRNWP privacy: https://mrnwp.ir/privacy/
-Meli Payamak terms: https://www.melipayamak.com/rules/
+Registration is optional. The Meli settings include discount code MPSMVDR and https://melipayamak.com/?aff=SMVDR ; Anar receives commission on referrals. Existing accounts and other providers remain available. No signup-service request runs on page load or provider selection.
+Only after choosing registration, https://mrnwp.ir/wp-json/mrnwp-partners/v1/melipayamak/products retrieves plans. Deliberate form submission sends first name, last name, mobile, plan and short-lived ticket to the corresponding /register endpoint. MRNWP forwards registration to https://affiliate.melipayamak.com/api/v1/affiliate/fast-register and retrieves /products with a server-only affiliate token. The token is never distributed to merchant sites. MRNWP does not retain names or raw phone numbers in application records; temporary keyed abuse-prevention records are described in services.txt. Failure falls back to the direct referral link. MRNWP privacy: https://mrnwp.ir/privacy/ . Provider terms: https://www.melipayamak.com/rules/ .
 
 = IPPanel =
-
-Endpoint: https://edge.ippanel.com/v1/api/send
-Data: API token in the Authorization header; sender number, recipient, pattern code and OTP parameter in a JSON body.
-Official service and integration lab: https://ippanel.co/lab/
-API infrastructure: https://ippanel.com/
-Official API documentation: https://ippanelcom.github.io/Edge-Document/docs/send/pattern
-Official terms: https://ippanel.com/login (open the public rules modal using the button beside the login statement; logging in is not needed). The terms describe message monitoring and use of business identifiers. A separate public privacy-policy URL has not been verified. Obtain and review the applicable privacy notice from IPPanel before enabling this integration; the login/rules page is not represented as a standalone privacy policy.
+Uses https://edge.ippanel.com/ with account token, sender, recipient and configured template/text. Documentation: https://ippanelcom.github.io/Edge-Document/ . Referral link: https://ippanel.co/?ref=75 .
 
 = Panelchi =
-
-Endpoint: https://api.panelchi.com/sms/pattern (HTTPS POST).
-Data: API token in the Authorization: Bearer header; recipient mobile number, approved pattern slug, sourceNumber (10001 by default) and pattern variables in a JSON body. OTP requests send the code variable. Enabled commerce modules send their separately configured template variables, including recovery code, recovery entry page and unsubscribe link when applicable. Requests occur only at the SMS delivery times described above. The provider also receives the server IP and standard HTTP metadata. A request UID and an accepted/queued status indicate API acceptance, not handset delivery.
-Official service/account portal: https://panelchi.com/
-Official API documentation: https://docs.panelchi.com/redoc/
-Account activation, identity verification and an active approved pattern may be required by the provider. Access from servers outside Iran may be restricted. The plugin does not create accounts or patterns, complete identity verification, or poll delivery status automatically.
-Separate publicly accessible terms and privacy-policy URLs could not be verified. Obtain and review the applicable terms and data-processing/privacy notice from Panelchi before enabling this integration; the account portal and API documentation are not represented as privacy policies.
+Uses https://api.panelchi.com/sms/pattern with account token, pattern, recipient and variables. Documentation: https://docs.panelchi.com/redoc/ .
 
 = MaxSMS =
-
-Endpoint: https://api.panelchi.com/sms/pattern (HTTPS POST).
-MaxSMS uses the Panelchi-compatible pattern API documented on its official webservice page. The provider receives the recipient, approved pattern slug, pattern variables, source number and Bearer API token at the delivery times described above. MaxSMS settings are stored separately from Panelchi settings; selecting MaxSMS does not reuse a Panelchi account token or pattern automatically. Login and commerce patterns remain separate.
-Official service: https://maxsms.co/
-Official integration documentation: https://maxsms.co/webservice/
-Shared API documentation: https://docs.panelchi.com/redoc/
-Account activation and approved patterns are managed by the provider. Review the applicable MaxSMS service terms and privacy notice, including processing by the shared Panelchi infrastructure, before enabling delivery. A separate public privacy-policy URL has not been verified; the service and API documentation are not represented as privacy policies.
+Uses Panelchi infrastructure with its own credentials. Service documentation: https://maxsms.co/webservice/ .
 
 = Faraz SMS =
-
-Endpoint: https://ippanel.com/patterns/pattern
-Data: Faraz account username/password, sender, recipient, pattern code and OTP parameter as form fields. Delivery uses IPPanel infrastructure; consult your Faraz service contract for processing by that infrastructure.
-Official terms and privacy commitment (panel rules, clause 12): https://farazsms.com/terms-conditions/
-Official API documentation: https://docs.farazsms.com/
+Uses the configured Faraz account through https://ippanel.com/patterns or its supported text endpoint. Documentation: https://docs.farazsms.com/ .
 
 = SMS.ir =
-
-Endpoint: https://api.sms.ir/v1/send/verify
-Data: API key in the X-API-KEY header; recipient, numeric template ID and OTP parameter in JSON.
-Official terms, including its security/privacy commitment: https://sms.ir/terms-and-conditions/
+Uses https://api.sms.ir/ with API key, recipient and template/variables or configured text/sender. Documentation: https://github.com/IPeCompany/SmsPanelV2.TypeScript . Referral link: https://app.sms.ir/auth/sign-up?ref=3NQTF .
 
 = Custom gateway =
-
-The administrator supplies the HTTPS endpoint, authentication headers, parameters and response-success text. Only this configured service receives the recipient/code/message/sender and any credentials placed in the templates. The plugin cannot know the operator of an arbitrary URL. Review that operator's terms and privacy notice before saving the endpoint. GET requests may expose codes or credentials in provider/proxy URL logs; prefer POST when the service supports it. Redirects are not followed and WordPress safe HTTP validation remains enabled.
+Only your configured HTTPS URL is contacted. It receives the selected placeholders and credentials you configure. Review your provider's terms and privacy notice.
 
 = Google sign-in =
+Optional authorization-code OAuth with PKCE uses accounts.google.com, oauth2.googleapis.com and openidconnect.googleapis.com. Google receives OAuth application details and authorization requests; Anar receives verified account ID, email and selected profile fields. Credentials/tokens are not exposed in logs. Privacy: https://policies.google.com/privacy ; terms: https://policies.google.com/terms .
 
-Google is contacted only when a visitor chooses Google sign-in or an administrator explicitly starts the saved-settings connection test and completes the OAuth callback. The browser visits https://accounts.google.com/o/oauth2/v2/auth with the client ID, redirect URI, openid/email/profile scopes, state and PKCE challenge. The server exchanges the authorization code and PKCE verifier at https://oauth2.googleapis.com/token using the configured client secret, then requests https://openidconnect.googleapis.com/v1/userinfo with the temporary access token. Google returns its verified account identifier, email, name and optional profile image. During visitor sign-in, these details identify or create the local WordPress account; a Google-hosted profile image can be loaded in the account panel. Administrator tests discard the profile after validation and retain only a local result, time and keyed settings fingerprint, without creating or linking accounts. The plugin does not retain Google access or refresh tokens.
-Terms: https://policies.google.com/terms
-Privacy: https://policies.google.com/privacy
+= Facebook, GitHub and Microsoft =
+Only a chosen, enabled service is contacted: facebook.com/graph.facebook.com, github.com/api.github.com or login.microsoftonline.com/graph.microsoft.com. Authorization code, application credentials and the callback URL are exchanged server-side. Anar identifies accounts using the provider-specific ID, never by trusting an unverified email. Browser-bound state prevents login CSRF; GitHub/Microsoft also use PKCE. Privacy: https://www.facebook.com/privacy/policy/ , https://docs.github.com/en/site-policy/privacy-policies/github-general-privacy-statement , https://privacy.microsoft.com/privacystatement .
+
+= Firebase phone authentication =
+Only choosing Firebase loads Google's SDK from www.gstatic.com and reCAPTCHA. Google receives phone and verification/challenge information; the server verifies the resulting fresh phone token through identitytoolkit.googleapis.com against the configured project before authenticating. Firebase service billing and region policy apply. Documentation: https://firebase.google.com/docs/auth/web/phone-auth ; privacy: https://firebase.google.com/support/privacy .
 
 = Email and profile images =
-
-Email codes use WordPress wp_mail; delivery depends on the site's hosting, SMTP plugin or configured mail service, which receives the address and code message. This plugin does not bundle an external email transport. WordPress avatar functions can use Gravatar for profile images, depending on site configuration; its image requests include the visitor IP address and an email-derived avatar identifier.
-Gravatar terms: https://wordpress.com/tos/
-Gravatar privacy: https://automattic.com/privacy/
+Email uses wp_mail and your configured mail transport. WordPress avatar settings may contact Gravatar; disabling avatars uses a local image. Privacy: https://automattic.com/privacy/ .
 
 == Privacy ==
 
@@ -229,15 +206,20 @@ Uninstall preserves data unless deletion was explicitly enabled beforehand. It d
 
 == Screenshots ==
 
-1. Persian administration and service connection settings.
-2. Persian RTL login form using the site's identity.
-3. SMS provider configuration and administrator-only sending test.
-4. English login form with LTR layout.
-
-= Can game discounts have a monetary budget? =
-Yes. Set a budget per pool and a maximum money discount for each prize. Amounts use the current store currency and include the tax reduction. The maximum cost is reserved at issuance; a paid order consumes its actual saving and releases the remainder. Unused expired gifts release their reservation. Saved unpaid orders retain it to cover late payments. Refunds do not reactivate consumed gifts or replenish spent money. Earlier uncapped coupons remain unchanged and outside this budget. Capped calculations require WooCommerce 8.8 or later.
+1. Searchable SMS provider catalog with compact cards and regional filters; English and Persian interfaces.
+2. Separate Telegram, WhatsApp and Bale connections, with the WhatsApp authentication-template settings shown.
+3. Facebook, GitHub and Microsoft sign-in settings; advanced account configuration stays collapsed.
+4. OTP input style, colors, borders, corner radius and scoped popup CSS in the appearance settings.
+5. The actual Anar login popup on an example store, available in English LTR and Persian RTL.
+6. Digit-box code entry with a masked phone number. Demonstration data; no live SMS delivery is shown.
 
 == Changelog ==
+
+= 2.0.0 =
+* Add independently bundled regional/international SMS gateways, Telegram, WhatsApp and social sign-in services, plus optional Firebase phone authentication.
+* Add searchable six-card provider selection, on-demand connection settings, capability-aware message modes and international-number controls.
+* Add digit-box OTP input, compact form design controls and scoped popup CSS. Remove the four workspace shortcut cards and hide inactive credit summaries.
+* Preserve existing email/Google behavior and required WooCommerce checkout sign-in; expand authentication, transport and browser regression coverage.
 
 = 1.17.1 =
 * Show Google sign-in failures on a dedicated Anar form even when the originating page only has a login popup.
@@ -485,6 +467,9 @@ Yes. Set a budget per pool and a maximum money discount for each prize. Amounts 
 Full history: https://github.com/mehran-mrn/anar-login/blob/main/CHANGELOG.md
 
 == Upgrade Notice ==
+
+= 2.0.0 =
+International authentication update. Existing connections are retained. Configure and test new services with your own accounts; review message mappings after changing the active SMS provider.
 
 = 1.17.1 =
 Failed Google sign-ins now show an explicit error and a fresh sign-in form instead of returning silently to a popup-only homepage.

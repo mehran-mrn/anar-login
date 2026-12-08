@@ -125,8 +125,14 @@ final class Shortcodes {
 		$code_id     = wp_unique_id( 'anar-code-' );
 		$field       = $this->identity_field();
 		$code_login  = (bool) $this->settings->get( 'login_methods' );
+			$country_selector = 'email' !== $field['mode'] && $this->settings->get( 'international_phone' );
 		if ( ! $code_login ) {
-			$field['intro'] = $this->settings->google_ready() ? __( 'Use your Google account to continue.', 'anar-toolkit' ) : __( 'Sign-in is temporarily unavailable. Please contact the site administrator.', 'anar-toolkit' );
+			$field['intro'] = ( $this->settings->google_ready() || \Anar\Login\Auth\FirebaseAuth::ready( $this->settings->all() ) || array_filter(
+				$this->settings->get( 'social_accounts' ),
+				static function ( $account ) {
+					return ! empty( $account['enabled'] );
+				}
+			) ) ? __( 'Choose an account to continue.', 'anar-toolkit' ) : __( 'Sign-in is temporarily unavailable. Please contact the site administrator.', 'anar-toolkit' );
 		}
 		$error       = $this->query_error();
 		$register    = $preview || ! $this->settings->get( 'mrn_registration_form', 0 ) ? '' : MrnForm::registration_url( $this->settings );
@@ -138,7 +144,16 @@ final class Shortcodes {
 				<?php if ( $code_login ) : ?>
 				<form class="anar-form anar-form--identity" novalidate>
 					<label for="<?php echo esc_attr( $identity_id ); ?>"><?php echo esc_html( $field['label'] ); ?></label>
-					<div class="anar-input-wrap">
+						<div class="anar-input-wrap<?php echo $country_selector ? ' anar-input-wrap--country' : ''; ?>">
+						<?php if ( $country_selector ) : ?>
+						<label class="anar-country" dir="ltr"><span class="screen-reader-text"><?php esc_html_e( 'Country calling code', 'anar-toolkit' ); ?></span><select data-phone-country aria-label="<?php esc_attr_e( 'Country calling code', 'anar-toolkit' ); ?>">
+							<?php
+							$countries = json_decode( file_get_contents( dirname( __DIR__ ) . '/Support/countries.json' ), true ); // phpcs:ignore WordPress.WP.AlternativeFunctions.file_get_contents_file_get_contents -- Small bundled static data.
+							foreach ( $countries as $country ) :
+								?>
+					<option value="<?php echo esc_attr( $country[3] ); ?>" <?php selected( 'IR', $country[0] ); ?>><?php echo esc_html( ( is_rtl() ? $country[2] : $country[1] ) . ' (' . $country[3] . ')' ); ?></option>
+							<?php endforeach; ?></select><span data-phone-country-label aria-hidden="true">+98</span><svg viewBox="0 0 16 16" aria-hidden="true"><path d="m4 6 4 4 4-4" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg></label>
+					<?php endif; ?>
 						<?php if ( 'email' === $field['mode'] ) : ?>
 							<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 4h16a2 2 0 0 1 2 2v12a2 2 0 0 1-2 2H4a2 2 0 0 1-2-2V6a2 2 0 0 1 2-2Zm8 7.2L4 6.3V18h16V6.3l-8 4.9Zm0-2.3L19.2 6H4.8L12 8.9Z"/></svg>
 						<?php else : ?>
@@ -164,7 +179,7 @@ final class Shortcodes {
 					</div>
 					<label for="<?php echo esc_attr( $code_id ); ?>"><?php esc_html_e( 'One-time password', 'anar-toolkit' ); ?></label>
 					<?php /* No maxlength: pasted text such as "Code: 12345" is reduced to its digits by the script. */ ?>
-					<input id="<?php echo esc_attr( $code_id ); ?>" class="anar-code-input" name="code" type="text" inputmode="numeric" pattern="[0-9]*" autocomplete="one-time-code" dir="ltr" placeholder="<?php echo esc_attr( str_repeat( '•', absint( $this->settings->get( 'otp_length', 5 ) ) ) ); ?>" required>
+					<input id="<?php echo esc_attr( $code_id ); ?>" class="anar-code-input" data-code-style="<?php echo esc_attr( $this->settings->get( 'otp_input_style', 'single' ) ); ?>" name="code" type="text" inputmode="numeric" pattern="[0-9]*" autocomplete="one-time-code" dir="ltr" placeholder="<?php echo esc_attr( str_repeat( '•', absint( $this->settings->get( 'otp_length', 5 ) ) ) ); ?>" required>
 					<label class="anar-check">
 						<input type="checkbox" name="remember" checked>
 						<span><?php esc_html_e( 'Keep me signed in on this device', 'anar-toolkit' ); ?></span>
@@ -188,6 +203,12 @@ final class Shortcodes {
 					</a>
 				<?php endif; ?>
 
+				<?php echo \Anar\Login\Auth\FirebaseAuth::form( $this->settings ); // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped -- Escaped in renderer. ?>
+				<?php foreach ( \Anar\Login\Auth\SocialAuth::providers() as $key => $label ) : ?>
+					<?php if ( \Anar\Login\Auth\SocialAuth::ready( $key, $this->settings->all() ) ) : ?>
+					<a class="anar-btn anar-btn--soft" data-social-login href="<?php echo esc_url( rest_url( 'anar-login/v1/social/' . $key . '/start' ) ); ?>"><?php echo esc_html( sprintf( /* translators: %s: social provider name. */ __( 'Continue with %s', 'anar-toolkit' ), $label ) ); ?></a>
+					<?php endif; ?>
+				<?php endforeach; ?>
 				<?php if ( $atts['password_link'] || $atts['password_form'] ) : ?>
 					<?php echo \Anar\Login\Auth\PasswordRecovery::form(); // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped -- Form escapes all dynamic values. ?>
 				<?php endif; ?>
@@ -200,7 +221,7 @@ final class Shortcodes {
 				<?php if ( $atts['password_link'] ) : ?>
 					<p class="anar-password-link"><a href="<?php echo esc_url( add_query_arg( array( 'anar_password' => 1, 'redirect_to' => rawurlencode( $atts['redirect'] ) ), wp_login_url() ) ); ?>"><?php esc_html_e( 'Sign in with a password instead', 'anar-toolkit' ); ?></a></p>
 				<?php endif; ?>
-		<?php echo FormView::close( $code_login ? '' : __( 'Enter your Google password only on Google’s own page.', 'anar-toolkit' ) ); // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped -- Shared frame escapes its values. ?>
+		<?php echo FormView::close( $code_login ? '' : __( 'Complete sign-in on your account provider’s own page.', 'anar-toolkit' ) ); // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped -- Shared frame escapes its values. ?>
 		<?php
 
 		return ob_get_clean();
@@ -445,7 +466,9 @@ final class Shortcodes {
 			'otpLength' => absint( $this->settings->get( 'otp_length', 5 ) ),
 			'locale'    => str_replace( '_', '-', determine_locale() ),
 			'errorArg'  => GoogleAuth::ERROR_ARG,
+			'firebaseScript' => ANAR_LOGIN_URL . 'assets/js/firebase.js?ver=' . ANAR_LOGIN_VERSION,
 			'strings'   => array(
+				'firebaseFailed' => __( 'Firebase verification failed. Please request a new code.', 'anar-toolkit' ),
 				'network'          => __( 'Could not connect. Please try again.', 'anar-toolkit' ),
 				'processing'       => __( 'Please wait…', 'anar-toolkit' ),
 				'redirecting'      => __( 'Signing you in…', 'anar-toolkit' ),

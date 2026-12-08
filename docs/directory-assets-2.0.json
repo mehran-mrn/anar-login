@@ -1,0 +1,32 @@
+{
+  "version": "2.0.0",
+  "generator": "Built-in image_gen tool",
+  "banners": {
+    "fa_IR": {
+      "message": "Simplicity, lightness, attractive form and cart recovery; angled green free badge.",
+      "prompt": "Use case: ads-marketing / precise-object-edit. Edit the attached newly generated Persian Anar banner. Keep the high-quality glossy red pomegranate shield/keyhole, smartphone with six OTP boxes, peach cream studio background and premium 3D polished style. Exact banner aspect ratio 1544:500. IMPORTANT new direction: Persian/Iranian audience wants simplicity, lightness, beautiful form and abandoned cart recovery, NOT international reach. Remove the globe and replace it with a tasteful small translucent shopping-cart glass accent. Completely replace the right-side typography with the following exact, correctly shaped Persian copy with clear hierarchy and generous spacing: large brand \"انار\"; main headline \"ورود پیامکی و بازیابی سبد خرید\"; secondary bold pill \"ساده، سبک، زیبا\"; smaller support line \"فرم ورود دلنشین، ابزارهای کاربردی فروشگاه\". Add a clearly visible GREEN badge at a playful slight -12 degree angle next to the brand, text EXACTLY \"رایگان\", white Persian type on rich emerald-green pill/ribbon with subtle 3D depth. It must not cover other text, and it must be legible at half size. No 180 count, no international headline, no social-provider list in Persian banner. Keep safe margins 55 px, all objects/text clear of boundaries and bottom-right 230x60 title overlay area. No watermark, no other text. Final polished Persian WordPress.org banner, only one image."
+    },
+    "en_US": {
+      "message": "International sign-in and 180 SMS providers; angled green FREE badge.",
+      "prompt": "Use case: ads-marketing. Asset type: English WordPress.org banner, landscape exact 1544:500 aspect ratio. The reference is the Anar brand's existing English banner. Create a polished new banner using the same recognizable glossy red pomegranate with shield/keyhole, red glass smartphone, cream-peach studio background and sophisticated translucent glass accents. Make it about international reach and the breadth of SMS providers. Left 59% clear English typography, right 38% illustration of the Anar pomegranate, phone with six OTP boxes and tasteful translucent globe. Large title EXACTLY \"ANAR TOOLKIT\". Main headline EXACTLY \"International sign-in. Made simple.\" Prominent supporting line EXACTLY \"180 SMS providers. One toolkit.\" Smaller line EXACTLY \"WhatsApp • Telegram • Google • Facebook\". Add a rich emerald GREEN badge rotated -12 degrees beside the brand text, white text EXACTLY \"FREE\". Smaller footer EXACTLY \"Social login • Cart recovery • WooCommerce\". Typography must be crisp and highly readable at 772x250, large clear hierarchy, not crowded. Text in deep pomegranate red. No fake certification/partnership marks, no extra logos or claims, no watermark. Keep all copy inside safe margins 55 px, clear of bottom-right 230x60 title overlay area. Output only one finished landscape banner."
+    }
+  },
+  "exports": {
+    "retina": [
+      1544,
+      500
+    ],
+    "standard": [
+      772,
+      250
+    ],
+    "directory": ".wordpress-org",
+    "note": "Generated artwork exported at the exact WordPress banner dimensions without changing its composition."
+  },
+  "screenshots": {
+    "source": "Real local WordPress with Anar Toolkit 2.0.0. English LTR and Persian RTL. All outbound requests blocked. Example account values only. OTP request mocked for the code-entry demonstration; no delivery claim.",
+    "script": "tools/capture_directory_screenshots.cjs",
+    "files": "screenshot-1 through screenshot-6, default English and -fa_IR localized versions.",
+    "reproduce": "Install Playwright in a development environment, set NODE_PATH if needed and ANAR_DEMO_CREDENTIALS to a local JSON file with username/password, then run node tools/capture_directory_screenshots.cjs against the disposable demo. Credentials must never be committed."
+  }
+}

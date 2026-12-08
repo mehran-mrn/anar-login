@@ -63,6 +63,9 @@ final class CodeChallenge {
 	 * @return true|WP_Error
 	 */
 	public function issue( $recipient, $key, $render, $args = array() ) {
+		$policy = IdentityPolicy::check( $recipient, $this->settings );
+		if ( is_wp_error( $policy ) ) {
+			return $policy; }
 		$args = array_merge(
 			array(
 				'ttl'     => 300,

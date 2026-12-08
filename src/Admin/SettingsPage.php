@@ -41,6 +41,7 @@ final class SettingsPage {
 		( new Support() )->register();
 		( new UserTools() )->register();
 		ScopedSettings::register();
+		ProviderConnections::register();
 		add_action( 'admin_menu', array( $this, 'menu' ) );
 		add_action( 'admin_init', array( $this, 'setting' ) );
 		add_action( 'admin_enqueue_scripts', array( $this, 'assets' ) );
@@ -138,6 +139,9 @@ final class SettingsPage {
 				'connectionCompleteDraft' => __( 'Connection complete — save to apply', 'anar-toolkit' ),
 				'connectionIncomplete' => __( 'Connection incomplete', 'anar-toolkit' ),
 				'ajaxUrl' => admin_url( 'admin-ajax.php' ),
+				/* translators: %d: Number of service providers matching the filters. */
+				'providerCount' => __( '%d providers match', 'anar-toolkit' ),
+				'loadingProvider' => __( 'Loading provider settings…', 'anar-toolkit' ),
 				'saving' => __( 'Saving…', 'anar-toolkit' ),
 				'checking' => __( 'Checking connection…', 'anar-toolkit' ),
 				'invalid' => __( 'Check the highlighted field before saving.', 'anar-toolkit' ),
@@ -191,7 +195,6 @@ final class SettingsPage {
 			<?php settings_errors(); ?>
 			<?php MessageCenter::notice(); ?>
 			<?php StatusPanel::credit(); ?>
-			<?php DeliveryCheck::overview( $delivery ); ?>
 
 			<div class="anar-admin__layout">
 				<aside class="anar-admin__nav"><?php $this->navigation(); ?></aside>
@@ -312,6 +315,7 @@ final class SettingsPage {
 									<button type="button" class="button" data-login-preview><?php esc_html_e( 'Preview saved form', 'anar-toolkit' ); ?></button>
 								<?php endif; ?>
 							</div>
+							<?php Appearance::render( $value ); ?>
 							<div class="anar-field-row">
 								<label for="anar-color"><span class="anar-field-title"><strong><?php esc_html_e( 'Brand color', 'anar-toolkit' ); ?></strong><?php Help::button( __( 'The primary color of the sign-in form and account dashboard.', 'anar-toolkit' ) ); ?></span></label>
 								<div class="anar-color"><input id="anar-color" type="color" name="<?php echo esc_attr( Settings::OPTION_KEY ); ?>[brand_color]" value="<?php echo esc_attr( $value['brand_color'] ); ?>"><code><?php echo esc_html( $value['brand_color'] ); ?></code></div>
@@ -362,6 +366,7 @@ final class SettingsPage {
 									</select>
 								</div>
 								<?php $this->toggle( 'wc_checkout_login', __( 'Sign-in at checkout', 'anar-toolkit' ), __( 'Replace “Returning customer? Click here to login” with the code form; customers return straight to checkout. Follows the WooCommerce login reminder setting.', 'anar-toolkit' ), $value ); ?>
+								<?php $this->toggle( 'wc_require_login', __( 'Require sign-in before checkout', 'anar-toolkit' ), __( 'Guests must sign in or register with Anar before opening checkout, then return to checkout with their cart. Works with classic and block checkout, independently of the login reminder. Existing order payment and confirmation links stay available.', 'anar-toolkit' ), $value ); ?>
 								<?php $this->toggle( 'wc_sync_phone', __( 'Fill the billing phone', 'anar-toolkit' ), __( 'Copy the verified mobile number into an empty billing phone, so checkout is pre-filled.', 'anar-toolkit' ), $value ); ?>
 							</div>
 						<?php endif; ?>

@@ -16,13 +16,23 @@ use WP_Error;
 defined( 'ABSPATH' ) || exit;
 
 final class Melipayamak extends AbstractProvider {
+	private $alias = 'melipayamak';
+
+	public function __construct( $settings, $http, $alias = 'melipayamak' ) {
+		parent::__construct( $settings, $http );
+		$this->alias = $alias;
+	}
 	/** @inheritDoc */
 	public function key() {
-		return 'melipayamak';
+		return $this->alias;
 	}
 
 	/** @inheritDoc */
 	public function title() {
+		if ( 'webruno' === $this->alias ) {
+			return 'Webruno SMS'; }
+		if ( 'drpayamak' === $this->alias ) {
+			return 'DrPayamak'; }
 		return __( 'Meli Payamak', 'anar-toolkit' );
 	}
 

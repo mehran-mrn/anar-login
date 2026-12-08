@@ -36,7 +36,7 @@ final class NotificationSender {
 			return new WP_Error( 'anar_invalid_recipient', __( 'A valid mobile number is required.', 'anar-toolkit' ) );
 		}
 		$recipient = $identity['identity'];
-		$transport = $this->registry->all()[ $provider ] ?? null;
+		$transport = $this->registry->get( $provider );
 		if ( ! $transport instanceof AbstractProvider ) {
 			return new WP_Error( 'anar_provider_missing', __( 'The selected commerce SMS provider is unavailable.', 'anar-toolkit' ) );
 		}

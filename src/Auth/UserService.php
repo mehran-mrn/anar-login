@@ -107,6 +107,51 @@ final class UserService {
 	 * @param bool                $remember Remember login.
 	 * @return WP_User|WP_Error
 	 */
+	/** Social account IDs are scoped to a provider; email never grants account ownership. */
+	public function login_social( $provider, $profile ) {
+		if ( ! isset( SocialAuth::providers()[ $provider ] ) || empty( $profile['sub'] ) || strlen( $profile['sub'] ) > 255 ) {
+			return new WP_Error( 'anar_social_profile' );
+		}
+		$meta_key = '_anar_social_' . $provider;
+		$linked = get_users( array( 'number' => 2, 'count_total' => false, 'meta_key' => $meta_key, 'meta_value' => $profile['sub'] ) );
+		if ( count( $linked ) > 1 ) {
+			return new WP_Error( 'anar_account_blocked', __( 'This account cannot sign in.', 'anar-toolkit' ) );
+		}
+		if ( $linked ) {
+			return $this->login( $linked[0], true );
+		}
+		if ( ! $this->settings->get( 'allow_registration' ) ) {
+			return new WP_Error( 'anar_registration_disabled', __( 'Registration for new users is disabled.', 'anar-toolkit' ) );
+		}
+		if ( $this->settings->get( 'mrn_registration_form' ) ) {
+			return $this->registration_form_required();
+		}
+		$role = $this->role();
+		if ( is_wp_error( $role ) ) {
+			return $role;
+		}
+		$lock = 'anar_social_create_' . hash( 'sha256', $provider . '|' . $profile['sub'] );
+		if ( ! add_option( $lock, time(), '', false ) ) {
+			return new WP_Error( 'anar_social_busy', __( 'Please try signing in again.', 'anar-toolkit' ) );
+		}
+		try {
+			// Check again after taking the identity lock to prevent duplicate accounts.
+			$linked = get_users( array( 'number' => 1, 'count_total' => false, 'meta_key' => $meta_key, 'meta_value' => $profile['sub'] ) );
+			if ( $linked ) {
+				return $this->login( $linked[0], true );
+			}
+			$login = $this->unique_login( 'user-' . strtolower( wp_generate_password( 12, false ) ) );
+			$id = wp_insert_user( array( 'user_login' => $login, 'user_pass' => wp_generate_password( 32, true, true ), 'display_name' => sanitize_text_field( $profile['name'] ?: $login ), 'role' => $role, 'meta_input' => array( $meta_key => $profile['sub'] ) ) );
+			if ( is_wp_error( $id ) ) {
+				return $id;
+			}
+			do_action( 'anar_login_user_registered', $id, $provider, $profile );
+			return $this->login( get_user_by( 'id', $id ), true );
+		} finally {
+			delete_option( $lock );
+		}
+	}
+
 	public function login_google( $profile, $remember = true ) {
 		$sub   = sanitize_text_field( $profile['sub'] ?? '' );
 		$email = sanitize_email( $profile['email'] ?? '' );

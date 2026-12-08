@@ -13,6 +13,9 @@ use WP_Error;
 defined( 'ABSPATH' ) || exit;
 
 final class CustomHttp extends AbstractProvider {
+	public function supports_template() {
+		return false;
+	}
 	/** @inheritDoc */
 	public function key() {
 		return 'custom';

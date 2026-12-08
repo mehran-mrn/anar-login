@@ -75,6 +75,26 @@ final class ProviderRegistry {
 	 *
 	 * @return array<string,SmsProviderInterface>
 	 */
+	/** Load just the selected adapter on delivery paths; full catalog belongs to admin lists. */
+	public function get( $key ) {
+		$key = sanitize_key( $key );
+		if ( null !== $this->providers || ( function_exists( 'has_filter' ) && has_filter( 'anar_login_sms_providers' ) ) ) {
+			return $this->all()[ $key ] ?? null;
+		}
+		$http = $this->http ?: new HttpClient();
+		$native = array( 'kavenegar' => Kavenegar::class, 'melipayamak' => Melipayamak::class, 'ippanel' => IPPanel::class, 'panelchi' => Panelchi::class, 'maxsms' => MaxSms::class, 'farazsms' => FarazSms::class, 'smsir' => SmsIr::class, 'bale' => Providers\Bale::class, 'custom' => CustomHttp::class );
+		if ( isset( $native[ $key ] ) ) {
+			return new $native[ $key ]( $this->settings, $http ); }
+		if ( in_array( $key, array( 'webruno', 'drpayamak' ), true ) ) {
+			return new Melipayamak( $this->settings, $http, $key ); }
+		if ( isset( Providers\InternationalSms::catalog()[ $key ] ) ) {
+			return new Providers\InternationalSms( $this->settings, $http, $key ); }
+		if ( in_array( $key, array( 'telegram', 'whatsapp', 'ultramsg' ), true ) ) {
+			return new Providers\Messenger( $this->settings, $http, $key ); }
+		$metadata = Providers\LibraryProvider::metadata( $key );
+		return $metadata ? new Providers\LibraryProvider( $this->settings, $http, $key, $metadata ) : null;
+	}
+
 	public function all() {
 		if ( null !== $this->providers ) {
 			return $this->providers;
@@ -85,6 +105,22 @@ final class ProviderRegistry {
 		foreach ( array( Kavenegar::class, Melipayamak::class, IPPanel::class, Panelchi::class, MaxSms::class, FarazSms::class, SmsIr::class, \Anar\Login\Messaging\Providers\Bale::class, CustomHttp::class ) as $class ) {
 			$provider                            = new $class( $this->settings, $http );
 			$this->providers[ $provider->key() ] = $provider;
+		}
+
+		foreach ( array( 'webruno', 'drpayamak' ) as $key ) {
+			$this->providers[ $key ] = new Melipayamak( $this->settings, $http, $key );
+		}
+		foreach ( array_keys( Providers\InternationalSms::catalog() ) as $key ) {
+			$this->providers[ $key ] = new Providers\InternationalSms( $this->settings, $http, $key );
+		}
+		foreach ( array( 'telegram', 'whatsapp', 'ultramsg' ) as $key ) {
+			$this->providers[ $key ] = new Providers\Messenger( $this->settings, $http, $key );
+		}
+
+		foreach ( Providers\LibraryProvider::catalog() as $key => $metadata ) {
+			if ( ! isset( $this->providers[ $key ] ) ) {
+				$this->providers[ $key ] = new Providers\LibraryProvider( $this->settings, $http, $key, $metadata );
+			}
 		}
 
 		/**
@@ -140,22 +176,22 @@ final class ProviderRegistry {
 			}
 			$minutes = 'login_otp' === $context || 'two_factor' === $context ? max( 1, (int) ceil( $this->settings->get( 'otp_ttl', 120 ) / 60 ) ) : 5;
 			$vars = array( 'code' => $code, 'site' => get_bloginfo( 'name' ), 'domain' => wp_parse_url( home_url(), PHP_URL_HOST ), 'minutes' => $minutes );
-			$providers = $this->all();
-			if ( 'custom' === $key && isset( $providers['custom'] ) ) {
+			$transport = $this->get( $key );
+			if ( 'custom' === $key && $transport ) {
 				// Verification messages may use {code} alone, so the custom gateway receives both.
-				$result = $providers['custom']->send( $recipient, $code, \Anar\Login\Commerce\Templates::render( $value['message'], $vars ) );
+				$result = $transport->send( $recipient, $code, \Anar\Login\Commerce\Templates::render( $value['message'], $vars ) );
 			} else {
 				$result = ( new NotificationSender( $this->settings, $this->http ? $this->http : new HttpClient(), $this ) )->send( $key, $recipient, $value, $vars );
 			}
 			do_action( 'anar_toolkit_sms_result', $recipient, sanitize_key( $context ), $key, $result );
 			return $result;
 		}
-		$providers = $this->all();
-		if ( empty( $providers[ $key ] ) ) {
+		$transport = $this->get( $key );
+		if ( ! $transport ) {
 			return new WP_Error( 'anar_provider_missing', __( 'The selected SMS provider is unavailable.', 'anar-toolkit' ) );
 		}
 
-		$result = $providers[ $key ]->send( $recipient, $code, $message );
+		$result = $transport->send( $recipient, $code, $message );
 		do_action( 'anar_toolkit_sms_result', $recipient, sanitize_key( $context ), $key, $result );
 		return $result;
 	}

@@ -24,7 +24,7 @@ final class LocalizationTest extends TestCase {
 		$files->append( new RecursiveIteratorIterator( new RecursiveDirectoryIterator( $root . '/templates' ) ) );
 
 		foreach ( $files as $file ) {
-			if ( 'php' !== $file->getExtension() ) {
+			if ( 'php' !== $file->getExtension() || false !== strpos( str_replace( '\\', '/', $file->getPathname() ), '/src/Vendor/' ) ) {
 				continue;
 			}
 

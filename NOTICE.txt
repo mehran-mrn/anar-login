@@ -17,7 +17,7 @@ assets/js/lib. QR generation stays in the browser and uses no external service.
 WordPress, WooCommerce, WoodMart, Google and the listed SMS service
 names identify their respective platforms and integrations. Their names do
 not imply endorsement, affiliation or bundled third-party service rights.
-No third-party SMS SDK, Google SDK, theme code is included.
+The GPL-2.0-or-later WSMS 7.2.15 gateway transports (VeronaLabs and contributors) are adapted in an isolated namespace under src/Vendor/Wsms. The source manifest records upstream hashes; LICENSE.txt preserves the license. Anar supplies its own lazy adapter, metadata and minimal HTTP/SOAP compatibility runtime. No WSMS installation is required. Optional Firebase SDKs are fetched from Google only after the visitor chooses Firebase; no Google SDK or theme code is bundled.
 
 Administrators supply their own SMS and OAuth accounts. External service
 contracts, credits and credentials are independent of this plugin's license.

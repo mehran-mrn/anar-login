@@ -1,5 +1,19 @@
 # Changelog
 
+## 2.0.0 - 2026-12-08
+
+- Refresh Persian and English directory banners with angled green free badges, six actual interface screenshots per language and a searchable provider list in the directory description.
+- Keep provider cards at a compact fixed size when filtering to one, two or four results.
+- Integrate the optional country prefix into the phone field and display the masked OTP destination in a matching card.
+- Add independently bundled gateway transports with a lightweight selected-provider delivery path and an admin-only searchable catalog.
+- Add Telegram Gateway, Meta WhatsApp, UltraMsg, Facebook, GitHub, Microsoft and optional Firebase phone sign-in.
+- Support international canonical numbers, country selection, regional formatting and server-side verification restrictions.
+- Add accessible digit-box OTP input, compact appearance controls and scoped popup CSS. Remove shortcut cards and hide credit before activation.
+- Preserve email/Google behavior and add protocol, account-ownership, replay, performance and mobile browser regression checks.
+
+- Add optional required Anar sign-in before classic and block checkout. Return customers to checkout after sign-in or registration without changing their cart; preserve existing order-payment and confirmation routes.
+- Reject direct guest checkout submissions through classic checkout and the Store API while the option is enabled. Keep the existing checkout reminder and all behavior unchanged by default.
+
 ## 1.17.1 - 2026-12-03
 
 - Send failed Google callbacks to a dedicated server-rendered Anar sign-in form, preserving a safe return destination for the next attempt. Errors remain visible with popup-only homepages, native login replacement disabled, and JavaScript disabled.

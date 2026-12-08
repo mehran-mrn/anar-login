@@ -74,12 +74,12 @@ final class MessageCenter {
 			$fields[ $key ] = array(
 				'title' => $provider->title(),
 				'ready' => \Anar\Login\Messaging\ProviderStatus::ready( $provider ),
-				'template' => $transport && 'custom' !== $key,
+				'template' => $transport && $provider->supports_template(),
 				'text' => null !== $text,
 				'codeOnly' => 'custom' === $key && MessageSettings::uses_custom_code_only( $config ),
 				'needsSender' => in_array( 'from', (array) $text, true ) && empty( $config['from'] ),
 				'templateLabel' => Settings::field_definition( $definition )['label'],
-				'ordered' => 'melipayamak' === $key,
+				'ordered' => in_array( $key, array( 'melipayamak', 'webruno', 'drpayamak' ), true ),
 				'names' => $transport ? $provider->parameter_names() : null,
 				'codeName' => 'kavenegar' === $key ? 'token' : ( ( $config['code_parameter'] ?? '' ) ?: 'code' ),
 			);

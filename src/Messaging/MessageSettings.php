@@ -71,6 +71,10 @@ final class MessageSettings {
 			$value['provider'] = $settings->get( 'login_provider' ) ?: $settings->get( 'sms_provider' );
 		}
 		$value['provider'] = ( new Settings() )->get( 'sms_provider' );
+		$transport = ProviderRegistry::shared()->get( $value['provider'] );
+		if ( $transport instanceof AbstractProvider && ! $transport->supports_template() && null !== $transport->text_credentials() ) {
+			$value['mode'] = 'text';
+		}
 		$value['_variant'] = $variant;
 		$value['account_changed'] = $source_provider !== $value['provider'] || ( isset( $value['account'] ) && ! hash_equals( $value['account'], self::account( $value['provider'] ) ) );
 		if ( ! empty( $value['inherit'] ) && ! in_array( $id, array( 'login_otp', 'login_sms' ), true ) ) {
@@ -94,6 +98,10 @@ final class MessageSettings {
 		}
 		$value['provider'] = ( new Settings() )->get( 'sms_provider' );
 		$value['mode'] = 'text' === $value['mode'] ? 'text' : 'template';
+		$transport = ProviderRegistry::shared()->get( $value['provider'] );
+		if ( $transport instanceof AbstractProvider && ! $transport->supports_template() ) {
+			$value['mode'] = 'text';
+		}
 		$value['inherit'] = ! empty( $raw['inherit'] );
 		return $value;
 	}
@@ -125,7 +133,8 @@ final class MessageSettings {
 		if ( ! $item ) {
 			return array( __( 'This message is unavailable.', 'anar-toolkit' ) );
 		}
-		$registry = ProviderRegistry::shared()->all();
+		$candidate = ProviderRegistry::shared()->get( $value['provider'] ?? '' );
+		$registry = $candidate ? array( $candidate->key() => $candidate ) : array();
 		if ( 'login_sms' === $id && ( 'bale' === ( $value['provider'] ?? '' ) || ! empty( $value['inherit'] ) ) ) {
 			$errors[] = __( 'Choose an SMS provider for the mobile sign-in SMS message.', 'anar-toolkit' );
 		}
@@ -160,6 +169,9 @@ final class MessageSettings {
 		}
 		if ( 'text' === ( $value['mode'] ?? '' ) && $transport && null === $text_credentials ) {
 			$errors[] = __( 'This provider does not support plain-text delivery here.', 'anar-toolkit' );
+		}
+		if ( $transport instanceof AbstractProvider && ! $transport->supports_template() && 'template' === ( $value['mode'] ?? '' ) ) {
+			$errors[] = __( 'This provider does not support approved-template delivery.', 'anar-toolkit' );
 		}
 		if ( 'template' === ( $value['mode'] ?? '' ) && ( ! trim( $value['template'] ?? '' ) || ! trim( $value['params'] ?? '' ) ) ) {
 			$errors[] = __( 'Enter the approved template and its variables.', 'anar-toolkit' );

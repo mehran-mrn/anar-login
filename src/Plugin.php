@@ -172,6 +172,8 @@ final class Plugin {
 			if ( $flags['login'] ) {
 				\Anar\Login\Frontend\LoginFeedback::register();
 				$google = $settings->get( 'google_enabled', 0 ) ? new GoogleAuth( $settings, $users, $limiter ) : null;
+				( new \Anar\Login\Auth\SocialAuth( $settings, $users, $limiter ) )->register();
+				( new \Anar\Login\Auth\FirebaseAuth( $settings, $users, $limiter ) )->register();
 				$shortcodes = new Shortcodes( $settings );
 				$shortcodes->register();
 				( new AuthController( $otp, $google, $settings ) )->register();

@@ -50,7 +50,7 @@ final class LoginDelivery {
 	public static function uncertain( WP_Error $error ) {
 		$data = (array) $error->get_error_data();
 		$status = (int) ( $data['status'] ?? 0 );
-		return ! self::may_fallback( $error ) && ( $status >= 500 || 408 === $status || in_array( $error->get_error_code(), array( 'anar_sms_network', 'anar_sms_rejected', 'anar_bale_rejected' ), true ) );
+		return ! empty( $data['delivery_uncertain'] ) || ( ! self::may_fallback( $error ) && ( $status >= 500 || 408 === $status || in_array( $error->get_error_code(), array( 'anar_sms_network', 'anar_sms_rejected', 'anar_bale_rejected' ), true ) ) );
 	}
 
 	public function send( $recipient, $code, $message, $context ) {
@@ -58,7 +58,7 @@ final class LoginDelivery {
 		if ( is_wp_error( $identity ) || 'sms' !== $identity['channel'] ) {
 			return new WP_Error( 'anar_invalid_recipient', __( 'A valid mobile number is required.', 'anar-toolkit' ) );
 		}
-		$methods = array_intersect( array( 'sms', 'bale' ), $this->settings->get( 'login_methods' ) );
+		$methods = array_intersect( Settings::mobile_methods(), $this->settings->get( 'login_methods' ) );
 		// Other verification features still need a mobile sender on email-only sites.
 		$methods = $methods ?: array( 'sms' );
 		$accepted = false;
@@ -67,9 +67,9 @@ final class LoginDelivery {
 			if ( 'sms' === $channel ) {
 				$result = $this->registry->send_single( $identity['identity'], $code, $message, $context, 'login_otp' );
 			} else {
-				$provider = $this->registry->all()['bale'] ?? null;
+				$provider = $this->registry->get( $channel );
 				$result = $provider ? $provider->send( $identity['identity'], $code, $message ) : new WP_Error( 'anar_provider_missing', __( 'The selected SMS provider is unavailable.', 'anar-toolkit' ) );
-				do_action( 'anar_toolkit_sms_result', $identity['identity'], sanitize_key( $context ), 'bale', $result );
+				do_action( 'anar_toolkit_sms_result', $identity['identity'], sanitize_key( $context ), $channel, $result );
 			}
 			if ( ! is_wp_error( $result ) ) {
 				$accepted = true;

@@ -50,6 +50,7 @@ final class GoogleAuth {
 	 */
 	public static function error_messages() {
 		return array(
+			'social_failed' => __( 'Could not complete social sign-in. Please try again or choose another sign-in method.', 'anar-toolkit' ),
 			'google_cancelled'   => __( 'Google sign-in was cancelled.', 'anar-toolkit' ),
 			'google_expired'     => __( 'The Google sign-in request is invalid or has expired.', 'anar-toolkit' ),
 			'google_unverified'  => __( 'The Google account email is not verified.', 'anar-toolkit' ),
@@ -122,7 +123,9 @@ final class GoogleAuth {
 		$this->set_state_cookie( '', time() - HOUR_IN_SECONDS );
 
 		if ( ! $state || ! $cookie || ! hash_equals( $cookie, $state ) || ! is_array( $saved ) ) {
-			return $this->error_url( 'google_expired' );
+			// The sign-in is rejected, but when the stored request is still there its return page
+			// (validated in start()) is safe to use, so the visitor lands back where they began.
+			return $this->error_url( 'google_expired', is_array( $saved ) && ! empty( $saved['return'] ) ? (string) $saved['return'] : '' );
 		}
 
 		$return = (string) $saved['return'];

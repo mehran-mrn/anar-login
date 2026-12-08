@@ -2,11 +2,11 @@
 
 Optional WooCommerce order notifications, automatic cart recovery, customer campaigns and promotional tools, alongside SMS/email/Google login and SMS password recovery. See [commerce documentation](docs/commerce.md), [provider support messages](docs/support-messages-fa.md), and [review reply draft](docs/reviewer-response.md).
 
-Build the public release with `python tools/package.py --output dist/anar-toolkit.zip`. All seven built-in providers, including IPPanel, Panelchi and MaxSMS, are included. Development dependencies and editable translation sources are excluded. Compiled Persian MO/PHP catalogs are included so installation does not require a separate language pack.
+Build the public release with `python tools/package.py --output dist/anar-toolkit.zip`. All 186 sender connectors are included; individual transports load only when selected. Development dependencies and editable translation sources are excluded. Compiled Persian MO/PHP catalogs are included so installation does not require a separate language pack.
 
 See the [latest release and version notes](https://github.com/mehran-mrn/anar-login/releases/latest). Publishing a stable GitHub release tagged with the plugin version runs the checks and deploys it to [WordPress.org](https://wordpress.org/plugins/anar-toolkit/). Pushing a commit runs checks only. See [publishing instructions](docs/publishing.md).
 
-Fast, secure passwordless authentication for WordPress with Iranian SMS providers, email OTP, and Google OAuth.
+Passwordless WordPress authentication with international SMS, email OTP, messenger verification and social accounts.
 
 ![Anar Login](assets/images/anar-logo.png)
 
@@ -19,11 +19,14 @@ Anar Toolkit includes an English LTR source interface and complete Persian (`fa_
 Product website: https://mrnwp.ir/anar/
 English product page: https://mrnwp.ir/anar/en/
 
+See [the version 2 international update and comparison](docs/international-2.0-fa.md) and [the named gateway catalog](docs/gateway-catalog.md).
+
 ## Features
 
-- Passwordless sign-in and registration with an Iranian mobile number or email address
+- Passwordless sign-in and registration with a local Iranian or international mobile number or email address
 - Google OAuth 2.0 sign-in
-- Built-in Kavenegar, Meli Payamak, IPPanel, Panelchi, MaxSMS, Faraz SMS, and SMS.ir providers
+- Optional required Anar sign-in before classic or block checkout, with a return to checkout and the existing cart
+- 186 local sender connectors, with native Iranian providers, international SMS services and messenger verification
 - Extensible SMS provider contract and WordPress hooks
 - Hashed OTP storage, atomic verification attempts and request limits, single use, expiration, and scheduled cleanup
 - Per-identity and per-IP rate limits, resend cooldowns, and verification attempt limits

@@ -33,7 +33,20 @@ final class Identity {
 			);
 		}
 
-		$phone = (string) preg_replace( '/[^\d+]/', '', $value );
+		if ( ! preg_match( '/^[+0-9\s().-]+$/D', $value ) ) {
+			return new WP_Error( 'anar_invalid_identity', __( 'Please enter a valid mobile number with its country code.', 'anar-toolkit' ), array( 'status' => 400 ) );
+		}
+		$phone = (string) preg_replace( '/[\s().-]/', '', $value );
+		$international = 0 === strpos( $phone, '+' ) || 0 === strpos( $phone, '00' );
+		if ( 0 === strpos( $phone, '00' ) ) {
+			$phone = '+' . substr( $phone, 2 );
+		}
+		if ( $international && 0 !== strpos( $phone, '+98' ) ) {
+			if ( ! preg_match( '/^\+[1-9][0-9]{6,14}$/D', $phone ) ) {
+				return new WP_Error( 'anar_invalid_identity', __( 'Please enter a valid mobile number with its country code.', 'anar-toolkit' ), array( 'status' => 400 ) );
+			}
+			return array( 'identity' => $phone, 'channel' => 'sms' );
+		}
 
 		// The prefix is optional, so a bare 10-digit number such as 989xxxxxxxx is never truncated.
 		if ( ! preg_match( '/^(?:\+98|0098|98|0)?(9\d{9})$/', $phone, $matches ) ) {
@@ -90,7 +103,7 @@ final class Identity {
 	 * @return string
 	 */
 	public static function local_phone( $phone ) {
-		return '0' . preg_replace( '/^\+98/', '', $phone );
+		return 0 === strpos( $phone, '+98' ) ? '0' . substr( $phone, 3 ) : $phone;
 	}
 
 	/**

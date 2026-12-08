@@ -1,6 +1,6 @@
 {
 	"name": "mehran-mrn/anar-login",
-	"description": "Passwordless WordPress login with Iranian SMS providers, email OTP and Google OAuth.",
+	"description": "International passwordless WordPress login, social OAuth, messenger OTP and modular WooCommerce communication.",
 	"type": "wordpress-plugin",
 	"license": "GPL-2.0-or-later",
 	"authors": [

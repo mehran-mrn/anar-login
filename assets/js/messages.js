@@ -21,7 +21,7 @@
 
 	function snapshot(form) {
 		return JSON.stringify(Array.from(form.elements).filter(function (field) {
-			return !field.disabled && !field.name.startsWith('anar_connection_view_') && field.name && !['_wpnonce', '_wp_http_referer', 'revision', 'test_phone', 'operation', 'submit'].includes(field.name) && !['submit', 'button'].includes(field.type) && (!['checkbox', 'radio'].includes(field.type) || field.checked);
+			return !(field.dataset.lazyDefault !== undefined && field.dataset.lazyDefault === field.value) && !/\[connection_(category|provider)\]$/.test(field.name) && !field.disabled && !field.name.startsWith('anar_connection_view_') && field.name && !['_wpnonce', '_wp_http_referer', 'revision', 'test_phone', 'operation', 'submit'].includes(field.name) && !['submit', 'button'].includes(field.type) && (!['checkbox', 'radio'].includes(field.type) || field.checked);
 		}).map(function (field) { return [field.name, field.value]; }).sort(function (a, b) { return JSON.stringify(a).localeCompare(JSON.stringify(b)); }));
 	}
 	function report(text, success, target) {

@@ -88,7 +88,10 @@ final class SignInMethods {
 						</div>
 					</div>
 				<?php endforeach; ?>
+				<?php MessengerSettings::render( $value ); ?>
 			</fieldset>
+			<?php SocialSettings::render( $value ); ?>
+			<?php InternationalSettings::render( $value ); ?>
 			<p class="anar-message-warning" data-login-methods-required hidden role="status"><?php esc_html_e( 'Choose at least one sign-in method: SMS, Email, Bale or configured Google.', 'anar-toolkit' ); ?></p>
 		</div>
 		<?php
