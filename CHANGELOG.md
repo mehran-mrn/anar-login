@@ -11,6 +11,8 @@
 - Add accessible digit-box OTP input, compact appearance controls and scoped popup CSS. Remove shortcut cards and hide credit before activation.
 - Preserve email/Google behavior and add protocol, account-ownership, replay, performance and mobile browser regression checks.
 
+## 1.18.0 - 2026-12-05
+
 - Add optional required Anar sign-in before classic and block checkout. Return customers to checkout after sign-in or registration without changing their cart; preserve existing order-payment and confirmation routes.
 - Reject direct guest checkout submissions through classic checkout and the Store API while the option is enabled. Keep the existing checkout reminder and all behavior unchanged by default.
 

@@ -221,6 +221,12 @@ Uninstall preserves data unless deletion was explicitly enabled beforehand. It d
 * Add digit-box OTP input, compact form design controls and scoped popup CSS. Remove the four workspace shortcut cards and hide inactive credit summaries.
 * Preserve existing email/Google behavior and required WooCommerce checkout sign-in; expand authentication, transport and browser regression coverage.
 
+= 1.18.0 =
+* Add an optional requirement to sign in or register with Anar before opening classic or block checkout, then return to checkout with the cart preserved.
+* Keep the checkout return destination through separate registration forms and preserve existing order-payment and confirmation links.
+* Reject direct guest order submissions while the option is enabled. The option is off by default and independent of checkout login reminders, popups and native login replacement.
+* Include Persian settings and validation messages.
+
 = 1.17.1 =
 * Show Google sign-in failures on a dedicated Anar form even when the originating page only has a login popup.
 * Preserve a safe retry destination, show errors without JavaScript, and keep native password sign-in available.
