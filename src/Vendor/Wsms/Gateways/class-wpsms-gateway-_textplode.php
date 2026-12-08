@@ -136,7 +136,11 @@ class _textplode extends \Anar\Login\Vendor\Wsms\Gateway
 
             $response = $this->request('POST', $this->wsdl_link . '/account/get/credits', [], $params, true);
 
-            return $response->data[0]->credits ?? throw new Exception(esc_html__('Unable to retrieve balance.', 'anar-gateways'));
+            $credits = $response->data[0]->credits ?? null;
+            if ($credits === null) {
+                throw new Exception(esc_html__('Unable to retrieve balance.', 'anar-gateways'));
+            }
+            return $credits;
 
         } catch (Exception $e) {
             return new WP_Error('account-credit', $e->getMessage());

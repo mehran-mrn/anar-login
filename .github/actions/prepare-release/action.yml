@@ -15,6 +15,14 @@ outputs:
 runs:
   using: composite
   steps:
+    - name: Set up minimum supported PHP
+      uses: shivammathur/setup-php@bf6b4fbd49ca58e4608c9c89fba0b8d90bd2a39f # 2.35.5
+      with:
+        php-version: '7.4'
+        coverage: none
+    - name: Require package checks on PHP 7.4 before publishing
+      shell: bash
+      run: python3 tests/test_release.py
     - name: Set up PHP
       uses: shivammathur/setup-php@bf6b4fbd49ca58e4608c9c89fba0b8d90bd2a39f # 2.35.5
       with:

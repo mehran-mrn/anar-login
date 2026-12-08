@@ -3,7 +3,7 @@
  * Plugin Name:       Anar Toolkit – SMS Login, Recovery & Marketing for WooCommerce
  * Plugin URI:        https://mrnwp.ir/anar/
  * Description:       International SMS, email and social login, Telegram and WhatsApp OTP, password reset and customer communication tools for WooCommerce. <a href="https://mrnwp.ir/anar/">Plugin homepage and support</a>.
- * Version:           2.0.0
+ * Version:           2.0.1
  * Requires at least: 6.2
  * Requires PHP:      7.4
  * Author:            Mehran Marandi
@@ -18,7 +18,7 @@
 
 defined( 'ABSPATH' ) || exit;
 
-define( 'ANAR_LOGIN_VERSION', '2.0.0' );
+define( 'ANAR_LOGIN_VERSION', '2.0.1' );
 define( 'ANAR_LOGIN_FILE', __FILE__ );
 define( 'ANAR_LOGIN_PATH', plugin_dir_path( __FILE__ ) );
 define( 'ANAR_LOGIN_URL', plugin_dir_url( __FILE__ ) );

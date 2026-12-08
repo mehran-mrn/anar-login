@@ -48,6 +48,10 @@ function esc_html( $value ) {
 	return htmlspecialchars( (string) $value, ENT_QUOTES, 'UTF-8' );
 }
 
+function esc_html__( $text, $domain = 'default' ) {
+	return esc_html( $text );
+}
+
 function esc_attr( $value ) {
 	return esc_html( $value );
 }

@@ -1,5 +1,11 @@
 # Changelog
 
+## 2.0.1 - 2026-12-08
+
+- Replace Textplode's PHP 8 throw expression with a PHP 7.4-compatible explicit null check. Preserve integer/string zero balances and report missing credit as an account-credit error.
+- Preserve the compatibility fix in the reproducible gateway importer.
+- Add balance regression coverage and make PHP 7.4 package checks mandatory in the publishing workflow.
+
 ## 2.0.0 - 2026-12-08
 
 - Refresh Persian and English directory banners with angled green free badges, six actual interface screenshots per language and a searchable provider list in the directory description.

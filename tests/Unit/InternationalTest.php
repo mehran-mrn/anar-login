@@ -179,6 +179,23 @@ final class InternationalTest extends TestCase {
 		$this->assertTrue( SocialAuth::ready( 'github', $settings->sanitize( $input ) ), 'Invalidating the last configured method preserves the previous working setup.' );
 	}
 
+	public function test_textplode_credit_preserves_zero_and_rejects_missing_balance() {
+		require_once dirname( __DIR__, 2 ) . '/src/Vendor/Wsms/Gateways/class-wpsms-gateway-_textplode.php';
+		$gateway = new \Anar\Login\Vendor\Wsms\Gateway\_textplode();
+		$gateway->api_key = 'QA-TOKEN';
+		foreach ( array( 0, '0', 12.5 ) as $balance ) {
+			$this->respond( array( 'data' => array( array( 'credits' => $balance ) ) ) );
+			$this->assertSame( $balance, $gateway->GetCredit() );
+		}
+		foreach ( array( array(), array( 'data' => array() ), array( 'data' => array( array() ) ), array( 'data' => array( array( 'credits' => null ) ) ) ) as $response ) {
+			$this->respond( $response );
+			$this->assertInstanceOf( WP_Error::class, $gateway->GetCredit() );
+		}
+		$request = end( $GLOBALS['anar_test_http_requests'] );
+		$this->assertSame( 'https://api.textplode.com/v3/account/get/credits', $request['url'] );
+		$this->assertSame( 'POST', $request['args']['method'] );
+	}
+
 	private function respond( $body ) {
 		$GLOBALS['anar_test_http_response'] = array( 'response' => array( 'code' => 200 ), 'body' => wp_json_encode( $body ) );
 	}

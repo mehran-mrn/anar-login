@@ -4,7 +4,7 @@ Tags: otp, sms, social-login, woocommerce, abandoned-cart
 Requires at least: 6.2
 Tested up to: 7.2
 Requires PHP: 7.4
-Stable tag: 2.0.0
+Stable tag: 2.0.1
 License: GPLv2 or later
 License URI: https://www.gnu.org/licenses/gpl-2.0.html
 
@@ -214,6 +214,10 @@ Uninstall preserves data unless deletion was explicitly enabled beforehand. It d
 6. Digit-box code entry with a masked phone number. Demonstration data; no live SMS delivery is shown.
 
 == Changelog ==
+
+= 2.0.1 =
+* Fix PHP 7.4 syntax compatibility in the Textplode gateway; retain valid zero balances and reject missing credit values.
+* Require the actual installable package to pass PHP 7.4 checks before WordPress.org publication.
 
 = 2.0.0 =
 * Add independently bundled regional/international SMS gateways, Telegram, WhatsApp and social sign-in services, plus optional Firebase phone authentication.
@@ -473,6 +477,9 @@ Uninstall preserves data unless deletion was explicitly enabled beforehand. It d
 Full history: https://github.com/mehran-mrn/anar-login/blob/main/CHANGELOG.md
 
 == Upgrade Notice ==
+
+= 2.0.1 =
+Fix Textplode compatibility with PHP 7.4. Existing gateway settings are retained.
 
 = 2.0.0 =
 International authentication update. Existing connections are retained. Configure and test new services with your own accounts; review message mappings after changing the active SMS provider.

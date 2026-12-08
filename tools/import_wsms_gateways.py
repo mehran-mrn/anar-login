@@ -30,6 +30,13 @@ for path in sorted((source / 'includes/gateways').glob('*.php')):
     text = re.sub(r"(['\"])wp_sms_", r'\1anar_vendor_sms_', text)
     if slug == 'instantalerts':
         text = text.replace("$result = file_get_contents($this->wsdl_link . 'web/send/?apikey=' . $this->has_key . '&sender=' . $this->from . '&to=' . $to . '&message=' . $msg . '&format=json');", "$result = json_decode(file_get_contents($this->wsdl_link . 'web/send/?apikey=' . $this->has_key . '&sender=' . $this->from . '&to=' . $to . '&message=' . $msg . '&format=json'), true);")
+    if slug == '_textplode':
+        # PHP 7.4 has no throw expressions; zero is a valid account balance.
+        original = "return $response->data[0]->credits ?? throw new Exception(esc_html__('Unable to retrieve balance.', 'anar-gateways'));"
+        replacement = "$credits = $response->data[0]->credits ?? null;\n            if ($credits === null) {\n                throw new Exception(esc_html__('Unable to retrieve balance.', 'anar-gateways'));\n            }\n            return $credits;"
+        if original not in text:
+            raise ValueError('Review the upstream Textplode credit implementation before importing.')
+        text = text.replace(original, replacement)
     # WordPress safe HTTP wrapper is in the gateway namespace.
     (target / 'Gateways' / path.name).write_text(text, encoding='utf-8', newline='\n')
     manifest[slug] = {'class': name, 'file': path.name, 'name': slug.replace('_', ' ').title(), 'sha256': hashlib.sha256(path.read_bytes()).hexdigest()}
