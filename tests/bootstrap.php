@@ -48,7 +48,7 @@ function esc_html( $value ) {
 	return htmlspecialchars( (string) $value, ENT_QUOTES, 'UTF-8' );
 }
 
-function esc_html__( $text, $domain = 'default' ) {
+function esc_html__( $text ) {
 	return esc_html( $text );
 }
 
