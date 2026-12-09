@@ -1,5 +1,12 @@
 # Changelog
 
+## 2.0.2 - 2026-12-09
+
+- Replace the old shield artwork with the international pomegranate, diamond seeds and broadcast arcs in the shared admin header and dashboard overview. Version the header image URL so upgraded installations refresh it.
+- Use a compact monochrome SVG outline icon, encoded as a data URI, so WordPress recolors the menu for the selected admin color scheme.
+- Replace static directory icons with 128px and 256px GIFs: Anar, SMS, secure login, commerce, loyalty, then Anar in a seamless 12.6-second shape-morphing loop. Remove competing PNG icons so the directory selects the animated assets.
+- Retain site/custom form logos and all existing account, gateway and marketing settings.
+
 ## 2.0.1 - 2026-12-08
 
 - Replace Textplode's PHP 8 throw expression with a PHP 7.4-compatible explicit null check. Preserve integer/string zero balances and report missing credit as an account-credit error.

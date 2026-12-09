@@ -14,7 +14,7 @@ defined( 'ABSPATH' ) || exit;
 final class Workspace {
 	public static function header( $title, $preview = false ) {
 		?>
-		<header class="anar-admin__header"><div class="anar-admin__title"><img src="<?php echo esc_url( ANAR_LOGIN_URL . 'assets/images/anar-logo.png' ); ?>" alt=""><div><div><h1>Anar Toolkit</h1><span>v<?php echo esc_html( ANAR_LOGIN_VERSION ); ?></span></div><p><?php echo esc_html( $title ); ?></p></div></div><div class="anar-admin__header-actions"><div class="anar-admin__health"><span aria-hidden="true"></span><?php esc_html_e( 'Core is active', 'anar-toolkit' ); ?></div>
+		<header class="anar-admin__header"><div class="anar-admin__title"><img src="<?php echo esc_url( ANAR_LOGIN_URL . 'assets/images/anar-logo.png?ver=' . ANAR_LOGIN_VERSION ); ?>" alt=""><div><div><h1>Anar Toolkit</h1><span>v<?php echo esc_html( ANAR_LOGIN_VERSION ); ?></span></div><p><?php echo esc_html( $title ); ?></p></div></div><div class="anar-admin__header-actions"><div class="anar-admin__health"><span aria-hidden="true"></span><?php esc_html_e( 'Core is active', 'anar-toolkit' ); ?></div>
 		<?php
 		if ( $preview && Features::enabled( 'login' ) ) :
 			?>

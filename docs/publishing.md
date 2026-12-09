@@ -10,6 +10,8 @@ The approved WordPress.org slug is `anar-toolkit`; the GitHub source repository 
 
 Ordinary commits run checks only. Drafts and prereleases do not publish to WordPress.org. Each new stable version needs a new version number and release tag. Do not overwrite an existing WordPress.org version tag.
 
+The directory icons are animated `icon-128x128.gif` and `icon-256x256.gif` in `.wordpress-org`. Do not add competing `icon.svg`, PNG or JPG icons: the directory prefers those formats over GIF and would hide the animation. The deploy action removes obsolete assets and sets the GIF MIME type. Keep the installed administration logo static (`assets/images/anar-logo.png`); the separate monochrome SVG menu icon is encoded in `SettingsPage::menu()` so WordPress can apply its admin color scheme.
+
 The runtime ZIP uses an allowlist and contains all built-in providers, including IPPanel and Panelchi. Tests, tools, Composer dependencies, development documents and local credentials are excluded. Compiled Persian MO/PHP catalogs are bundled so a fresh Persian install works without a separate pack. Editable PO sources remain in GitHub. Official or custom WordPress language packs retain priority. The directory language badge is managed separately by translate.wordpress.org and requires approved translations.
 
 Reference: https://developer.wordpress.org/plugins/wordpress-org/how-to-use-subversion/

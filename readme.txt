@@ -4,7 +4,7 @@ Tags: otp, sms, social-login, woocommerce, abandoned-cart
 Requires at least: 6.2
 Tested up to: 7.2
 Requires PHP: 7.4
-Stable tag: 2.0.1
+Stable tag: 2.0.2
 License: GPLv2 or later
 License URI: https://www.gnu.org/licenses/gpl-2.0.html
 
@@ -214,6 +214,11 @@ Uninstall preserves data unless deletion was explicitly enabled beforehand. It d
 6. Digit-box code entry with a masked phone number. Demonstration data; no live SMS delivery is shown.
 
 == Changelog ==
+
+= 2.0.2 =
+* Introduce the international, text-free pomegranate and broadcast-arcs logo throughout Anar administration and the dashboard overview.
+* Add a crisp, monochrome menu icon that follows WordPress admin color schemes.
+* Animate the WordPress.org directory icon through messaging, secure sign-in, commerce and customer loyalty before returning to Anar.
 
 = 2.0.1 =
 * Fix PHP 7.4 syntax compatibility in the Textplode gateway; retain valid zero balances and reject missing credit values.
@@ -477,6 +482,9 @@ Uninstall preserves data unless deletion was explicitly enabled beforehand. It d
 Full history: https://github.com/mehran-mrn/anar-login/blob/main/CHANGELOG.md
 
 == Upgrade Notice ==
+
+= 2.0.2 =
+New Anar visual identity, theme-aware dashboard menu icon and animated directory icon. Existing settings are retained.
 
 = 2.0.1 =
 Fix Textplode compatibility with PHP 7.4. Existing gateway settings are retained.

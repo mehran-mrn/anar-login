@@ -58,13 +58,16 @@ final class SettingsPage {
 	}
 
 	public function menu() {
+		// Filled outline paths let WordPress recolor the SVG for every admin color scheme.
+		$menu_icon = '<svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 26"><path fill="black" d="M7 6 5 2 9 3 12 0.8 15 3 19 2 17 6 12 8ZM8 8C4 10 2 13 2 16c0 5 4 8 10 8s10-3 10-8c0-3-2-6-6-8l-1.5 1.2C18 10.8 20 13 20 16c0 4-3.2 6-8 6s-8-2-8-6c0-3 2-5.2 5.5-6.8ZM6 15c.5-3 2-4 4-4.5l.5 1.5c-1.5.5-2.5 1.5-3 3.5Zm12 0c-.5-3-2-4-4-4.5l-.5 1.5c1.5.5 2.5 1.5 3 3.5ZM12 14l2 2-2 2-2-2Z"/></svg>';
 		add_menu_page(
 			__( 'Anar Toolkit', 'anar-toolkit' ),
 			__( 'Anar Toolkit', 'anar-toolkit' ),
 			'manage_options',
 			'anar-login',
 			array( self::class, 'landing' ),
-			ANAR_LOGIN_URL . 'assets/images/anar-menu-icon.png?ver=' . ANAR_LOGIN_VERSION,
+			// phpcs:ignore WordPress.PHP.DiscouragedPHPFunctions.obfuscation_base64_encode -- WordPress requires a base64 data URI to recolor menu SVGs.
+			'data:image/svg+xml;base64,' . base64_encode( $menu_icon ),
 			58
 		);
 	}
