@@ -1,4 +1,4 @@
-# Anar Toolkit
+# Anar SMS Toolkit
 
 Optional WooCommerce order notifications, automatic cart recovery, customer campaigns and promotional tools, alongside SMS/email/Google login and SMS password recovery. See [commerce documentation](docs/commerce.md), [provider support messages](docs/support-messages-fa.md), and [review reply draft](docs/reviewer-response.md).
 
@@ -10,7 +10,7 @@ Passwordless WordPress authentication with international SMS, email OTP, messeng
 
 ![Anar Login](assets/images/anar-logo.png)
 
-Anar Toolkit includes an English LTR source interface and complete Persian (`fa_IR`) RTL runtime catalogs. The installed plugin follows the site or user language without requiring a separate pack. Official or custom WordPress language packs retain priority over bundled translations.
+Anar SMS Toolkit includes an English LTR source interface and complete Persian (`fa_IR`) RTL runtime catalogs. The installed plugin follows the site or user language without requiring a separate pack. Official or custom WordPress language packs retain priority over bundled translations.
 
 **100% free, forever — all features included.** No Pro edition, subscriptions, license keys or feature paywalls. SMS providers charge separately for their own accounts and message credits.
 

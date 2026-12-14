@@ -61,8 +61,8 @@ final class SettingsPage {
 		// Filled outline paths let WordPress recolor the SVG for every admin color scheme.
 		$menu_icon = '<svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 26"><path fill="black" d="M7 6 5 2 9 3 12 0.8 15 3 19 2 17 6 12 8ZM8 8C4 10 2 13 2 16c0 5 4 8 10 8s10-3 10-8c0-3-2-6-6-8l-1.5 1.2C18 10.8 20 13 20 16c0 4-3.2 6-8 6s-8-2-8-6c0-3 2-5.2 5.5-6.8ZM6 15c.5-3 2-4 4-4.5l.5 1.5c-1.5.5-2.5 1.5-3 3.5Zm12 0c-.5-3-2-4-4-4.5l-.5 1.5c1.5.5 2.5 1.5 3 3.5ZM12 14l2 2-2 2-2-2Z"/></svg>';
 		add_menu_page(
-			__( 'Anar Toolkit', 'anar-toolkit' ),
-			__( 'Anar Toolkit', 'anar-toolkit' ),
+			__( 'Anar SMS Toolkit', 'anar-toolkit' ),
+			__( 'Anar SMS Toolkit', 'anar-toolkit' ),
 			'manage_options',
 			'anar-login',
 			array( self::class, 'landing' ),
@@ -229,7 +229,7 @@ final class SettingsPage {
 					</section>
 
 					<section class="anar-tab" data-panel="accounts" hidden>
-						<?php $this->section_header( __( 'Registration and accounts', 'anar-toolkit' ), __( 'Who can create an account, what new customers are asked and where they go after signing in.', 'anar-toolkit' ), '👤' ); ?>
+						<?php $this->section_header( __( 'Registration and accounts', 'anar-toolkit' ), __( 'Set up new accounts and choose where users go after signing in or out.', 'anar-toolkit' ), '👤' ); ?>
 						<div class="anar-card">
 							<h3><?php esc_html_e( 'New accounts', 'anar-toolkit' ); ?></h3>
 							<?php $this->toggle( 'allow_registration', __( 'Allow new account registration', 'anar-toolkit' ), __( 'Let new users create an account after verification.', 'anar-toolkit' ), $value ); ?>
@@ -242,18 +242,9 @@ final class SettingsPage {
 										<option value="required" <?php selected( $value['profile_step'], 'required' ); ?>><?php esc_html_e( 'Ask, without skipping', 'anar-toolkit' ); ?></option>
 									</select>
 								</div>
-								<div class="anar-field-row">
-									<label for="anar-role"><span class="anar-field-title"><strong><?php esc_html_e( 'New user role', 'anar-toolkit' ); ?></strong><?php Help::button( __( 'Only Subscriber and Customer roles with basic read access are allowed. Elevated or custom roles cannot be used for public registration.', 'anar-toolkit' ) ); ?></span></label>
-									<select id="anar-role" name="<?php echo esc_attr( Settings::OPTION_KEY ); ?>[default_role]">
-										<?php foreach ( get_editable_roles() as $role => $details ) : ?>
-											<?php if ( Settings::is_assignable_role( $role ) ) : ?>
-												<option value="<?php echo esc_attr( $role ); ?>" <?php selected( $value['default_role'], $role ); ?>><?php echo esc_html( translate_user_role( $details['name'] ) ); ?></option>
-											<?php endif; ?>
-										<?php endforeach; ?>
-									</select>
-								</div>
+								<?php $this->registration_roles( $value ); ?>
 								<?php if ( WooCommerce::active() ) : ?>
-									<?php $this->toggle( 'wc_customer_role', __( 'Register as customers', 'anar-toolkit' ), __( 'Give new users the WooCommerce customer role instead of the general new-user role.', 'anar-toolkit' ), $value ); ?>
+									<?php $this->toggle( 'wc_customer_role', __( 'Register as customers', 'anar-toolkit' ), __( 'Prefer the WooCommerce Customer role when it is safe for public registration.', 'anar-toolkit' ), $value ); ?>
 								<?php endif; ?>
 								<?php $this->mrn_forms( $value ); ?>
 							</div>
@@ -306,6 +297,16 @@ final class SettingsPage {
 									<textarea id="anar-role-redirects" name="<?php echo esc_attr( Settings::OPTION_KEY ); ?>[role_redirects]" rows="3" dir="ltr" placeholder="shop_manager = <?php echo esc_attr( admin_url() ); ?>"><?php echo esc_textarea( implode( "\n", $anar_role_lines ) ); ?></textarea>
 								</div>
 							</details>
+						</div>
+						<div class="anar-card">
+							<h3><?php esc_html_e( 'After sign-out', 'anar-toolkit' ); ?></h3>
+							<div class="anar-field-row">
+								<label for="anar-logout-redirect">
+									<strong><?php esc_html_e( 'Sign-out destination', 'anar-toolkit' ); ?></strong>
+									<small id="anar-logout-redirect-help"><?php esc_html_e( 'Enter a path or URL on this site. Leave it empty to use the usual destination for each sign-out link.', 'anar-toolkit' ); ?></small>
+								</label>
+								<input id="anar-logout-redirect" type="text" inputmode="url" name="<?php echo esc_attr( Settings::OPTION_KEY ); ?>[logout_redirect]" value="<?php echo esc_attr( $value['logout_redirect'] ); ?>" dir="ltr" placeholder="<?php echo esc_attr( home_url( '/' ) ); ?>" aria-describedby="anar-logout-redirect-help">
+							</div>
 						</div>
 					</section>
 
@@ -550,6 +551,104 @@ final class SettingsPage {
 	private function section_header( $title, $description, $icon ) {
 		?>
 		<header class="anar-section-head"><span aria-hidden="true"><?php echo esc_html( $icon ); ?></span><div><h2><?php echo esc_html( $title ); ?></h2><p><?php echo esc_html( $description ); ?></p></div></header>
+		<?php
+	}
+
+	/** Show editable roles and explain when automatic registration needs attention. */
+	private function registration_roles( $value ) {
+		$editable = get_editable_roles();
+		$available = array();
+		$diagnostics = array();
+		$can_assign_roles = current_user_can( 'promote_users' );
+		$labels = array(
+			'subscriber' => __( 'Subscriber', 'anar-toolkit' ),
+			'customer'   => __( 'Customer', 'anar-toolkit' ),
+		);
+		$explicit = Settings::explicit_registration_role( $value );
+		$effective = $explicit ?: ( Settings::is_assignable_role( $value['default_role'] ) ? $value['default_role'] : Settings::fallback_registration_role() );
+		foreach ( $editable as $role => $details ) {
+			$warn = ! Settings::is_assignable_role( $role );
+			if ( $warn && ( ! $can_assign_roles || ! get_role( $role ) ) ) {
+				continue;
+			}
+			$available[ $role ] = array( 'name' => translate_user_role( $details['name'] ), 'warn' => $warn );
+		}
+		if ( ! $explicit ) {
+			foreach ( array_keys( $labels ) as $role ) {
+				$issues = Settings::registration_role_issues( $role );
+				if ( isset( $issues['missing'] ) && 'customer' === $role && ! WooCommerce::active() && 'customer' !== $value['default_role'] ) {
+					continue;
+				}
+				if ( $issues || ! isset( $editable[ $role ] ) ) {
+					$diagnostics[ $role ] = $issues;
+				}
+			}
+		}
+		?>
+		<div class="anar-field-row">
+			<label for="anar-role"><span class="anar-field-title"><strong><?php esc_html_e( 'New user role', 'anar-toolkit' ); ?></strong><?php Help::button( __( 'New accounts receive the permissions of this role. Anar uses a standard Subscriber or Customer role as the automatic fallback.', 'anar-toolkit' ) ); ?></span></label>
+			<select id="anar-role" name="<?php echo esc_attr( Settings::OPTION_KEY ); ?>[registration_role_selection]" <?php disabled( ! $available ); ?> <?php echo $diagnostics ? 'aria-describedby="anar-role-status"' : ''; ?>>
+				<?php if ( $effective && ! isset( $available[ $effective ] ) ) : ?>
+					<option value="" selected disabled>
+						<?php
+						/* translators: %s: name of the current role. */
+						echo esc_html( sprintf( __( 'Current role: %s', 'anar-toolkit' ), translate_user_role( wp_roles()->get_names()[ $effective ] ?? $effective ) ) );
+						?>
+					</option>
+				<?php elseif ( ! $available ) : ?>
+					<option value=""><?php esc_html_e( 'No role can be selected', 'anar-toolkit' ); ?></option>
+				<?php elseif ( ! isset( $available[ $effective ] ) ) : ?>
+					<option value="" selected disabled><?php esc_html_e( 'Choose a role', 'anar-toolkit' ); ?></option>
+				<?php endif; ?>
+				<?php foreach ( $available as $role => $option ) : ?>
+					<option value="<?php echo esc_attr( $role ); ?>" <?php selected( $effective, $role ); ?> <?php echo $option['warn'] ? 'data-role-warning' : ''; ?>><?php echo esc_html( $option['name'] ); ?></option>
+				<?php endforeach; ?>
+			</select>
+		</div>
+		<div aria-live="polite">
+			<div id="anar-role-warning" class="anar-role-status" <?php echo ! $explicit ? 'hidden' : ''; ?>>
+				<span class="dashicons dashicons-warning" aria-hidden="true"></span>
+				<div>
+					<strong><?php esc_html_e( 'This role applies to everyone who registers', 'anar-toolkit' ); ?></strong>
+					<p><?php esc_html_e( 'Every new account receives all of this role’s permissions. If the role can manage the site, anyone who registers can manage it.', 'anar-toolkit' ); ?></p>
+					<?php if ( WooCommerce::active() ) : ?>
+						<p><?php esc_html_e( 'This choice takes priority over the automatic WooCommerce Customer role.', 'anar-toolkit' ); ?></p>
+					<?php endif; ?>
+				</div>
+			</div>
+		</div>
+		<?php if ( $diagnostics ) : ?>
+			<div id="anar-role-status" class="anar-role-status">
+				<span class="dashicons <?php echo $effective ? 'dashicons-info-outline' : 'dashicons-warning'; ?>" aria-hidden="true"></span>
+				<div>
+					<strong><?php echo $effective ? esc_html__( 'Automatic role availability', 'anar-toolkit' ) : esc_html__( 'New account registration is paused', 'anar-toolkit' ); ?></strong>
+					<ul>
+						<?php foreach ( $diagnostics as $role => $issues ) : ?>
+							<li>
+								<strong><?php echo esc_html( $labels[ $role ] ); ?></strong><span> — </span>
+								<?php if ( isset( $issues['missing'] ) ) : ?>
+									<?php esc_html_e( 'This role is missing. Restore the standard role on this site.', 'anar-toolkit' ); ?>
+								<?php elseif ( ! $issues ) : ?>
+									<?php esc_html_e( 'This role is safe but hidden from this settings list by the site’s role controls.', 'anar-toolkit' ); ?>
+								<?php else : ?>
+									<?php if ( isset( $issues['read'] ) ) : ?>
+										<?php esc_html_e( 'The required Read permission is missing.', 'anar-toolkit' ); ?>
+									<?php endif; ?>
+									<?php if ( isset( $issues['extra'] ) ) : ?>
+										<?php esc_html_e( 'Extra permissions are enabled.', 'anar-toolkit' ); ?> <code dir="ltr"><?php echo esc_html( implode( ', ', $issues['extra'] ) ); ?></code>
+									<?php endif; ?>
+								<?php endif; ?>
+							</li>
+						<?php endforeach; ?>
+					</ul>
+					<?php if ( ! $effective && $available ) : ?>
+						<p><?php esc_html_e( 'Choose a role above and save settings to resume registration.', 'anar-toolkit' ); ?></p>
+					<?php elseif ( ! $effective ) : ?>
+						<p><?php esc_html_e( 'Ask a site administrator to make a registration role available.', 'anar-toolkit' ); ?></p>
+					<?php endif; ?>
+				</div>
+			</div>
+		<?php endif; ?>
 		<?php
 	}
 

@@ -483,16 +483,23 @@ final class UserService {
 	 * @return string|WP_Error
 	 */
 	private function role() {
-		$role = $this->settings->get( 'default_role', 'subscriber' );
-		$role = Settings::is_assignable_role( $role ) ? $role : 'subscriber';
+		$settings = $this->settings->all();
+		$explicit = Settings::explicit_registration_role( $settings );
+		if ( $explicit ) {
+			return $explicit;
+		}
+
+		$role = $settings['default_role'];
+		$role = Settings::is_assignable_role( $role ) ? $role : ( Settings::fallback_registration_role() ?: 'subscriber' );
 
 		// Revalidate AFTER filters, including the WooCommerce customer preference.
 		$role = apply_filters( 'anar_login_new_user_role', $role );
 		if ( Settings::is_assignable_role( $role ) ) {
 			return $role;
 		}
-		if ( Settings::is_assignable_role( 'subscriber' ) ) {
-			return 'subscriber';
+		$fallback = Settings::fallback_registration_role();
+		if ( $fallback ) {
+			return $fallback;
 		}
 
 		// Never fall back to WordPress's configurable default_role or a missing role.

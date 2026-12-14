@@ -133,6 +133,7 @@ try {
 	$assert_role( $signup( 'google' ), 'customer', 'WooCommerce preference retains safe customer role' );
 	get_role( 'customer' )->add_cap( 'edit_products' );
 	$assert( ! Settings::is_assignable_role( 'customer' ), 'Elevated customer role is refused' );
+	$assert( array( 'extra' => array( 'edit_products' ) ) === Settings::registration_role_issues( 'customer' ), 'Role diagnostics identify the added capability' );
 	$assert_role( $signup( 'sms' ), 'subscriber', 'Unsafe WooCommerce override falls back to subscriber after filters' );
 	get_role( 'subscriber' )->add_cap( 'publish_posts' );
 	$assert( ! Settings::is_assignable_role( 'subscriber' ), 'Elevated subscriber role is refused' );
@@ -146,9 +147,49 @@ try {
 	get_role( 'customer' )->remove_cap( 'edit_products' );
 	$configure();
 	remove_role( 'subscriber' );
+	$assert( array( 'missing' => true ) === Settings::registration_role_issues( 'subscriber' ), 'Role diagnostics identify a missing role' );
+	$assert_role( $signup( 'google' ), 'customer', 'A standard customer is used when the selected subscriber role is missing' );
+	get_role( 'customer' )->remove_cap( 'read' );
+	$assert( array( 'read' => true ) === Settings::registration_role_issues( 'customer' ), 'Role diagnostics identify the missing read capability' );
 	$before = count( $created );
-	$assert( is_wp_error( $signup( 'google' ) ) && count( $created ) === $before, 'Missing subscriber fails closed instead of using core default role' );
+	$assert( is_wp_error( $signup( 'google' ) ) && count( $created ) === $before, 'Registration still fails closed when there is no eligible role' );
+	get_role( 'customer' )->add_cap( 'read' );
 	add_role( 'subscriber', 'Subscriber', $roles_before['subscriber']['capabilities'] );
+
+	$input = array_merge( $settings->all(), array( 'registration_role_selection' => 'anar_test_custom', 'wc_customer_role' => 1, 'wc_present' => 1 ) );
+	$assert( 'subscriber' === $settings->sanitize( $input )['default_role'], 'A user without role assignment permission cannot select a custom registration role' );
+	$admin = get_users( array( 'role' => 'administrator', 'number' => 1 ) )[0];
+	wp_set_current_user( $admin->ID );
+	$hide_custom = static function ( $roles ) {
+		unset( $roles['anar_test_custom'] );
+		return $roles;
+	};
+	add_filter( 'editable_roles', $hide_custom );
+	$assert( 'subscriber' === $settings->sanitize( $input )['default_role'], 'An administrator cannot select a role hidden by the site role controls' );
+	remove_filter( 'editable_roles', $hide_custom );
+	$chosen = $settings->sanitize( $input );
+	$assert( 'anar_test_custom' === Settings::explicit_registration_role( $chosen ), 'An administrator can explicitly select a custom registration role' );
+	update_option( Settings::OPTION_KEY, $chosen );
+	$custom_user = $signup( 'sms' );
+	// phpcs:ignore WordPress.WP.Capabilities.Unknown -- Registered on the custom fixture role above.
+	$assert( $custom_user instanceof WP_User && array( 'anar_test_custom' ) === array_values( $custom_user->roles ) && user_can( $custom_user, 'custom_manage_money' ), 'Registration uses the chosen custom role and its permissions with the WooCommerce preference enabled' );
+	$configure();
+
+	$assert( '/existing' === $settings->logout_redirect( '/existing' ), 'An unset logout destination preserves the original redirect' );
+	$local = $settings->sanitize( array_merge( $settings->all(), array( 'logout_redirect' => '/signed-out/?from=account' ) ) );
+	update_option( Settings::OPTION_KEY, $local );
+	$assert( '/signed-out/?from=account' === $settings->logout_redirect( '/existing' ), 'A local path can be saved and used after logout' );
+	if ( function_exists( 'wc_get_logout_redirect_url' ) ) {
+		$assert( '/signed-out/?from=account' === wc_get_logout_redirect_url(), 'WooCommerce uses the configured logout destination' );
+	}
+	$absolute = $settings->sanitize( array_merge( $local, array( 'logout_redirect' => home_url( '/signed-out/' ) ) ) );
+	$assert( home_url( '/signed-out/' ) === $absolute['logout_redirect'], 'A full site URL is accepted' );
+	foreach ( array( '//other.example/logout', 'https://other.example/logout', 'javascript:alert(1)' ) as $external ) {
+		$rejected = $settings->sanitize( array_merge( $local, array( 'logout_redirect' => $external ) ) );
+		$assert( $local['logout_redirect'] === $rejected['logout_redirect'], 'An invalid logout URL preserves the saved destination' );
+	}
+	$cleared = $settings->sanitize( array_merge( $local, array( 'logout_redirect' => '' ) ) );
+	$assert( '' === $cleared['logout_redirect'], 'The logout destination can be cleared' );
 
 	$configure( 'subscriber', 0 );
 	foreach ( array( 'email', 'sms', 'google' ) as $channel ) {

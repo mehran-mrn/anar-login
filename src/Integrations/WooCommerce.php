@@ -52,6 +52,7 @@ final class WooCommerce {
 		add_filter( 'anar_login_default_redirect', array( $this, 'default_redirect' ) );
 		add_filter( 'anar_login_redirect_url', array( $this, 'login_redirect' ), 10, 2 );
 		add_filter( 'anar_login_new_user_role', array( $this, 'customer_role' ) );
+		add_filter( 'woocommerce_logout_default_redirect_url', array( $this->settings, 'logout_redirect' ) );
 		add_action( 'anar_login_user_registered', array( $this, 'sync_phone' ) );
 		add_action( 'anar_login_authenticated', array( $this, 'sync_phone' ) );
 	}
@@ -159,7 +160,7 @@ final class WooCommerce {
 	 * @return string
 	 */
 	public function customer_role( $role ) {
-		return $this->settings->get( 'wc_customer_role', 1 ) && get_role( 'customer' ) ? 'customer' : $role;
+		return $this->settings->get( 'wc_customer_role', 1 ) && Settings::is_assignable_role( 'customer' ) ? 'customer' : $role;
 	}
 
 	/**

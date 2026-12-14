@@ -30,7 +30,7 @@ final class StatusPanel {
 
 	public function dashboard() {
 		if ( current_user_can( 'manage_options' ) ) {
-			wp_add_dashboard_widget( 'anar_toolkit_status', __( 'Anar Toolkit overview', 'anar-toolkit' ), array( $this, 'widget' ) );
+			wp_add_dashboard_widget( 'anar_toolkit_status', __( 'Anar SMS Toolkit overview', 'anar-toolkit' ), array( $this, 'widget' ) );
 		}
 	}
 
@@ -50,7 +50,7 @@ final class StatusPanel {
 		<div class="anar-status-widget">
 			<div class="anar-status-widget__brand">
 				<img src="<?php echo esc_url( ANAR_LOGIN_URL . 'assets/images/anar-logo.png?ver=' . ANAR_LOGIN_VERSION ); ?>" alt="" width="32" height="32">
-				<strong><?php esc_html_e( 'Anar Toolkit', 'anar-toolkit' ); ?></strong>
+				<strong><?php esc_html_e( 'Anar SMS Toolkit', 'anar-toolkit' ); ?></strong>
 				<bdi class="anar-status-widget__version">v<?php echo esc_html( ANAR_LOGIN_VERSION ); ?></bdi>
 			</div>
 			<ul class="anar-status-widget__areas">

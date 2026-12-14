@@ -344,6 +344,47 @@
 	max-width: none;
 }
 
+.anar-role-status {
+	display: flex;
+	align-items: flex-start;
+	gap: 10px;
+	margin-block: 12px;
+	padding: 12px 14px;
+	border: 1px solid #ebdbae;
+	border-radius: 10px;
+	background: #fffaf0;
+	color: #513913;
+	line-height: 1.65;
+}
+
+.anar-role-status > .dashicons {
+	flex: 0 0 20px;
+	margin-block-start: 2px;
+}
+
+.anar-role-status[hidden] {
+	display: none;
+}
+
+.anar-role-status > div {
+	min-width: 0;
+}
+
+.anar-role-status ul {
+	margin: 4px 0 0;
+	padding-inline-start: 1.25em;
+	list-style: disc;
+}
+
+.anar-role-status li,
+.anar-role-status p {
+	margin: 4px 0 0;
+}
+
+.anar-role-status code {
+	overflow-wrap: anywhere;
+}
+
 .anar-switch {
 	position: relative;
 	display: inline-block;

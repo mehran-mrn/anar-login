@@ -1,5 +1,5 @@
 msgid ""
-msgstr "Project-Id-Version: Anar Toolkit 2.0.1\nLanguage: fa_IR\nMIME-Version: 1.0\nContent-Type: text/plain; charset=UTF-8\nContent-Transfer-Encoding: 8bit\nPlural-Forms: nplurals=2; plural=(n > 1);\nX-Domain: anar-toolkit\n"
+msgstr "Project-Id-Version: Anar SMS Toolkit 2.0.3\nLanguage: fa_IR\nMIME-Version: 1.0\nContent-Type: text/plain; charset=UTF-8\nContent-Transfer-Encoding: 8bit\nPlural-Forms: nplurals=2; plural=(n > 1);\nX-Domain: anar-toolkit\n"
 
 msgid "%1$d of %2$d steps complete"
 msgstr "%1$d از %2$d مرحله کامل شده"
@@ -105,6 +105,9 @@ msgstr "عنوان کوتاهی برای نیمهٔ بدون جایزه بنوی
 
 msgid "A test code was sent to %s."
 msgstr "کد آزمایشی به %s ارسال شد."
+
+msgid "A user who can assign roles must enable registration with the selected role."
+msgstr "ثبت‌نام با نقش انتخاب‌شده باید توسط کاربری فعال شود که مجوز اختصاص نقش‌ها را دارد."
 
 msgid "A valid mobile number is required."
 msgstr "شماره موبایل معتبر لازم است."
@@ -310,6 +313,9 @@ msgstr "پس از ذخیره، ورود را با شماره خودتان آزم
 msgid "After sign-in"
 msgstr "پس از ورود"
 
+msgid "After sign-out"
+msgstr "بعد از خروج"
+
 msgid "Alert threshold"
 msgstr "حد نمایش هشدار"
 
@@ -366,6 +372,12 @@ msgstr "این سقف برای مجموع درصد کدهای صادرشده ا�
 
 msgid "An updated balance is needed."
 msgstr "نیاز به بررسی تازه"
+
+msgid "Anar SMS Toolkit"
+msgstr "جعبه ابزار پیامکی انار"
+
+msgid "Anar SMS Toolkit overview"
+msgstr "وضعیت کلی جعبه ابزار پیامکی انار"
 
 msgid "Anar SMS password reset"
 msgstr "بازیابی رمز پیامکی انار"
@@ -484,6 +496,9 @@ msgstr "شناسه یا نام الگوی تأییدشده"
 msgid "Ask a question or share a suggestion"
 msgstr "ارسال پرسش یا پیشنهاد"
 
+msgid "Ask a site administrator to make a registration role available."
+msgstr "از مدیر سایت بخواهید یک نقش برای ثبت‌نام در دسترس قرار دهد."
+
 msgid "Ask new customers for their first and last name right after the code is verified, never before. Existing customers are not asked."
 msgstr "نام و نام خانوادگی مشتری تازه، بلافاصله پس از تأیید کد پرسیده می‌شود، نه پیش از آن. از مشتریان قبلی پرسیده نمی‌شود."
 
@@ -534,6 +549,9 @@ msgstr "خودکار بر اساس سرویس‌دهنده"
 
 msgid "Automatic mode does not require a separate checkbox. A short notice explains cart storage. Previously stopped numbers remain stopped; every reminder includes an unsubscribe link."
 msgstr "حالت خودکار به تیک جداگانه نیاز ندارد. اطلاعیه‌ای کوتاه ذخیرهٔ سبد را توضیح می‌دهد. شماره‌های لغوشده همچنان لغو می‌مانند و هر یادآوری لینک لغو دریافت دارد."
+
+msgid "Automatic role availability"
+msgstr "وضعیت نقش‌های پیش‌فرض"
 
 msgid "Automatically from account and checkout"
 msgstr "خودکار از حساب کاربری و تسویه‌حساب"
@@ -885,6 +903,12 @@ msgstr "یکی از کارت‌ها را برگردانید"
 
 msgid "Choose a plan and enter the account holder details. Submitting this form sends these details through Anar to Meli Payamak to create your account."
 msgstr "طرح موردنظر و مشخصات صاحب حساب را وارد کنید. با ارسال فرم، این اطلاعات از طریق انار برای ساخت حساب به ملی‌پیامک فرستاده می‌شود."
+
+msgid "Choose a role"
+msgstr "یک نقش انتخاب کنید"
+
+msgid "Choose a role above and save settings to resume registration."
+msgstr "برای ازسرگیری ثبت‌نام، یک نقش از فهرست بالا انتخاب کنید و تنظیمات را ذخیره کنید."
 
 msgid "Choose a spot on the treasure map"
 msgstr "یک نقطه از نقشهٔ گنج را انتخاب کنید"
@@ -1396,6 +1420,9 @@ msgstr "اطلاعات اتصال و پیام"
 msgid "Currency"
 msgstr "واحد پول"
 
+msgid "Current role: %s"
+msgstr "نقش فعلی: %s"
+
 msgid "Custom CSS for the login popup"
 msgstr "CSS اختصاصی پاپ‌آپ ورود"
 
@@ -1717,8 +1744,14 @@ msgstr "بین ۲ تا ۸ پاسخ بنویسید؛ هر پاسخ در یک خط
 msgid "Enter a last name, a valid Iranian mobile number and a plan."
 msgstr "نام خانوادگی، شماره همراه معتبر ایران و طرح موردنظر را وارد کنید."
 
+msgid "Enter a path or URL on this site. Leave it empty to use the usual destination for each sign-out link."
+msgstr "مسیر یا نشانی یکی از صفحه‌های همین سایت را وارد کنید. اگر خالی بماند، هر پیوند خروج از مقصد معمول خودش استفاده می‌کند."
+
 msgid "Enter a rating from 1 to 5 and a shorter comment."
 msgstr "امتیازی از ۱ تا ۵ و دیدگاهی کوتاه‌تر وارد کنید."
+
+msgid "Enter a sign-out destination on this site, or leave it empty. The previous destination was kept."
+msgstr "نشانی مقصد خروج باید در همین سایت باشد. می‌توانید این کادر را هم خالی بگذارید. مقصد قبلی حفظ شد."
 
 msgid "Enter a template body ID, or a sender number for plain-text messages."
 msgstr "کد الگو (bodyId) را وارد کنید، یا برای ارسال متن ساده شمارهٔ فرستنده را."
@@ -1849,8 +1882,14 @@ msgstr "همه روش‌های فعال، اتصال لازم را دارند."
 msgid "Every message has a story."
 msgstr "جزئیات هر پیام را ببینید."
 
+msgid "Every minute (Anar SMS Toolkit)"
+msgstr "هر دقیقه (جعبه ابزار پیامکی انار)"
+
 msgid "Every minute (Anar Toolkit)"
 msgstr "هر دقیقه (جعبه‌ابزار انار)"
+
+msgid "Every new account receives all of this role’s permissions. If the role can manage the site, anyone who registers can manage it."
+msgstr "هر حساب تازه همهٔ دسترسی‌های این نقش را خواهد داشت. اگر این نقش اجازهٔ مدیریت سایت را داشته باشد، هر کسی که ثبت‌نام کند می‌تواند سایت را مدیریت کند."
 
 msgid "Every return is a new beginning."
 msgstr "هر بازگشت، آغاز یک خرید تازه است."
@@ -1872,6 +1911,9 @@ msgstr "منقضی"
 
 msgid "Export masked campaign report (CSV)"
 msgstr "خروجی گزارش پوشیدهٔ کمپین‌ها (CSV)"
+
+msgid "Extra permissions are enabled."
+msgstr "مجوزهای اضافی فعال هستند."
 
 msgid "Failed"
 msgstr "ناموفق"
@@ -2782,8 +2824,14 @@ msgstr "نیاز به اتصال بله"
 msgid "Netgsm requires a Turkish phone number (+90)."
 msgstr "Netgsm به شماره تلفن ترکیه با پیش‌شماره ‎+90 نیاز دارد."
 
+msgid "New account registration is paused"
+msgstr "ثبت‌نام کاربران جدید متوقف است"
+
 msgid "New accounts"
 msgstr "حساب‌های جدید"
+
+msgid "New accounts receive the permissions of this role. Anar uses a standard Subscriber or Customer role as the automatic fallback."
+msgstr "کاربران جدید دسترسی‌های این نقش را می‌گیرند. انار برای انتخاب خودکار فقط از نقش استاندارد مشترک یا مشتری استفاده می‌کند."
 
 msgid "New customers"
 msgstr "مشتریان جدید"
@@ -2883,6 +2931,9 @@ msgstr "برای این شمارهٔ موبایل سابقه‌ای یافت ن�
 
 msgid "No records match this period and filter. Real activity will appear here as your automations run."
 msgstr "رکوردی با این بازه و فیلتر وجود ندارد. با اجرای فرایندهای خودکار، فعالیت واقعی اینجا نمایش داده می‌شود."
+
+msgid "No role can be selected"
+msgstr "نقشی برای انتخاب در دسترس نیست"
 
 msgid "Not checked yet"
 msgstr "هنوز بررسی نشده"
@@ -3363,6 +3414,9 @@ msgstr "مدل پیش‌بینی"
 
 msgid "Prediction, gifts and experience"
 msgstr "پیش‌بینی، هدایا و تجربهٔ مشتری"
+
+msgid "Prefer the WooCommerce Customer role when it is safe for public registration."
+msgstr "اگر نقش «مشتری» ووکامرس برای ثبت‌نام عمومی مجاز باشد، این نقش در اولویت قرار می‌گیرد."
 
 msgid "Prepare a bulk campaign"
 msgstr "آماده‌سازی ارسال گروهی"
@@ -4243,6 +4297,9 @@ msgstr "راه‌اندازی برنامهٔ رمزساز"
 msgid "Set up my recovery access"
 msgstr "آماده‌سازی بازیابی حساب من"
 
+msgid "Set up new accounts and choose where users go after signing in or out."
+msgstr "ثبت‌نام کاربران جدید و مقصد آن‌ها بعد از ورود یا خروج را تنظیم کنید."
+
 msgid "Settings"
 msgstr "تنظیمات"
 
@@ -4438,6 +4495,9 @@ msgstr "راهنمای راه‌اندازی ورود"
 msgid "Sign-in with a code is not enabled."
 msgstr "ورود با کد فعال نیست."
 
+msgid "Sign-out destination"
+msgstr "مقصد بعد از خروج"
+
 msgid "Signed-in devices"
 msgstr "دستگاه‌های واردشده"
 
@@ -4581,6 +4641,9 @@ msgstr "کدهای کوتاه فروشگاه"
 
 msgid "Submit honest feedback"
 msgstr "ثبت بازخورد"
+
+msgid "Subscriber"
+msgstr "مشترک"
 
 msgid "Success text in the response"
 msgstr "متن موفقیت در پاسخ"
@@ -4861,6 +4924,9 @@ msgstr "فرم درخواست در صفحهٔ کالای ناموجود نمای
 msgid "The request is invalid."
 msgstr "درخواست نامعتبر است."
 
+msgid "The required Read permission is missing."
+msgstr "مجوز لازم برای خواندن فعال نیست."
+
 msgid "The right words, at the right time."
 msgstr "پیام مناسب، در زمان مناسب."
 
@@ -4950,6 +5016,9 @@ msgstr "این اقدام در دسترس نیست."
 
 msgid "This campaign has already been queued."
 msgstr "این کمپین قبلاً در صف قرار گرفته است."
+
+msgid "This choice takes priority over the automatic WooCommerce Customer role."
+msgstr "این انتخاب بر اختصاص خودکار نقش مشتری ووکامرس اولویت دارد."
 
 msgid "This document reflects the current order and payment status. Use your browser print dialog to print it or save it as PDF."
 msgstr "این سند وضعیت فعلی سفارش و پرداخت را نشان می‌دهد. از پنجرهٔ چاپ مرورگر برای چاپ یا ذخیره به صورت PDF استفاده کنید."
@@ -5046,6 +5115,15 @@ msgstr "سوابق محلی یادآوری و بازاریابی انار حذف
 
 msgid "This reserved gift has expired. Start again when another attempt is available."
 msgstr "اعتبار جایزهٔ رزروشده به پایان رسیده است. پس از در دسترس بودن نوبت بعدی، دوباره شرکت کنید."
+
+msgid "This role applies to everyone who registers"
+msgstr "این نقش به همهٔ کاربران جدید داده می‌شود"
+
+msgid "This role is missing. Restore the standard role on this site."
+msgstr "این نقش وجود ندارد. نقش استاندارد را در همین سایت بازیابی کنید."
+
+msgid "This role is safe but hidden from this settings list by the site’s role controls."
+msgstr "این نقش مجاز است، اما تنظیمات مدیریت نقش‌های سایت آن را در این فهرست پنهان کرده است."
 
 msgid "This search result expired or was already used. Search again before erasing."
 msgstr "این نتیجهٔ جست‌وجو منقضی شده یا قبلاً استفاده شده است. پیش از حذف، دوباره جست‌وجو کنید."

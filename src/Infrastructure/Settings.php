@@ -10,6 +10,7 @@ namespace Anar\Login\Infrastructure;
 defined( 'ABSPATH' ) || exit;
 
 final class Settings {
+	const REGISTRATION_ROLES = array( 'subscriber', 'customer' );
 	const OPTION_KEY = 'anar_login_settings';
 
 	/**
@@ -40,7 +41,9 @@ final class Settings {
 			'login_provider' => '',
 			'login_email_backup' => 'none',
 			'default_role'        => 'subscriber',
+			'registration_role_override' => '',
 			'login_redirect'      => '',
+			'logout_redirect'     => '',
 			'role_redirects'      => array(),
 			'profile_step'        => 'off',
 			'otp_length'          => 5,
@@ -239,7 +242,7 @@ final class Settings {
 	}
 
 	/**
-	 * Whether a role is safe to hand out to self-registered users.
+	 * Whether a role can be assigned automatically to self-registered users.
 	 *
 	 * Only the built-in subscriber/customer roles with basic read access are allowed.
 	 * Check the actual capabilities too: a role editor may have elevated either role.
@@ -248,22 +251,68 @@ final class Settings {
 	 * @return bool
 	 */
 	public static function is_assignable_role( $role ) {
-		if ( ! is_string( $role ) || ! in_array( $role, array( 'subscriber', 'customer' ), true ) ) {
-			return false;
+		return array() === self::registration_role_issues( $role );
+	}
+
+	/** Report why a role is ineligible for public registration. */
+	public static function registration_role_issues( $role ) {
+		if ( ! in_array( $role, self::REGISTRATION_ROLES, true ) ) {
+			return array( 'unsupported' => true );
 		}
 
 		$object = get_role( $role );
-		if ( ! $object || ! $object->has_cap( 'read' ) ) {
-			return false;
+		if ( ! $object ) {
+			return array( 'missing' => true );
 		}
 
-		foreach ( $object->capabilities as $capability => $granted ) {
-			if ( $granted && ! in_array( $capability, array( 'read', 'level_0' ), true ) ) {
-				return false;
+		$issues = array();
+		if ( ! $object->has_cap( 'read' ) ) {
+			$issues['read'] = true;
+		}
+		$extra = array_keys( array_diff_key( array_filter( $object->capabilities ), array( 'read' => true, 'level_0' => true ) ) );
+		if ( $extra ) {
+			$issues['extra'] = $extra;
+		}
+		return $issues;
+	}
+
+	public static function fallback_registration_role() {
+		foreach ( self::REGISTRATION_ROLES as $role ) {
+			if ( self::is_assignable_role( $role ) ) {
+				return $role;
 			}
 		}
+		return '';
+	}
 
-		return true;
+	/** A non-default role must have been selected explicitly in the settings. */
+	public static function explicit_registration_role( $settings ) {
+		$role = $settings['registration_role_override'] ?? '';
+		$default = $settings['default_role'] ?? '';
+		return is_string( $role ) && '' !== $role && $role === $default && get_role( $role ) ? $role : '';
+	}
+
+	/** Accept an absolute site URL or a path beginning at the site host's root. */
+	private static function validate_logout_url( $value ) {
+		if ( ! is_string( $value ) ) {
+			return '';
+		}
+		$value = trim( $value );
+		if ( '' === $value || false !== strpos( $value, '\\' ) || 0 === strpos( $value, '//' ) ) {
+			return '';
+		}
+		if ( '/' !== $value[0] ) {
+			$parts = wp_parse_url( $value );
+			if ( empty( $parts['host'] ) || empty( $parts['scheme'] ) || 0 !== strcasecmp( $parts['host'], (string) wp_parse_url( home_url(), PHP_URL_HOST ) ) ) {
+				return '';
+			}
+		}
+		return wp_validate_redirect( $value, '' );
+	}
+
+	/** Supply the destination only when the administrator has set a valid URL. */
+	public function logout_redirect( $destination ) {
+		return self::validate_logout_url( $this->get( 'logout_redirect' ) ) ?: $destination;
 	}
 
 	/**
@@ -356,8 +405,37 @@ final class Settings {
 		}
 		$output['login_methods'] = $methods;
 		$output['identity_mode'] = ! $methods ? 'none' : ( in_array( 'email', $methods, true ) ? ( array_intersect( $methods, self::mobile_methods() ) ? 'both' : 'email' ) : 'phone' );
-		$output['default_role']        = isset( $input['default_role'] ) && self::is_assignable_role( $input['default_role'] ) ? sanitize_key( $input['default_role'] ) : 'subscriber';
+		$selection = $input['registration_role_selection'] ?? self::explicit_registration_role( $input );
+		$role = '' !== $selection ? $selection : ( $input['default_role'] ?? $current['default_role'] );
+		$explicit_role = self::explicit_registration_role( $current );
+		$output['registration_role_override'] = '';
+		if ( self::is_assignable_role( $role ) ) {
+			$output['default_role'] = $role;
+		} elseif ( $explicit_role && $explicit_role === $role ) {
+			$output['default_role'] = $explicit_role;
+			$output['registration_role_override'] = $explicit_role;
+		} elseif ( is_string( $selection ) && '' !== $selection && function_exists( 'get_editable_roles' ) && current_user_can( 'promote_users' ) && isset( get_editable_roles()[ $role ] ) && get_role( $role ) ) {
+			$output['default_role'] = $role;
+			$output['registration_role_override'] = $role;
+		} else {
+			$output['default_role'] = $explicit_role ?: ( self::fallback_registration_role() ?: 'subscriber' );
+			$output['registration_role_override'] = $explicit_role;
+		}
+		if ( $output['registration_role_override'] && $output['allow_registration'] && empty( $current['allow_registration'] ) && ! current_user_can( 'promote_users' ) ) {
+			$output['allow_registration'] = 0;
+			if ( function_exists( 'add_settings_error' ) ) {
+				add_settings_error( self::OPTION_KEY, 'anar_registration_role_permission', __( 'A user who can assign roles must enable registration with the selected role.', 'anar-toolkit' ) );
+			}
+		}
 		$output['login_redirect']      = isset( $input['login_redirect'] ) ? esc_url_raw( $input['login_redirect'] ) : '';
+		$logout_url                    = $input['logout_redirect'] ?? $current['logout_redirect'];
+		$output['logout_redirect']     = self::validate_logout_url( $logout_url );
+		if ( '' === $output['logout_redirect'] && ( ! is_string( $logout_url ) || '' !== trim( $logout_url ) ) ) {
+			$output['logout_redirect'] = self::validate_logout_url( $current['logout_redirect'] );
+			if ( function_exists( 'add_settings_error' ) ) {
+				add_settings_error( self::OPTION_KEY, 'anar_logout_redirect', __( 'Enter a sign-out destination on this site, or leave it empty. The previous destination was kept.', 'anar-toolkit' ) );
+			}
+		}
 		$profile_step                  = sanitize_key( $input['profile_step'] ?? $current['profile_step'] );
 		$output['profile_step']        = in_array( $profile_step, array( 'off', 'optional', 'required' ), true ) ? $profile_step : 'off';
 		$output['role_redirects']      = array_key_exists( 'role_redirects', $input ) ? self::role_redirects( $input['role_redirects'] ) : (array) $current['role_redirects'];

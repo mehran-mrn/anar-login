@@ -1,5 +1,11 @@
 # Changelog
 
+## 2.0.3 - 2026-12-14
+
+- Let administrators select any role they can assign, including custom roles, and show a warning before saving a role with custom permissions. Explain unavailable automatic roles and use a standard eligible role when possible.
+- Add an optional sign-out destination for Anar, WordPress and WooCommerce in Registration and accounts.
+- Rename the plugin to Anar SMS Toolkit, with the Persian name جعبه ابزار پیامکی انار.
+
 ## 2.0.2 - 2026-12-09
 
 - Replace the old shield artwork with the international pomegranate, diamond seeds and broadcast arcs in the shared admin header and dashboard overview. Version the header image URL so upgraded installations refresh it.

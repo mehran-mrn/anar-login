@@ -108,6 +108,14 @@
 		preview.addEventListener('close', () => { if (trigger) trigger.focus(); });
 	}
 
+	const registrationRole = root.querySelector('#anar-role');
+	const roleWarning = root.querySelector('#anar-role-warning');
+	if (registrationRole && roleWarning) {
+		registrationRole.addEventListener('change', () => {
+			roleWarning.hidden = !registrationRole.selectedOptions[0]?.hasAttribute('data-role-warning');
+		});
+	}
+
 	const logoMode = root.querySelector('#anar-form-logo');
 	const logoCustom = root.querySelector('.anar-logo-picker__custom');
 	if (logoMode && logoCustom) {

@@ -124,7 +124,7 @@ final class DeliveryCheck {
 	 * @return string
 	 */
 	public static function support_text( array $report ) {
-		$lines = array( 'Anar Toolkit — ' . __( 'Support report', 'anar-toolkit' ) );
+		$lines = array( __( 'Anar SMS Toolkit', 'anar-toolkit' ) . ' — ' . __( 'Support report', 'anar-toolkit' ) );
 		foreach ( $report['environment'] as $label => $value ) {
 			$lines[] = $label . ': ' . $value;
 		}

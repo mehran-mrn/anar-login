@@ -37,7 +37,7 @@ final class Worker {
 
 	public function interval( $schedules ) {
 		// phpcs:ignore WordPress.WP.CronInterval.CronSchedulesInterval -- Bounded opt-in queue; minute-level reminders need this precision.
-		$schedules['anar_toolkit_minute'] = array( 'interval' => 60, 'display' => __( 'Every minute (Anar Toolkit)', 'anar-toolkit' ) );
+		$schedules['anar_toolkit_minute'] = array( 'interval' => 60, 'display' => __( 'Every minute (Anar SMS Toolkit)', 'anar-toolkit' ) );
 		return $schedules;
 	}
 

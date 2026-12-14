@@ -1,10 +1,10 @@
-=== Anar Toolkit – SMS Login, Recovery & Marketing for WooCommerce ===
+=== Anar SMS Toolkit ===
 Contributors: mrnwp
 Tags: otp, sms, social-login, woocommerce, abandoned-cart
 Requires at least: 6.2
 Tested up to: 7.2
 Requires PHP: 7.4
-Stable tag: 2.0.2
+Stable tag: 2.0.3
 License: GPLv2 or later
 License URI: https://www.gnu.org/licenses/gpl-2.0.html
 
@@ -12,7 +12,7 @@ SMS OTP and social login with 180 SMS providers, WhatsApp, Telegram, Google and 
 
 == Description ==
 
-Anar Toolkit brings SMS OTP login, email verification, social login and abandoned cart recovery to WordPress and WooCommerce. Choose from 180 built-in SMS providers, a custom HTTPS gateway and five messenger connections. Use Twilio, Vonage, MessageBird, Plivo, Kavenegar, Meli Payamak and many regional services from one compact settings screen. Enable the sign-in, recovery and customer communication tools your site needs.
+Anar SMS Toolkit brings SMS OTP login, email verification, social login and abandoned cart recovery to WordPress and WooCommerce. Choose from 180 built-in SMS providers, a custom HTTPS gateway and five messenger connections. Use Twilio, Vonage, MessageBird, Plivo, Kavenegar, Meli Payamak and many regional services from one compact settings screen. Enable the sign-in, recovery and customer communication tools your site needs.
 
 **Questions, problems, or suggestions?** Visit the [Anar homepage and support discussion](https://mrnwp.ir/anar/#respond). I will do my best to help you and resolve your issue as quickly as possible. Email and phone are optional and are not displayed publicly. You can ask a question without leaving a rating.
 
@@ -54,9 +54,9 @@ Persian RTL translations are bundled; English LTR is supported. Anar is 100% fre
 
 == Installation ==
 
-1. Install and activate Anar Toolkit. If replacing a pre-release copy in an anar-login folder, deactivate that copy first.
+1. Install and activate Anar SMS Toolkit. If replacing a pre-release copy in an anar-login folder, deactivate that copy first.
 2. For Persian, choose Persian in Settings > General or the user's Profile language. The translation is included in the plugin.
-3. Open Anar Toolkit > Features. Select the capabilities you need, then use each active feature's Configure link. New store and campaign modules start disabled.
+3. Open Anar SMS Toolkit > Features. Select the capabilities you need, then use each active feature's Configure link. New store and campaign modules start disabled.
 4. In Service providers, select an SMS provider and save its credentials. Configure Telegram, WhatsApp or Bale separately under Messengers. In Sign-in methods, choose SMS/email, the configured messengers and/or Google, Facebook, GitHub or Microsoft. Social login needs your own OAuth application; WhatsApp Cloud API needs an approved authentication template. Email uses your site's mail transport.
 5. Use [anar_account] for the account page, [anar_login] for a standalone form and [anar_login_button] for a popup button.
 6. Configure each event's schedule, audience, approved template and exact provider variable names. Keep login and campaign templates separate. Recovery mappings require {code}, {recovery_page} and {unsubscribe_url}; marketing messages require {unsubscribe_url}, surveys require {action_url}, and discount messages require {coupon_code}.
@@ -69,7 +69,7 @@ Persian RTL translations are bundled; English LTR is supported. Anar is 100% fre
 
 = Where can I ask a question or share a suggestion? =
 
-Open Anar Toolkit > Support and suggestions, or visit the [discussion section on the Anar homepage](https://mrnwp.ir/anar/#respond). Describe the problem and the plugin version you use. Replies appear under your question. Email and phone are optional and private; your name and message become public after approval.
+Open Anar SMS Toolkit > Support and suggestions, or visit the [discussion section on the Anar homepage](https://mrnwp.ir/anar/#respond). Describe the problem and the plugin version you use. Replies appear under your question. Email and phone are optional and private; your name and message become public after approval.
 
 = Is Persian supported without a separate download? =
 
@@ -119,7 +119,7 @@ No. Predictions estimate purchase intervals from recorded history and are omitte
 
 = Can a billing phone reset an account password? =
 
-No. SMS reset requires a previously linked Anar or compatible verified identity number. Its five-minute code is separate from login/cart recovery codes. A successful reset revokes previous sessions. Public registrations can assign only Subscriber or WooCommerce Customer roles with basic read capabilities.
+No. SMS reset requires a previously linked Anar or compatible verified identity number. Its five-minute code is separate from login/cart recovery codes. A successful reset revokes previous sessions. Administrators can choose a role for public registration from the roles they can assign. New accounts receive that role's permissions, so review the warning before selecting a custom or elevated role.
 
 = Does it work with every checkout and theme? =
 
@@ -214,6 +214,11 @@ Uninstall preserves data unless deletion was explicitly enabled beforehand. It d
 6. Digit-box code entry with a masked phone number. Demonstration data; no live SMS delivery is shown.
 
 == Changelog ==
+
+= 2.0.3 =
+* Choose a custom role for new accounts, review its public-registration warning and see why automatic fallback roles may be unavailable.
+* Configure the sign-out destination under Registration and accounts.
+* Rename the plugin to Anar SMS Toolkit.
 
 = 2.0.2 =
 * Introduce the international, text-free pomegranate and broadcast-arcs logo throughout Anar administration and the dashboard overview.
@@ -482,6 +487,9 @@ Uninstall preserves data unless deletion was explicitly enabled beforehand. It d
 Full history: https://github.com/mehran-mrn/anar-login/blob/main/CHANGELOG.md
 
 == Upgrade Notice ==
+
+= 2.0.3 =
+Registration role diagnostics and an optional sign-out destination are available in Registration and accounts.
 
 = 2.0.2 =
 New Anar visual identity, theme-aware dashboard menu icon and animated directory icon. Existing settings are retained.

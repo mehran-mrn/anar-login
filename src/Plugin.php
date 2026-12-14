@@ -171,6 +171,7 @@ final class Plugin {
 			}
 			if ( $flags['login'] ) {
 				\Anar\Login\Frontend\LoginFeedback::register();
+				add_filter( 'logout_redirect', array( $settings, 'logout_redirect' ) );
 				$google = $settings->get( 'google_enabled', 0 ) ? new GoogleAuth( $settings, $users, $limiter ) : null;
 				( new \Anar\Login\Auth\SocialAuth( $settings, $users, $limiter ) )->register();
 				( new \Anar\Login\Auth\FirebaseAuth( $settings, $users, $limiter ) )->register();
