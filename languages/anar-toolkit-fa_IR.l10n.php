@@ -1,6 +1,6 @@
 <?php
 return array(
-'project-id-version' => 'Anar SMS Toolkit 2.0.3',
+'project-id-version' => 'Anar SMS Toolkit 2.0.4',
 'language' => 'fa_IR',
 'plural-forms' => 'nplurals=2; plural=(n > 1);',
 'messages' => array(
@@ -130,6 +130,7 @@ return array(
 'An updated balance is needed.' => 'نیاز به بررسی تازه',
 'Anar SMS Toolkit' => 'جعبه ابزار پیامکی انار',
 'Anar SMS Toolkit overview' => 'وضعیت کلی جعبه ابزار پیامکی انار',
+'Anar SMS Toolkit – SMS Login, Recovery & Marketing for WooCommerce' => 'جعبه ابزار پیامکی انار – ورود پیامکی، بازیابی خرید و بازاریابی ووکامرس',
 'Anar SMS password reset' => 'بازیابی رمز پیامکی انار',
 'Anar Toolkit' => 'جعبه‌ابزار انار',
 'Anar Toolkit - SMS Login, Recovery & Marketing for WooCommerce' => 'جعبه‌ابزار انار — ورود پیامکی، بازیابی خرید و بازاریابی ووکامرس',

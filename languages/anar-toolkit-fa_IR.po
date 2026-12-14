@@ -1,5 +1,5 @@
 msgid ""
-msgstr "Project-Id-Version: Anar SMS Toolkit 2.0.3\nLanguage: fa_IR\nMIME-Version: 1.0\nContent-Type: text/plain; charset=UTF-8\nContent-Transfer-Encoding: 8bit\nPlural-Forms: nplurals=2; plural=(n > 1);\nX-Domain: anar-toolkit\n"
+msgstr "Project-Id-Version: Anar SMS Toolkit 2.0.4\nLanguage: fa_IR\nMIME-Version: 1.0\nContent-Type: text/plain; charset=UTF-8\nContent-Transfer-Encoding: 8bit\nPlural-Forms: nplurals=2; plural=(n > 1);\nX-Domain: anar-toolkit\n"
 
 msgid "%1$d of %2$d steps complete"
 msgstr "%1$d از %2$d مرحله کامل شده"
@@ -378,6 +378,9 @@ msgstr "جعبه ابزار پیامکی انار"
 
 msgid "Anar SMS Toolkit overview"
 msgstr "وضعیت کلی جعبه ابزار پیامکی انار"
+
+msgid "Anar SMS Toolkit – SMS Login, Recovery & Marketing for WooCommerce"
+msgstr "جعبه ابزار پیامکی انار – ورود پیامکی، بازیابی خرید و بازاریابی ووکامرس"
 
 msgid "Anar SMS password reset"
 msgstr "بازیابی رمز پیامکی انار"

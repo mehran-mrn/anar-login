@@ -62,7 +62,8 @@ with tempfile.TemporaryDirectory(prefix='anar-release-qa-') as folder:
             verify(not any(b'X-Affiliate-Api-Token' in bundle.read(name) for name in names), 'Private affiliate authentication stays outside the distributed payload')
             header = bundle.read('anar-toolkit/anar-login.php').decode('utf-8')
             verify('Text Domain:       anar-toolkit' in header, 'Gettext domain matches release folder')
-            verify('Plugin Name:       Anar SMS Toolkit\n' in header, 'The package uses the new plugin name')
+            title = 'Anar SMS Toolkit – SMS Login, Recovery & Marketing for WooCommerce'
+            verify(f'Plugin Name:       {title}\n' in header, 'The package uses the full plugin name')
             sender = bundle.read('anar-toolkit/src/Messaging/NotificationSender.php').decode('utf-8')
             verify('send_template' in sender and 'send_text' in sender and 'https://' not in sender, 'Commerce messages use the provider transports; no endpoint is duplicated')
             for adapter, endpoint in (('IPPanel', 'edge.ippanel.com'), ('Panelchi', 'api.panelchi.com'), ('Melipayamak', 'payamak-panel.com'), ('Kavenegar', 'api.kavenegar.com'), ('SmsIr', 'api.sms.ir'), ('FarazSms', 'ippanel.com/patterns')):
@@ -72,7 +73,7 @@ with tempfile.TemporaryDirectory(prefix='anar-release-qa-') as folder:
             verify('IPPanel::class' in registry and 'Panelchi::class' in registry, 'Registry matches shipped adapters')
             verify('MaxSms::class' in registry, 'MaxSMS registered in the public runtime')
             readme = bundle.read('anar-toolkit/readme.txt').decode('utf-8')
-            verify(readme.startswith('=== Anar SMS Toolkit ===\n'), 'The directory title matches the plugin name')
+            verify(readme.startswith(f'=== {title} ===\n'), 'The directory title matches the plugin name')
             verify(readme_check.validate(readme) < 2500, 'WordPress description includes custom sections without truncation')
             verify('https://www.melipayamak.com/rules/' in readme, 'Official Meli Payamak terms retained')
             verify('Optional Meli Payamak partner registration' in readme and 'commission' in readme and 'https://mrnwp.ir/privacy/' in readme, 'Optional registration and affiliate data flow are disclosed')

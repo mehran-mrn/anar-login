@@ -1,5 +1,9 @@
 # Changelog
 
+## 2.0.4 - 2026-12-14
+
+- Restore the full plugin name, Anar SMS Toolkit – SMS Login, Recovery & Marketing for WooCommerce.
+
 ## 2.0.3 - 2026-12-14
 
 - Let administrators select any role they can assign, including custom roles, and show a warning before saving a role with custom permissions. Explain unavailable automatic roles and use a standard eligible role when possible.

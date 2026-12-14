@@ -66,6 +66,7 @@
     "The Google button stays hidden on your site until both the Client ID and the Client Secret are saved.": "تا Client ID و Client Secret هر دو ذخیره نشوند، دکمه گوگل در سایت نمایش داده نمی‌شود.",
     "Enter both the Client ID and the Client Secret to enable the Google sign-in switch, then save your settings.": "برای فعال شدن کلید ورود با گوگل، شناسه کلاینت و کلید محرمانه را وارد کنید؛ سپس تنظیمات را ذخیره کنید.",
   "Anar SMS Toolkit": "جعبه ابزار پیامکی انار",
+  "Anar SMS Toolkit – SMS Login, Recovery & Marketing for WooCommerce": "جعبه ابزار پیامکی انار – ورود پیامکی، بازیابی خرید و بازاریابی ووکامرس",
   "Anar SMS Toolkit overview": "وضعیت کلی جعبه ابزار پیامکی انار",
   "Every minute (Anar SMS Toolkit)": "هر دقیقه (جعبه ابزار پیامکی انار)",
   "After sign-out": "بعد از خروج",

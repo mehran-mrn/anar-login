@@ -1,10 +1,10 @@
-=== Anar SMS Toolkit ===
+=== Anar SMS Toolkit – SMS Login, Recovery & Marketing for WooCommerce ===
 Contributors: mrnwp
 Tags: otp, sms, social-login, woocommerce, abandoned-cart
 Requires at least: 6.2
 Tested up to: 7.2
 Requires PHP: 7.4
-Stable tag: 2.0.3
+Stable tag: 2.0.4
 License: GPLv2 or later
 License URI: https://www.gnu.org/licenses/gpl-2.0.html
 
@@ -214,6 +214,9 @@ Uninstall preserves data unless deletion was explicitly enabled beforehand. It d
 6. Digit-box code entry with a masked phone number. Demonstration data; no live SMS delivery is shown.
 
 == Changelog ==
+
+= 2.0.4 =
+* Restore the descriptive subtitle in the plugin name.
 
 = 2.0.3 =
 * Choose a custom role for new accounts, review its public-registration warning and see why automatic fallback roles may be unavailable.
@@ -487,6 +490,9 @@ Uninstall preserves data unless deletion was explicitly enabled beforehand. It d
 Full history: https://github.com/mehran-mrn/anar-login/blob/main/CHANGELOG.md
 
 == Upgrade Notice ==
+
+= 2.0.4 =
+The full plugin name now includes the SMS login, recovery, and WooCommerce marketing subtitle.
 
 = 2.0.3 =
 Registration role diagnostics and an optional sign-out destination are available in Registration and accounts.
