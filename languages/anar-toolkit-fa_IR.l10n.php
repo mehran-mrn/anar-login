@@ -1,6 +1,6 @@
 <?php
 return array(
-'project-id-version' => 'Anar SMS Toolkit 2.0.5',
+'project-id-version' => 'Anar SMS Toolkit 2.0.6',
 'language' => 'fa_IR',
 'plural-forms' => 'nplurals=2; plural=(n > 1);',
 'messages' => array(

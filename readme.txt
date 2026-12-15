@@ -4,7 +4,7 @@ Tags: otp, sms, social-login, woocommerce, abandoned-cart
 Requires at least: 6.2
 Tested up to: 7.2
 Requires PHP: 7.4
-Stable tag: 2.0.5
+Stable tag: 2.0.6
 License: GPLv2 or later
 License URI: https://www.gnu.org/licenses/gpl-2.0.html
 
@@ -214,6 +214,10 @@ Uninstall preserves data unless deletion was explicitly enabled beforehand. It d
 6. Digit-box code entry with a masked phone number. Demonstration data; no live SMS delivery is shown.
 
 == Changelog ==
+
+= 2.0.6 =
+* Use {name} {last_name} to show the customer's billing first and last names in order messages.
+* Display {total} in order and cart messages using the WooCommerce price settings for decimal places and separators.
 
 = 2.0.5 =
 * Encrypt SMS and social sign-in credentials and protect cached provider access tokens.
@@ -495,6 +499,9 @@ Uninstall preserves data unless deletion was explicitly enabled beforehand. It d
 Full history: https://github.com/mehran-mrn/anar-login/blob/main/CHANGELOG.md
 
 == Upgrade Notice ==
+
+= 2.0.6 =
+Use {last_name} to add the customer's billing surname. The {total} variable follows your WooCommerce price settings.
 
 = 2.0.5 =
 Back up your database and wp-config.php securely before upgrading. Keep WordPress authentication keys and salts stable. Changing them requires re-entering provider and OAuth credentials. Credential encryption needs OpenSSL with AES-256-GCM.

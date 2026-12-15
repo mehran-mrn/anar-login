@@ -485,8 +485,9 @@ final class Module {
 		return array(
 			'site' => get_bloginfo( 'name' ),
 			'name' => $order ? $order->get_billing_first_name() : '',
+			'last_name' => $order ? $order->get_billing_last_name() : '',
 			'order_id' => $order ? $order->get_order_number() : '',
-			'total' => $order ? wc_format_decimal( $order->get_total(), wc_get_price_decimals() ) : '',
+			'total' => $order ? Templates::format_total( $order->get_total() ) : '',
 			'currency' => $order ? $order->get_currency() : get_woocommerce_currency(),
 			'status' => $order ? wc_get_order_status_name( $order->get_status() ) : '',
 			'payment_method' => $order ? $order->get_payment_method_title() : '',

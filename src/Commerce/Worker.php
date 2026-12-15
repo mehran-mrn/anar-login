@@ -143,7 +143,7 @@ final class Worker {
 			}
 			$order     = $cart->order_id ? wc_get_order( $cart->order_id ) : null;
 			$variables = $this->module->variables( $order );
-			$variables['total']           = $order ? $variables['total'] : wc_format_decimal( $cart->total, wc_get_price_decimals() );
+			$variables['total']           = $order ? $variables['total'] : Templates::format_total( $cart->total );
 			$variables['currency']        = $order ? $variables['currency'] : $cart->currency;
 			$code = $this->module->issue_code( $cart );
 			if ( is_wp_error( $code ) ) {

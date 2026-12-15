@@ -1,5 +1,10 @@
 # Changelog
 
+## 2.0.6 - 2026-12-15
+
+- Add `{last_name}` for the customer's billing surname in WooCommerce notification templates. Use `{name} {last_name}` to show both names.
+- Format `{total}` in order and cart messages using the WooCommerce store's decimal and thousands separators and number of decimal places.
+
 ## 2.0.5 - 2026-12-15
 
 - Protect provider and social login secrets at rest, migrate existing settings and encrypt Bale and Uwaziimobile token caches.

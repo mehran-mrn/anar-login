@@ -10,6 +10,10 @@ namespace Anar\Login\Commerce;
 defined( 'ABSPATH' ) || exit;
 
 final class Templates {
+	/** Format a message amount as plain text using the store's price settings. */
+	public static function format_total( $amount ) {
+		return number_format( (float) $amount, wc_get_price_decimals(), wc_get_price_decimal_separator(), wc_get_price_thousand_separator() );
+	}
 
 	public static function render( $text, $variables ) {
 		$replace = array();
