@@ -181,6 +181,8 @@ final class SettingsPage {
 			return;
 		}
 
+		// Retry an interrupted migration when the administrator returns to settings.
+		\Anar\Login\Infrastructure\Secrets::migrate();
 		$value     = $this->settings->all();
 		$delivery  = DeliveryCheck::report();
 		$providers = $this->providers->all();
@@ -196,6 +198,9 @@ final class SettingsPage {
 			<?php Support::notice(); ?>
 
 			<?php settings_errors(); ?>
+			<?php if ( \Anar\Login\Infrastructure\Secrets::needs_attention() ) : ?>
+				<div class="notice notice-error"><p><?php esc_html_e( 'Credential protection needs attention. Check OpenSSL AES-256-GCM and WordPress authentication salts. If salts changed, restore them or re-enter the affected credentials.', 'anar-toolkit' ); ?></p></div>
+			<?php endif; ?>
 			<?php MessageCenter::notice(); ?>
 			<?php StatusPanel::credit(); ?>
 
@@ -324,14 +329,30 @@ final class SettingsPage {
 								<label for="anar-color"><span class="anar-field-title"><strong><?php esc_html_e( 'Brand color', 'anar-toolkit' ); ?></strong><?php Help::button( __( 'The primary color of the sign-in form and account dashboard.', 'anar-toolkit' ) ); ?></span></label>
 								<div class="anar-color"><input id="anar-color" type="color" name="<?php echo esc_attr( Settings::OPTION_KEY ); ?>[brand_color]" value="<?php echo esc_attr( $value['brand_color'] ); ?>"><code><?php echo esc_html( $value['brand_color'] ); ?></code></div>
 							</div>
-							<div class="anar-field-row">
-								<label for="anar-form-preset"><strong><?php esc_html_e( 'Sign-in form style', 'anar-toolkit' ); ?></strong></label>
-								<select id="anar-form-preset" name="<?php echo esc_attr( Settings::OPTION_KEY ); ?>[form_preset]">
-									<?php foreach ( array( 'card' => __( 'Card', 'anar-toolkit' ), 'minimal' => __( 'Simple', 'anar-toolkit' ), 'bold' => __( 'Accent', 'anar-toolkit' ) ) as $preset => $label ) : ?>
-									<option value="<?php echo esc_attr( $preset ); ?>" <?php selected( $value['form_preset'], $preset ); ?>><?php echo esc_html( $label ); ?></option>
+							<fieldset class="anar-presets" style="--preset-color:<?php echo esc_attr( sanitize_hex_color( $value['brand_color'] ) ); ?>">
+								<legend><strong><?php esc_html_e( 'Sign-in form style', 'anar-toolkit' ); ?></strong></legend>
+								<div class="anar-presets__grid">
+									<?php
+									$labels = array(
+										'card'     => __( 'Card', 'anar-toolkit' ),
+										'minimal'  => __( 'Simple', 'anar-toolkit' ),
+										'bold'     => __( 'Accent', 'anar-toolkit' ),
+										'classic'  => __( 'Classic', 'anar-toolkit' ),
+										'dense'    => __( 'Space-saving', 'anar-toolkit' ),
+										'centered' => __( 'Centered logo', 'anar-toolkit' ),
+									);
+									foreach ( $labels as $preset => $label ) :
+										?>
+										<label class="anar-preset anar-preset--<?php echo esc_attr( $preset ); ?>">
+											<input type="radio" name="<?php echo esc_attr( Settings::OPTION_KEY ); ?>[form_preset]" value="<?php echo esc_attr( $preset ); ?>" <?php checked( $value['form_preset'], $preset ); ?>>
+											<span class="anar-preset__frame">
+												<span class="anar-preset__mock" aria-hidden="true"><i></i><b></b><em></em></span>
+												<span><?php echo esc_html( $label ); ?></span>
+											</span>
+										</label>
 									<?php endforeach; ?>
-								</select>
-							</div>
+								</div>
+							</fieldset>
 							<div class="anar-field-row">
 								<label for="anar-form-logo"><span class="anar-field-title"><strong><?php esc_html_e( 'Form logo', 'anar-toolkit' ); ?></strong><?php Help::button( __( 'Shown at the top of the sign-in form. The site logo falls back to the site icon, then to a lock icon.', 'anar-toolkit' ) ); ?></span></label>
 								<div class="anar-logo-picker">
@@ -352,10 +373,22 @@ final class SettingsPage {
 							<h3><?php esc_html_e( 'Where the form appears', 'anar-toolkit' ); ?></h3>
 							<?php $this->toggle( 'replace_theme_login', __( 'Replace the theme’s login', 'anar-toolkit' ), __( 'For signed-out visitors, every WooCommerce login form and the theme’s login links (header account, side panels, WoodMart dropdowns) use the passwordless form.', 'anar-toolkit' ), $value ); ?>
 							<?php $this->toggle( 'replace_wp_login', __( 'Also replace wp-login.php', 'anar-toolkit' ), __( 'Off by default. When enabled, Anar styles the WordPress login, password sign-in and recovery screens. Password sign-in remains available if code delivery fails.', 'anar-toolkit' ), $value ); ?>
-							<?php $this->toggle( 'popup_enabled', __( 'Login popup', 'anar-toolkit' ), __( 'Open the sign-in form in a popup from any link to #anar-login, such as a menu item. The form loads only when it is first opened, so page speed is unaffected.', 'anar-toolkit' ), $value ); ?>
-							<div class="anar-field-nested" data-depends-on="anar-popup_enabled">
-								<?php $this->toggle( 'popup_password_link', __( 'Password sign-in in the popup', 'anar-toolkit' ), __( 'Show a link to sign in with a password. Password recovery also appears here when SMS password recovery is enabled.', 'anar-toolkit' ), $value ); ?>
-							</div>
+							<fieldset class="anar-login-display">
+								<legend><strong><?php esc_html_e( 'Sign-in button behavior', 'anar-toolkit' ); ?></strong></legend>
+								<?php
+								$display = ! empty( $value['login_page_enabled'] ) ? 'page' : ( ! empty( $value['popup_enabled'] ) ? 'popup' : 'default' );
+								$choices = array(
+									'default' => __( 'Default account link', 'anar-toolkit' ),
+									'popup'   => __( 'Login popup', 'anar-toolkit' ),
+									'page'    => __( 'Dedicated sign-in page', 'anar-toolkit' ),
+								);
+								foreach ( $choices as $mode => $label ) :
+									?>
+									<label><input type="radio" name="<?php echo esc_attr( Settings::OPTION_KEY ); ?>[login_display]" value="<?php echo esc_attr( $mode ); ?>" <?php checked( $display, $mode ); ?>> <?php echo esc_html( $label ); ?></label>
+								<?php endforeach; ?>
+								<p class="description"><?php esc_html_e( 'The dedicated page opens in the same tab and returns visitors to their previous page after sign-in. No WordPress page is required.', 'anar-toolkit' ); ?></p>
+							</fieldset>
+							<?php $this->toggle( 'popup_password_link', __( 'Password sign-in in the popup or dedicated page', 'anar-toolkit' ), __( 'Show a link to sign in with a password. Password recovery also appears here when SMS password recovery is enabled.', 'anar-toolkit' ), $value ); ?>
 						</div>
 						<?php if ( WooCommerce::active() ) : ?>
 							<div class="anar-card">
@@ -389,7 +422,7 @@ final class SettingsPage {
 								</article>
 								<article>
 									<span class="dashicons dashicons-external"></span>
-									<div><strong><?php esc_html_e( 'Popup button', 'anar-toolkit' ); ?><?php Help::button( __( 'Opens the login popup; signed-in users go to their account. For menus, add a custom link to #anar-login.', 'anar-toolkit' ) ); ?></strong><code dir="ltr">[anar_login_button]</code></div>
+									<div><strong><?php esc_html_e( 'Anar sign-in button', 'anar-toolkit' ); ?><?php Help::button( __( 'Uses the selected sign-in mode. Signed-in users go to their account. For menus, add a custom link to #anar-login.', 'anar-toolkit' ) ); ?></strong><code dir="ltr">[anar_login_button]</code></div>
 									<button type="button" class="button" data-copy="[anar_login_button]"><?php esc_html_e( 'Copy', 'anar-toolkit' ); ?></button>
 								</article>
 							</div>

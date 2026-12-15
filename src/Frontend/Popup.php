@@ -46,13 +46,37 @@ final class Popup {
 	public function register() {
 		add_shortcode( 'anar_login_button', array( $this, 'button' ) );
 
-		if ( ! $this->settings->get( 'popup_enabled', 0 ) && ! $this->settings->get( 'replace_theme_login', 1 ) ) {
+		$page = $this->settings->get( 'login_page_enabled' );
+		if ( $page ) {
+			add_action( 'admin_post_nopriv_anar_sign_in', array( $this, 'page' ) );
+			add_action( 'admin_post_anar_sign_in', array( $this, 'page' ) );
+		}
+		if ( ! $page && ! $this->settings->get( 'popup_enabled', 0 ) && ! $this->settings->get( 'replace_theme_login', 1 ) ) {
 			return;
 		}
 
 		add_action( 'wp_enqueue_scripts', array( $this, 'loader' ) );
-		add_action( 'rest_api_init', array( $this, 'routes' ) );
+		if ( ! $page ) {
+			add_action( 'rest_api_init', array( $this, 'routes' ) );
+		}
 		add_filter( 'wp_speculation_rules_href_exclude_paths', array( $this, 'exclude_from_prefetch' ) );
+	}
+
+	private function page_url() {
+		return admin_url( 'admin-post.php?action=anar_sign_in' );
+	}
+
+	/** Reuse the standalone form, without requiring the site owner to create a page. */
+	public function page() {
+		// phpcs:ignore WordPress.Security.NonceVerification.Recommended -- Read-only destination, validated again on sign-in.
+		$source = isset( $_GET['redirect_to'] ) && is_string( $_GET['redirect_to'] ) ? esc_url_raw( wp_unslash( $_GET['redirect_to'] ) ) : wp_get_referer();
+		$redirect = wp_validate_redirect( (string) $source, '' );
+		if ( is_user_logged_in() ) {
+			nocache_headers();
+			wp_safe_redirect( $redirect ? $redirect : $this->account_url() );
+			exit;
+		}
+		LoginFeedback::render_page( $redirect, (bool) $this->settings->get( 'popup_password_link' ) );
 	}
 
 	/**
@@ -144,28 +168,34 @@ final class Popup {
 	public function loader() {
 		$logged_in = is_user_logged_in();
 		$popup     = (bool) $this->settings->get( 'popup_enabled', 0 );
+		$page      = (bool) $this->settings->get( 'login_page_enabled' );
 
 		// Signed-in visitors only need the loader for explicit popup triggers.
-		if ( $logged_in && ! $popup ) {
+		if ( $logged_in && ! $popup && ! $page ) {
 			return;
 		}
 
 		$account = function_exists( 'wc_get_page_permalink' ) ? (string) wc_get_page_permalink( 'myaccount' ) : '';
 		$config  = array(
-			'formUrl'     => esc_url_raw( rest_url( AuthController::NAMESPACE . '/form' ) ),
+			'pageUrl'     => $page ? esc_url_raw( $this->page_url() ) : '',
 			'loggedIn'    => $logged_in,
 			'accountUrl'  => esc_url_raw( $this->account_url() ),
 			'replace'     => (bool) $this->settings->get( 'replace_theme_login', 1 ),
 			// wp-login.php links are left alone unless the admin form is replaced too.
 			'loginPath'   => $this->settings->get( 'replace_wp_login', 0 ) ? untrailingslashit( (string) wp_parse_url( wp_login_url(), PHP_URL_PATH ) ) : '',
 			'accountPath' => $account ? untrailingslashit( (string) wp_parse_url( $account, PHP_URL_PATH ) ) : '',
-			'close'       => __( 'Close', 'anar-toolkit' ),
-			'title'       => __( 'Sign in', 'anar-toolkit' ),
-			'loading'     => __( 'Loading the sign-in form…', 'anar-toolkit' ),
-			'brandColor'  => $this->settings->get( 'brand_color', '#d81b3f' ),
-			'css'         => add_query_arg( 'ver', ANAR_LOGIN_VERSION, ANAR_LOGIN_URL . 'assets/css/frontend.css' ),
-			'js'          => add_query_arg( 'ver', ANAR_LOGIN_VERSION, ANAR_LOGIN_URL . 'assets/js/frontend.js' ),
 		);
+		if ( ! $page ) {
+			$config += array(
+				'formUrl'     => esc_url_raw( rest_url( AuthController::NAMESPACE . '/form' ) ),
+				'close'       => __( 'Close', 'anar-toolkit' ),
+				'title'       => __( 'Sign in', 'anar-toolkit' ),
+				'loading'     => __( 'Loading the sign-in form…', 'anar-toolkit' ),
+				'brandColor'  => $this->settings->get( 'brand_color', '#d81b3f' ),
+				'css'         => add_query_arg( 'ver', ANAR_LOGIN_VERSION, ANAR_LOGIN_URL . 'assets/css/frontend.css' ),
+				'js'          => add_query_arg( 'ver', ANAR_LOGIN_VERSION, ANAR_LOGIN_URL . 'assets/js/frontend.js' ),
+			);
+		}
 
 		wp_enqueue_script(
 			'anar-login-popup',
@@ -181,7 +211,7 @@ final class Popup {
 	}
 
 	/**
-	 * [anar_login_button label="..."] — a link that opens the popup, or the account page when signed in.
+	 * [anar_login_button label="..."] — open the selected sign-in form or the signed-in account.
 	 *
 	 * @param array<string,string>|string $atts Attributes.
 	 * @return string
@@ -198,8 +228,11 @@ final class Popup {
 		);
 
 		$logged_in = is_user_logged_in();
-		// Without the popup the link falls back to the account page, which shows the form to visitors.
-		$href = $logged_in || ! $this->settings->get( 'popup_enabled', 0 ) ? $this->account_url() : '#anar-login';
+		if ( ! $logged_in && $this->settings->get( 'login_page_enabled' ) ) {
+			$href = $this->page_url();
+		} else {
+			$href = $logged_in || ! $this->settings->get( 'popup_enabled', 0 ) ? $this->account_url() : '#anar-login';
+		}
 
 		return sprintf(
 			'<a href="%1$s" class="anar-login-button %2$s">%3$s</a>',

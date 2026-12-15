@@ -68,7 +68,7 @@ final class Bale extends AbstractProvider {
 		if ( is_wp_error( $ready ) ) {
 			return $ready; }
 		$cache = 'anar_bale_' . hash_hmac( 'sha256', $config['username'] . '|' . $config['password'], wp_salt( 'auth' ) );
-		$token = get_transient( $cache );
+		$token = \Anar\Login\Infrastructure\Secrets::open( get_transient( $cache ), $cache );
 		if ( ! $token ) {
 			$auth = $this->http->request( 'POST', 'https://safir.bale.ai/api/v2/auth/token', array( 'body' => array( 'grant_type' => 'client_credentials', 'client_id' => $config['username'], 'client_secret' => $config['password'], 'scope' => 'read' ) ) );
 			if ( is_wp_error( $auth ) ) {
@@ -77,7 +77,9 @@ final class Bale extends AbstractProvider {
 			$token = $auth['json']['access_token'] ?? '';
 			if ( ! is_string( $token ) || ! $token ) {
 				return new WP_Error( 'anar_bale_auth', __( 'Bale authentication failed.', 'anar-toolkit' ), array( 'delivery_safe_to_retry' => true ) ); }
-			set_transient( $cache, $token, max( 1, min( 43200, (int) ( $auth['json']['expires_in'] ?? 60 ) ) - 30 ) );
+			if ( \Anar\Login\Auth\CredentialService::available() ) {
+				set_transient( $cache, \Anar\Login\Infrastructure\Secrets::seal( $token, $cache ), max( 1, min( 43200, (int) ( $auth['json']['expires_in'] ?? 60 ) ) - 30 ) );
+			}
 		}
 		$response = $this->http->request( 'POST', 'https://safir.bale.ai/api/v2/send_otp', array( 'headers' => array( 'Authorization' => 'Bearer ' . $token, 'Content-Type' => 'application/json' ), 'body' => wp_json_encode( array( 'phone' => '98' . substr( $this->local_phone( $recipient ), 1 ), 'otp' => (int) $code ) ) ) );
 		if ( is_wp_error( $response ) ) {

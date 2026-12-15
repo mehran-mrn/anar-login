@@ -69,6 +69,7 @@ final class Activator {
 				$wpdb->update( $wpdb->options, array( 'autoload' => 'no' ), array( 'option_name' => $option ) );
 				wp_cache_delete( 'alloptions', 'options' ); }
 		}
+		Secrets::migrate();
 		Features::refresh();
 		\Anar\Login\Balance\Monitor::sync();
 	}

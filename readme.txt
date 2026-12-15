@@ -4,7 +4,7 @@ Tags: otp, sms, social-login, woocommerce, abandoned-cart
 Requires at least: 6.2
 Tested up to: 7.2
 Requires PHP: 7.4
-Stable tag: 2.0.4
+Stable tag: 2.0.5
 License: GPLv2 or later
 License URI: https://www.gnu.org/licenses/gpl-2.0.html
 
@@ -58,7 +58,7 @@ Persian RTL translations are bundled; English LTR is supported. Anar is 100% fre
 2. For Persian, choose Persian in Settings > General or the user's Profile language. The translation is included in the plugin.
 3. Open Anar SMS Toolkit > Features. Select the capabilities you need, then use each active feature's Configure link. New store and campaign modules start disabled.
 4. In Service providers, select an SMS provider and save its credentials. Configure Telegram, WhatsApp or Bale separately under Messengers. In Sign-in methods, choose SMS/email, the configured messengers and/or Google, Facebook, GitHub or Microsoft. Social login needs your own OAuth application; WhatsApp Cloud API needs an approved authentication template. Email uses your site's mail transport.
-5. Use [anar_account] for the account page, [anar_login] for a standalone form and [anar_login_button] for a popup button.
+5. Use [anar_account] for the account page, [anar_login] for a standalone form and [anar_login_button] for a sign-in button. Under "Where the form appears", choose the default account link, a popup, or a dedicated sign-in page in the same tab that returns visitors to their previous page after sign-in. The dedicated page needs no setup and also works with #anar-login menu links.
 6. Configure each event's schedule, audience, approved template and exact provider variable names. Keep login and campaign templates separate. Recovery mappings require {code}, {recovery_page} and {unsubscribe_url}; marketing messages require {unsubscribe_url}, surveys require {action_url}, and discount messages require {coupon_code}.
 7. Place [anar_recover_cart] beside Cart/Checkout blocks. Automatic capture uses a linked account or checkout phone with a visible notice and no separate checkbox. Explicit preference mode is optional; existing unsubscribes always remain effective.
 8. Test delivery before replacing login or enabling two-step verification. Background reminders depend on Action Scheduler or WP-Cron. HTTPS is required for gateway endpoints.
@@ -214,6 +214,11 @@ Uninstall preserves data unless deletion was explicitly enabled beforehand. It d
 6. Digit-box code entry with a masked phone number. Demonstration data; no live SMS delivery is shown.
 
 == Changelog ==
+
+= 2.0.5 =
+* Encrypt SMS and social sign-in credentials and protect cached provider access tokens.
+* Add an optional dedicated sign-in page. Keep popup loading on demand and improve mobile keyboard behavior and phone number entry.
+* Choose from six sign-in styles with selectable previews in the brand color.
 
 = 2.0.4 =
 * Restore the descriptive subtitle in the plugin name.
@@ -490,6 +495,9 @@ Uninstall preserves data unless deletion was explicitly enabled beforehand. It d
 Full history: https://github.com/mehran-mrn/anar-login/blob/main/CHANGELOG.md
 
 == Upgrade Notice ==
+
+= 2.0.5 =
+Back up your database and wp-config.php securely before upgrading. Keep WordPress authentication keys and salts stable. Changing them requires re-entering provider and OAuth credentials. Credential encryption needs OpenSSL with AES-256-GCM.
 
 = 2.0.4 =
 The full plugin name now includes the SMS login, recovery, and WooCommerce marketing subtitle.

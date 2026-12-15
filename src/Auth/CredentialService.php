@@ -28,8 +28,14 @@ final class CredentialService {
 		return false !== $this->record( $user_id );
 	}
 
+	private $context;
+
+	public function __construct( $context = '' ) {
+		$this->context = $context;
+	}
+
 	private function key() {
-		return hash_hmac( 'sha256', 'anar-authenticator-v1', wp_salt( 'auth' ), true );
+		return hash_hmac( 'sha256', 'anar-authenticator-v1' . $this->context, wp_salt( 'auth' ), true );
 	}
 
 	public function encrypt( $secret ) {
@@ -38,7 +44,7 @@ final class CredentialService {
 		}
 		$iv = random_bytes( 12 );
 		$tag = '';
-		$ciphertext = openssl_encrypt( $secret, 'aes-256-gcm', $this->key(), OPENSSL_RAW_DATA, $iv, $tag, 'anar-totp-v1' );
+		$ciphertext = openssl_encrypt( $secret, 'aes-256-gcm', $this->key(), OPENSSL_RAW_DATA, $iv, $tag, 'anar-totp-v1' . $this->context );
 		if ( false === $ciphertext ) {
 			throw new \RuntimeException( 'Authenticator encryption failed.' );
 		}
@@ -53,7 +59,7 @@ final class CredentialService {
 		if ( false === $raw || strlen( $raw ) < 29 ) {
 			return false;
 		}
-		return openssl_decrypt( substr( $raw, 28 ), 'aes-256-gcm', $this->key(), OPENSSL_RAW_DATA, substr( $raw, 0, 12 ), substr( $raw, 12, 16 ), 'anar-totp-v1' );
+		return openssl_decrypt( substr( $raw, 28 ), 'aes-256-gcm', $this->key(), OPENSSL_RAW_DATA, substr( $raw, 0, 12 ), substr( $raw, 12, 16 ), 'anar-totp-v1' . $this->context );
 	}
 
 	public function enroll( $user_id, $secret, $code ) {

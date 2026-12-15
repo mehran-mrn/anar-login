@@ -2,6 +2,7 @@
 	'use strict';
 
 	var config = window.AnarLoginPopup || {};
+	var touch = window.matchMedia('(pointer: coarse), (hover: none)');
 	var manual = 'a[href$="#anar-login"], .anar-login-trigger';
 	var loading = null;
 	var dialog = null;
@@ -47,9 +48,26 @@
 	var match = function (element) {
 		if (!element || !element.closest) return null;
 		var trigger = element.closest(manual);
+		if (config.pageUrl && !config.loggedIn && element.closest('.anar-login-button')) return { manual: true };
 		if (trigger) return { redirect: '', manual: true };
 		return automatic(element);
 	};
+
+	var fitViewport = function () {
+		if (!dialog || !dialog.open || !touch.matches || !window.visualViewport) return;
+		var viewport = window.visualViewport;
+		dialog.style.setProperty('--anar-viewport', viewport.height + 'px');
+		dialog.style.top = viewport.offsetTop + 'px';
+		dialog.style.bottom = Math.max(0, window.innerHeight - viewport.height - viewport.offsetTop) + 'px';
+		var field = document.activeElement;
+		if (field && dialog.contains(field) && field.matches('input')) {
+			field.scrollIntoView({ block: 'nearest' });
+		}
+	};
+	if (window.visualViewport && touch.matches) {
+		window.visualViewport.addEventListener('resize', fitViewport);
+		window.visualViewport.addEventListener('scroll', fitViewport);
+	}
 
 	var closeDialog = function () {
 		if (typeof dialog.close === 'function') dialog.close();
@@ -100,6 +118,7 @@
 
 		content = document.createElement('div');
 		content.style.display = 'none';
+		close.autofocus = true;
 		dialog.append(close, status, content);
 		document.body.appendChild(dialog);
 	};
@@ -108,7 +127,7 @@
 		var card = content.querySelector('.anar-login-card');
 		if (card) card.dataset.redirect = destination || window.location.href.split('#')[0];
 		var input = content.querySelector('input[name="identity"], .anar-btn--google, [data-social-login], .anar-firebase summary');
-		if (input) input.focus({ preventScroll: true });
+		if (input && !touch.matches) input.focus({ preventScroll: true });
 	};
 
 	var load = function () {
@@ -125,7 +144,9 @@
 			preloads.push(link);
 		});
 		var url = config.formUrl + (config.formUrl.indexOf('?') < 0 ? '?' : '&') + 'redirect=' + encodeURIComponent(window.location.href.split('#')[0]);
-		loading = fetch(url, { credentials: 'same-origin' })
+		var controller = new AbortController();
+		var timeout = setTimeout(function () { controller.abort(); }, 12000);
+		loading = fetch(url, { credentials: 'same-origin', signal: controller.signal })
 			.then(function (response) {
 				if (!response.ok) throw new Error(String(response.status));
 				return response.json();
@@ -172,7 +193,7 @@
 				dialog.removeAttribute('style');
 				dialog.querySelector('.anar-modal__close').removeAttribute('style');
 				content.removeAttribute('style');
-				if (dialog.open) focusForm();
+				if (dialog.open) { fitViewport(); focusForm(); }
 			})
 			.catch(function (error) {
 				var wasOpen = dialog && dialog.open;
@@ -183,6 +204,7 @@
 				throw error;
 			})
 			.finally(function () {
+				clearTimeout(timeout);
 				preloads.forEach(function (link) { link.remove(); });
 			});
 		return loading;
@@ -193,6 +215,15 @@
 			window.location.href = config.accountUrl;
 			return;
 		}
+		if (config.pageUrl) {
+			var page = new URL(config.pageUrl, window.location.href);
+			var source = new URL(window.location.href);
+			// Do not reopen the form when returning from a direct sign-in fragment.
+			if (source.hash === '#anar-login') source.hash = '';
+			page.searchParams.set('redirect_to', source.href);
+			window.location.assign(page.href);
+			return;
+		}
 		prepareDialog();
 		if (dialog.open) return;
 		destination = found.redirect;
@@ -200,7 +231,7 @@
 		dialog.classList.toggle('anar-modal--loading-open', !loaded);
 		if (typeof dialog.showModal === 'function') dialog.showModal();
 		else dialog.setAttribute('open', '');
-		if (loaded) focusForm();
+		if (loaded) { fitViewport(); focusForm(); }
 		else load().catch(function () {});
 	};
 
@@ -219,8 +250,10 @@
 	var warm = function (event) {
 		if (!config.loggedIn && match(event.target)) load().catch(function () {});
 	};
-	document.addEventListener('pointerover', warm, { passive: true });
-	document.addEventListener('focusin', warm);
+	if (!config.pageUrl) {
+		document.addEventListener('pointerover', warm, { passive: true });
+		document.addEventListener('focusin', warm);
+	}
 
 	if (window.location.hash === '#anar-login') trigger({ redirect: '' });
 })();

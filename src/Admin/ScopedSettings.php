@@ -89,7 +89,7 @@ final class ScopedSettings {
 		$values = self::values( $scope, $input );
 		if ( ! is_wp_error( $values ) ) {
 			update_option( Settings::OPTION_KEY, $values, false );
-			$saved = (array) get_option( Settings::OPTION_KEY );
+			$saved = \Anar\Login\Infrastructure\Secrets::read( get_option( Settings::OPTION_KEY ) );
 			$messenger = 'connections' === $scope && 'messengers' === ( $input['connection_category'] ?? '' );
 			$connection_key = $messenger ? sanitize_key( $input['connection_provider'] ?? '' ) : $values['sms_provider'];
 			$verify = 'otp' === $scope ? array_keys( self::otp_fields() ) : ( $messenger ? array( 'provider_' . $connection_key ) : array( 'sms_provider', 'provider_' . $connection_key ) );

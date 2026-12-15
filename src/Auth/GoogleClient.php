@@ -17,8 +17,12 @@ final class GoogleClient {
 		return rest_url( 'anar-login/v1/google/callback' );
 	}
 
-	public static function verifier() {
-		return self::base64url( random_bytes( 48 ) );
+	/** Derive PKCE from the random state so the verifier never enters a transient. */
+	public static function verifier( $state = '' ) {
+		if ( '' === $state ) {
+			return self::base64url( random_bytes( 48 ) );
+		}
+		return self::base64url( hash_hmac( 'sha384', 'anar-pkce-v1|' . $state, wp_salt( 'secure_auth' ), true ) );
 	}
 
 	public static function authorization_url( array $settings, $state, $verifier ) {

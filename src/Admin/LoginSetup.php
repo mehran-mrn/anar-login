@@ -66,7 +66,9 @@ final class LoginSetup {
 		if ( ! empty( $value['replace_wp_login'] ) ) {
 			$places[] = 'wp-login.php';
 		}
-		if ( ! empty( $value['popup_enabled'] ) ) {
+		if ( ! empty( $value['login_page_enabled'] ) ) {
+			$places[] = __( 'Dedicated sign-in page', 'anar-toolkit' );
+		} elseif ( ! empty( $value['popup_enabled'] ) ) {
 			$places[] = __( 'Login popup', 'anar-toolkit' );
 		}
 		if ( \Anar\Login\Integrations\WooCommerce::active() && 'off' !== $value['wc_account_mode'] ) {

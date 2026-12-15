@@ -88,8 +88,8 @@ final class SocialAuth {
 			return $guard;
 		}
 		$state = bin2hex( random_bytes( 32 ) );
-		$verifier = GoogleClient::verifier();
-		set_transient( 'anar_social_' . hash( 'sha256', $state ), array( 'provider' => $key, 'redirect' => wp_validate_redirect( $redirect, '' ), 'return' => wp_validate_redirect( remove_query_arg( GoogleAuth::ERROR_ARG, $return ), home_url( '/' ) ), 'verifier' => $verifier ), 600 );
+		$verifier = GoogleClient::verifier( $state );
+		set_transient( 'anar_social_' . hash( 'sha256', $state ), array( 'provider' => $key, 'redirect' => wp_validate_redirect( $redirect, '' ), 'return' => wp_validate_redirect( remove_query_arg( GoogleAuth::ERROR_ARG, $return ), home_url( '/' ) ) ), 600 );
 		$this->cookie( $key, $state, time() + 600 );
 		$c = $this->settings->get( 'social_accounts' )[ $key ];
 		$endpoints = $this->endpoints( $key );
@@ -115,7 +115,7 @@ final class SocialAuth {
 		if ( $error || ! $code || ! self::ready( $key, $this->settings->all() ) ) {
 			return $this->failure( $return );
 		}
-		$profile = $this->profile( $key, $code, $saved['verifier'] );
+		$profile = $this->profile( $key, $code, $saved['verifier'] ?? GoogleClient::verifier( $state ) );
 		if ( is_wp_error( $profile ) ) {
 			return $this->failure( $return );
 		}

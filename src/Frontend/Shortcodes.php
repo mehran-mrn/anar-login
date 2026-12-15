@@ -369,7 +369,7 @@ final class Shortcodes {
 				'label'        => __( 'Mobile number', 'anar-toolkit' ),
 				'intro'        => __( 'Enter your mobile number to receive a one-time code.', 'anar-toolkit' ),
 				'type'         => 'tel',
-				'inputmode'    => 'tel',
+				'inputmode'    => 'numeric',
 				'autocomplete' => 'tel',
 				'placeholder'  => '09121234567',
 			);

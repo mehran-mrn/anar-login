@@ -148,6 +148,21 @@
 		if (!identityForm || !codeForm) return;
 		const identityInput = identityForm.querySelector('[name="identity"]');
 		const country = identityForm.querySelector('[data-phone-country]');
+		if (identityInput.type === 'tel') {
+			const normalizePhone = () => {
+				const raw = identityInput.value;
+				// Preserve the international prefix, leading zeros and caret during edits.
+				const clean = value => latinDigits(value).replace(/[^\d+]/g, '').replace(/(?!^)\+/g, '');
+				const phone = clean(raw);
+				if (phone === raw) return;
+				const caret = clean(raw.slice(0, identityInput.selectionStart)).length;
+				identityInput.value = phone;
+				identityInput.setSelectionRange(caret, caret);
+			};
+			identityInput.addEventListener('input', normalizePhone);
+			identityInput.addEventListener('change', normalizePhone);
+			normalizePhone();
+		}
 		if (country) {
 			const prefix = identityForm.querySelector('[data-phone-country-label]');
 			const syncCountry = () => {

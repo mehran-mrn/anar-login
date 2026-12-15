@@ -280,6 +280,7 @@
 		color.addEventListener('input', () => {
 			const code = color.closest('.anar-color').querySelector('code');
 			if (code) code.textContent = color.value;
+			root.querySelector('.anar-presets')?.style.setProperty('--preset-color', color.value);
 		});
 	}
 })();

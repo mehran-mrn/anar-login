@@ -67,7 +67,7 @@ final class WpLogin {
 	public function body_classes( $classes ) {
 		$classes[] = 'anar-wp-login-themed';
 		$preset = $this->settings->get( 'form_preset', 'card' );
-		$classes[] = 'anar-wp-login--' . ( in_array( $preset, array( 'card', 'minimal', 'bold' ), true ) ? $preset : 'card' );
+		$classes[] = 'anar-wp-login--' . ( in_array( $preset, Settings::FORM_PRESETS, true ) ? $preset : 'card' );
 		if ( ! FormView::wordpress_custom() ) {
 			$classes[] = 'anar-wp-login-native';
 		}

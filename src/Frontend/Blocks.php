@@ -46,7 +46,7 @@ final class Blocks {
 						'login'       => __( 'Anar sign-in form', 'anar-toolkit' ),
 						'loginInfo'   => __( 'Passwordless sign-in and sign-up with a mobile or email code.', 'anar-toolkit' ),
 						'button'      => __( 'Anar sign-in button', 'anar-toolkit' ),
-						'buttonInfo'  => __( 'Opens the sign-in popup, or the account page when signed in.', 'anar-toolkit' ),
+						'buttonInfo'  => __( 'Uses the selected sign-in mode. Signed-in users go to their account.', 'anar-toolkit' ),
 						'resetTitle'  => __( 'Anar SMS password reset', 'anar-toolkit' ),
 						'resetInfo'   => __( 'Lets customers reset their password with a code sent to their linked mobile.', 'anar-toolkit' ),
 						'redirect'    => __( 'Return address after sign-in (optional)', 'anar-toolkit' ),

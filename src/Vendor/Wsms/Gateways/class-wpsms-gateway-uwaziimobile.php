@@ -208,7 +208,9 @@ class uwaziimobile extends \Anar\Login\Vendor\Wsms\Gateway
     private function getToken()
     {
         // Get any existing copy of uwaziimobile gateway token
-        if (false === ($token = get_transient('wpsms_uwazii_token'))) {
+        $cache = 'anar_uwazii_' . hash_hmac('sha256', $this->username . '|' . $this->password, wp_salt('auth'));
+        $token = \Anar\Login\Infrastructure\Secrets::open(get_transient($cache), $cache);
+        if (false === $token) {
             // It wasn't there, so regenerate the data and save the transient
 
             try {
@@ -256,7 +258,9 @@ class uwaziimobile extends \Anar\Login\Vendor\Wsms\Gateway
 
                 $token = $response->data->access_token;
 
-                set_transient('wpsms_uwazii_token', $token, HOUR_IN_SECONDS * 4);
+                if (\Anar\Login\Auth\CredentialService::available()) {
+                    set_transient($cache, \Anar\Login\Infrastructure\Secrets::seal($token, $cache), HOUR_IN_SECONDS * 4);
+                }
 
             } catch (Exception $e) {
                 return new WP_Error('send-sms', $e->getMessage());

@@ -1309,8 +1309,8 @@ body.anar-wp-login .anar-security-card form { margin: 0; padding: 0; border: 0; 
 .anar-security-card p > code { overflow-wrap: anywhere; word-break: break-all; }
 .anar-auth--minimal { box-shadow: none; border-radius: 12px; }
 .anar-auth--minimal .anar-auth__glow { display: none; }
-.anar-auth--minimal .anar-auth__header { background: #fff; }
-.anar-auth--bold .anar-auth__header { background: color-mix(in srgb, var(--anar-accent) 9%, white); }
+.anar-auth--minimal .anar-auth__header { background: var(--anar-surface,#fff); border: 0; }
+.anar-auth--bold .anar-auth__header { background: color-mix(in srgb, var(--anar-accent) 18%, var(--anar-surface,#fff)); }
 .anar-auth--bold .anar-auth__intro h2 { color: var(--anar-accent); }
 
 /* Name step right after sign-up. */
@@ -1389,3 +1389,22 @@ body.anar-wp-login .anar-security-card form { margin: 0; padding: 0; border: 0; 
 .anar-otp-boxes__cells .is-current { outline:2px solid var(--anar-accent); outline-offset:1px; }
 .anar-auth .anar-otp-boxes input.anar-code-input { position:absolute; inset:0; width:100%; height:100%; margin:0; opacity:0; color:transparent; caret-color:transparent; background:transparent; border:0; cursor:text; font-size:24px; }
 .anar-otp-boxes:has(.is-invalid) .anar-otp-boxes__cells span { border-color:#c92a2a; }
+
+.anar-auth--minimal .anar-auth__intro, .anar-auth--classic .anar-auth__intro { text-align: start; }
+.anar-auth--classic, .anar-auth--dense { box-shadow: 0 8px 26px #1118271a; }
+.anar-auth--classic { border-radius: min(8px,var(--anar-radius)); border-top: 4px solid var(--anar-accent); }
+.anar-auth--classic .anar-auth__glow, .anar-auth--dense .anar-auth__glow { display: none; }
+.anar-auth--classic input:not([type="checkbox"]):not([type="radio"]), .anar-auth--classic .anar-btn { border-radius: min(5px,var(--anar-input-radius)); }
+.anar-auth--dense .anar-auth__header { padding: 12px 18px; }
+.anar-auth--dense .anar-auth__body { padding: 16px 18px; }
+.anar-auth--dense .anar-auth__intro { margin-bottom: 12px; }
+.anar-auth--dense .anar-auth__intro h2 { font-size: 21px; margin-bottom: 4px; }
+.anar-auth--dense .anar-form { gap: 8px; }
+.anar-auth--centered .anar-auth__header { justify-content: center; padding: 28px 54px 0; border: 0; }
+.anar-auth--centered .anar-auth__brand { flex-direction: column; text-align: center; max-width: 100%; }
+.anar-auth--centered .anar-auth__secure, .anar-auth--centered .anar-auth__eyebrow { display: none; }
+.anar-auth--centered .anar-auth__body { padding-top: 18px; }
+@media (pointer: coarse) {
+	.anar-modal .anar-auth { max-height: calc(var(--anar-viewport,100dvh) - 24px); }
+	.anar-auth input[name="identity"] { font-size: 16px; }
+}

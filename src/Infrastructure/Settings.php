@@ -11,6 +11,7 @@ defined( 'ABSPATH' ) || exit;
 
 final class Settings {
 	const REGISTRATION_ROLES = array( 'subscriber', 'customer' );
+	const FORM_PRESETS = array( 'card', 'minimal', 'bold', 'classic', 'dense', 'centered' );
 	const OPTION_KEY = 'anar_login_settings';
 
 	/**
@@ -81,6 +82,7 @@ final class Settings {
 			'delete_data'         => 0,
 			'debug_log'           => 0,
 			'popup_enabled'       => 0,
+			'login_page_enabled'  => 0,
 			'popup_password_link' => 0,
 			'replace_theme_login' => 1,
 			'replace_wp_login'    => 0,
@@ -125,7 +127,7 @@ final class Settings {
 	 * @return array<string,mixed>
 	 */
 	public function all() {
-		$value    = get_option( self::OPTION_KEY, array() );
+		$value    = Secrets::read( get_option( self::OPTION_KEY, array() ) );
 		$defaults = $this->defaults();
 		$settings = wp_parse_args( is_array( $value ) ? $value : array(), $defaults );
 
@@ -328,14 +330,18 @@ final class Settings {
 		$defaults = $this->defaults();
 		$output   = array();
 
-		$checkboxes = array( 'allow_registration', 'google_enabled', 'delete_data', 'debug_log', 'popup_enabled', 'popup_password_link', 'replace_theme_login', 'replace_wp_login', 'password_reset_enabled', 'passkeys_enabled' );
+		$checkboxes = array( 'allow_registration', 'google_enabled', 'delete_data', 'debug_log', 'popup_password_link', 'replace_theme_login', 'replace_wp_login', 'password_reset_enabled', 'passkeys_enabled' );
 		foreach ( $checkboxes as $key ) {
 			$output[ $key ] = empty( $input[ $key ] ) ? 0 : 1;
 		}
+		// Keep the legacy flags readable for partial saves and existing integrations.
+		$display = $input['login_display'] ?? ( ! empty( $input['login_page_enabled'] ) ? 'page' : ( ! empty( $input['popup_enabled'] ) ? 'popup' : 'default' ) );
+		$output['popup_enabled'] = 'popup' === $display ? 1 : 0;
+		$output['login_page_enabled'] = 'page' === $display ? 1 : 0;
 		$output['mrn_registration_form'] = absint( $input['mrn_registration_form'] ?? $current['mrn_registration_form'] );
 
 		$preset = sanitize_key( $input['form_preset'] ?? $current['form_preset'] );
-		$output['form_preset'] = in_array( $preset, array( 'card', 'minimal', 'bold' ), true ) ? $preset : 'card';
+		$output['form_preset'] = in_array( $preset, self::FORM_PRESETS, true ) ? $preset : 'card';
 		$form_logo               = sanitize_key( $input['form_logo'] ?? $defaults['form_logo'] );
 		$output['form_logo']     = in_array( $form_logo, array( 'site', 'custom', 'icon', 'none' ), true ) ? $form_logo : 'site';
 		$output['form_logo_url'] = esc_url_raw( (string) ( $input['form_logo_url'] ?? '' ) );

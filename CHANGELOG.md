@@ -1,5 +1,11 @@
 # Changelog
 
+## 2.0.5 - 2026-12-15
+
+- Protect provider and social login secrets at rest, migrate existing settings and encrypt Bale and Uwaziimobile token caches.
+- Keep popup loading interaction-driven and offer a dedicated sign-in page in the same tab that returns visitors to their previous page after sign-in. Avoid opening the mobile keyboard on entry and normalize phone-only fields.
+- Add six selectable style previews including Classic, Space-saving and Centered logo.
+
 ## 2.0.4 - 2026-12-14
 
 - Restore the full plugin name, Anar SMS Toolkit – SMS Login, Recovery & Marketing for WooCommerce.

@@ -52,9 +52,9 @@ final class GoogleSetupTest {
 			return new WP_Error( 'configuration', self::messages()['configuration'] );
 		}
 		$state = self::PREFIX . bin2hex( random_bytes( 32 ) );
-		$verifier = GoogleClient::verifier();
+		$verifier = GoogleClient::verifier( $state );
 		$record = array( 'status' => 'pending', 'at' => time(), 'fingerprint' => self::fingerprint( $settings ), 'attempt' => hash( 'sha256', $state ) );
-		set_transient( 'anar_google_setup_' . $record['attempt'], array( 'user' => get_current_user_id(), 'session' => self::session(), 'verifier' => $verifier, 'fingerprint' => $record['fingerprint'] ), 10 * MINUTE_IN_SECONDS );
+		set_transient( 'anar_google_setup_' . $record['attempt'], array( 'user' => get_current_user_id(), 'session' => self::session(), 'fingerprint' => $record['fingerprint'] ), 10 * MINUTE_IN_SECONDS );
 		update_user_meta( get_current_user_id(), self::META, $record );
 		self::cookie( $state, time() + 10 * MINUTE_IN_SECONDS );
 		return GoogleClient::authorization_url( $settings, $state, $verifier );
@@ -120,7 +120,7 @@ final class GoogleSetupTest {
 		} elseif ( $error ) {
 			$status = 'access_denied' === $error ? 'cancelled' : 'authorization';
 		} else {
-			$profile = GoogleClient::profile( $settings, $code, $saved['verifier'] );
+			$profile = GoogleClient::profile( $settings, $code, $saved['verifier'] ?? GoogleClient::verifier( $state ) );
 			$status = is_wp_error( $profile ) ? $profile->get_error_code() : 'success';
 		}
 		$result = array_merge( $record, array( 'status' => $status, 'at' => time() ) );

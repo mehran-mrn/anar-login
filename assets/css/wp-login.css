@@ -93,3 +93,8 @@ body.anar-wp-login--bold.anar-wp-login-native #login { border-top: 5px solid var
 	.anar-wp-login-brand .anar-auth__secure { font-size: 10px; }
 }
 @media (prefers-reduced-motion: reduce) { body.anar-wp-login-themed * { transition: none !important; animation: none !important; } }
+
+body.anar-wp-login--classic.anar-wp-login-native #login { border-radius: 8px; border-top: 4px solid var(--anar-accent); }
+body.anar-wp-login--dense.anar-wp-login-native #login form { padding: 14px 18px; }
+body.anar-wp-login--centered .anar-wp-login-brand { justify-content: center; border: 0; }
+body.anar-wp-login--centered .anar-wp-login-brand .anar-auth__secure { display: none; }

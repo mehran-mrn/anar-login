@@ -37,6 +37,9 @@ for path in sorted((source / 'includes/gateways').glob('*.php')):
         if original not in text:
             raise ValueError('Review the upstream Textplode credit implementation before importing.')
         text = text.replace(original, replacement)
+    if slug == 'uwaziimobile':
+        text = text.replace("if (false === ($token = get_transient('wpsms_uwazii_token'))) {", "$cache = 'anar_uwazii_' . hash_hmac('sha256', $this->username . '|' . $this->password, wp_salt('auth'));\n        $token = \\Anar\\Login\\Infrastructure\\Secrets::open(get_transient($cache), $cache);\n        if (false === $token) {")
+        text = text.replace("set_transient('wpsms_uwazii_token', $token, HOUR_IN_SECONDS * 4);", 'if (\\Anar\\Login\\Auth\\CredentialService::available()) {\n                    set_transient($cache, \\Anar\\Login\\Infrastructure\\Secrets::seal($token, $cache), HOUR_IN_SECONDS * 4);\n                }')
     # WordPress safe HTTP wrapper is in the gateway namespace.
     (target / 'Gateways' / path.name).write_text(text, encoding='utf-8', newline='\n')
     manifest[slug] = {'class': name, 'file': path.name, 'name': slug.replace('_', ' ').title(), 'sha256': hashlib.sha256(path.read_bytes()).hexdigest()}

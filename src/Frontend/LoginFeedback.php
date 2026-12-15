@@ -31,7 +31,7 @@ final class LoginFeedback {
 		$login = admin_url( 'admin-post.php' );
 		$core_login = site_url( 'wp-login.php', 'login' );
 		parse_str( (string) wp_parse_url( $destination, PHP_URL_QUERY ), $query );
-		$own_form = wp_parse_url( $destination, PHP_URL_PATH ) === wp_parse_url( $login, PHP_URL_PATH ) && 'anar_login_feedback' === ( $query['action'] ?? '' );
+		$own_form = wp_parse_url( $destination, PHP_URL_PATH ) === wp_parse_url( $login, PHP_URL_PATH ) && in_array( $query['action'] ?? '', array( 'anar_login_feedback', 'anar_sign_in' ), true );
 		if ( $own_form || wp_parse_url( $destination, PHP_URL_PATH ) === wp_parse_url( $core_login, PHP_URL_PATH ) ) {
 			$destination = isset( $query['redirect_to'] ) && is_string( $query['redirect_to'] ) ? wp_validate_redirect( $query['redirect_to'], '' ) : '';
 		}
@@ -71,8 +71,8 @@ final class LoginFeedback {
 	}
 
 	/** Shared standalone Anar form for error recovery and required checkout sign-in. */
-	public static function render_page( $redirect ) {
-		$form = ( new Shortcodes( new Settings() ) )->login( array( 'redirect' => $redirect, 'password_link' => '1' ) );
+	public static function render_page( $redirect, $password_link = true ) {
+		$form = ( new Shortcodes( new Settings() ) )->login( array( 'redirect' => $redirect, 'password_link' => $password_link ) );
 		FormView::prepare_wordpress();
 		wp_enqueue_style( 'anar-wp-login', ANAR_LOGIN_URL . 'assets/css/wp-login.css', array( 'anar-login' ), ANAR_LOGIN_VERSION );
 		nocache_headers();

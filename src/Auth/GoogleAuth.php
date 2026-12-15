@@ -84,7 +84,7 @@ final class GoogleAuth {
 		}
 
 		$state    = bin2hex( random_bytes( 32 ) );
-		$verifier = GoogleClient::verifier();
+		$verifier = GoogleClient::verifier( $state );
 
 		// The state is bound to an HttpOnly cookie rather than the IP address, which
 		// changes too often on mobile networks to be a reliable binding.
@@ -93,7 +93,6 @@ final class GoogleAuth {
 			array(
 				'redirect' => $redirect ? wp_validate_redirect( (string) $redirect, '' ) : '',
 				'return'   => wp_validate_redirect( remove_query_arg( self::ERROR_ARG, (string) $return ), $this->fallback_return() ),
-				'verifier' => $verifier,
 			),
 			10 * MINUTE_IN_SECONDS
 		);
@@ -133,7 +132,7 @@ final class GoogleAuth {
 			return $this->error_url( 'google_cancelled', $return );
 		}
 
-		$data = GoogleClient::profile( $this->settings->all(), sanitize_text_field( $code ), (string) $saved['verifier'] );
+		$data = GoogleClient::profile( $this->settings->all(), sanitize_text_field( $code ), $saved['verifier'] ?? GoogleClient::verifier( $state ) );
 		if ( is_wp_error( $data ) ) {
 			return $this->error_url( 'unverified' === $data->get_error_code() ? 'google_unverified' : 'google_failed', $return );
 		}
