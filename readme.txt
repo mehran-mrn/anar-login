@@ -8,36 +8,42 @@ Stable tag: 2.0.7
 License: GPLv2 or later
 License URI: https://www.gnu.org/licenses/gpl-2.0.html
 
-SMS OTP and social login with 180 SMS providers, WhatsApp, Telegram, Google and Facebook. Includes cart recovery and WooCommerce notifications.
+SMS OTP login, WooCommerce SMS notifications, abandoned cart recovery, SMS marketing and customer loyalty tools.
 
 == Description ==
 
-Anar SMS Toolkit brings SMS OTP login, email verification, social login and abandoned cart recovery to WordPress and WooCommerce. Choose from 180 built-in SMS providers, a custom HTTPS gateway and five messenger connections. Use Twilio, Vonage, MessageBird, Plivo, Kavenegar, Meli Payamak and many regional services from one compact settings screen. Enable the sign-in, recovery and customer communication tools your site needs.
+Anar SMS Toolkit adds passwordless SMS login, email verification and social login to WordPress. In WooCommerce, send order notifications, recover abandoned carts and bring customers back with SMS marketing and loyalty campaigns. Use one of 180 built-in SMS providers, a custom HTTPS gateway or a supported messenger for the channels your store needs.
 
 **Questions, problems, or suggestions?** Visit the [Anar homepage and support discussion](https://mrnwp.ir/anar/#respond). I will do my best to help you and resolve your issue as quickly as possible. Email and phone are optional and are not displayed publicly. You can ask a question without leaving a rating.
 
 = Sign-in and accounts =
-* International SMS/email codes; Google, Facebook, GitHub and Microsoft sign-in; optional Firebase phone authentication.
-* Telegram Gateway, WhatsApp Cloud API (Meta), WhatsApp via UltraMsg or SendApp, and Bale verification.
-* Single-field or digit-box code entry; form colors, borders, radius and scoped popup CSS.
-* Optional inline country selector, country-code restrictions and phone/email-domain blocklists; a styled, masked destination card when entering the code.
-* SMS password recovery, two-step verification, authenticator apps and passkeys.
-* Verified mobile-number changes, adaptive bot checks and optional MRN Forms registration.
-* On-demand popup, WooCommerce account/checkout integration and block-editor blocks.
-* Optional required Anar sign-in before classic or block checkout, returning customers to their cart at checkout.
-* Elementor widgets for sign-in, the account button and cart recovery.
+* Offer passwordless SMS OTP login and registration by phone number. Customers can sign in or create an account with a one-time password, and existing users can verify a new mobile number from account security.
+* Use email OTP for passwordless email login and verification. Set up Google, Facebook, GitHub or Microsoft social login through OAuth, or enable optional Firebase Phone Authentication.
+* Send verification codes through Telegram Gateway, WhatsApp Cloud API (Meta), UltraMsg, SendApp WhatsApp or Bale Safir. These messenger connections deliver OTPs for sign-in.
+* Choose a login popup, a dedicated login page or a standalone shortcode form. Add a login button to your menu, use the WordPress block editor or place the sign-in form, account button and cart recovery form with Elementor widgets.
+* Customize the login form with brand colors, borders, a corner radius and scoped popup CSS. Choose a single OTP field or separate code boxes. Use the country selector, country-code restrictions and phone or email-domain blocklists to manage sign-in.
+* Enable SMS password reset, two-step verification with authenticator apps or supported codes, and passkeys. Account security includes recovery codes, sign-out from other sessions and adaptive bot checks for public code requests.
+* Integrate sign-in with WooCommerce My Account and classic checkout. Optionally require login before classic or block checkout and send customers back to their cart at checkout after sign-in or registration.
+* Choose the role for new accounts, set role-based login redirects and configure the logout redirect. Use SMS login without WooCommerce or connect phone verification to MRN Forms.
 
 = Built-in international and regional gateways =
 The installable package includes 186 sender connectors, including a custom HTTP gateway and five messenger transports. No WP SMS installation, paid Anar extension or remote code download is required. Six initial cards, instant search, region/configuration filters and on-demand settings keep setup compact. The full catalog is limited to administration; delivery loads only the selected definition and transport. Template/text controls follow each adapter's capabilities. Provider accounts, regional availability and service charges remain separate. Test with your own account before production use.
 
+Connect an SMS gateway to WordPress for OTP and to WooCommerce for transactional SMS. Enter your SMS API credentials, choose a sender and configure template or pattern SMS where your provider supports it. A custom HTTPS SMS gateway is available, and supported accounts can use a connection test and optional SMS credit monitoring. For international SMS, choose the correct country code and number format.
+
 SMS providers: Kavenegar, Meli Payamak, IPPanel, Panelchi, MaxSMS, Faraz SMS, SMS.ir, Webruno SMS, DrPayamak, Twilio, Vonage (Nexmo), MessageBird, Plivo, ClickSend, Clickatell, Telnyx, Brevo, GatewayAPI, BulkSMS, Amazon SNS, Alibaba Cloud SMS, MSG91, 2Factor, Textlocal, TrustSignal, Taqnyat, kwtSMS, Netgsm, 0098Sms, 160Au, 18Sms, 1S2U, Ebulksms, Textplode, Adpdigital, Adspanel, Afe, Afilnet, Africastalking, Altiria, Aobox, Aradsms, Arkapayamak, Aruba, Asanak, Aspsms, Avalpayam, Bandarsms, Bestit, Bulkgate, Bulutfon, Callifony, Candoosms, Cellsynt, Chapargah, Cheapglobalsms, Comilio, Cpsms, Deewan, Dexatel, Directsend, Easysendsms, Eazismspro, Engy, Espay, Eurosms, Experttexting, Farapayamak, Fast2Sms, Firstpayamak, Fortytwo, Gateway, Ghasedak, Globalvoice, Gunisms, Hellosms, Hirosms, Hostiran, Hostpinnacle, Idehpayam, Imencms, Instantalerts, Iransmspanel, Iranspk, Ismsie, Jahanpayamak, Jawalbsms, Jusibe, Labsmobile, Liveall, Loginpanel, Logisticsms, Markazpayamak, Matinsms, Mdpanel, Mediana, Mensatek, Messente, Mitto, Mobiledotnet, Mobilemessage, Msegat, Mtarget, Mydnspanel, Nasrpayam, Nesssolution, Novin1Sms, Octopush, Onewaysms, Onlinepanel, Oursms, Oxemis, Paaz, Parsasms, Parsgreen, Payamakaria, Payamakpanel, Payameroz, Payamresan, Persiansms, Primotexto, Prosms, Prosmsdk, Rayansmspanel, Raygansms, Rayo, Razpayamak, Reachinteractive, Revesms, Sabanovin, Safasms, Sendapp, Shreesms, Signalads, Slinteractive, Smartsmsgateway, Sms, Sms77, Smsapi, Smsban, Smsbartar, Smsbox, Smsc, Smscall, Smsclick, Smsdk, Smsense, Smses, Smsgatewayat, Smsgatewaycenter, Smsgatewayhub, Smsglobal, Smshooshmand, Smshosting, Smsline, Smsmelli, Smsozone, Smspoint, Smsservice, Smssolutions, Smsto, Smstoos, Sonoratecnologia, Spirius, Ssmss, Sunwaysms, Suresms, Textanywhere, Textsms, Torpedos, Tripadasmsbox, Tsms, Tubelightcommunications, Unifonic, Unisender, Uwaziimobile, Verimor, Wali, Websmscy, Zain.
 
 = Store and marketing tools =
-* Abandoned-cart capture, three reminder stages and single-use recovery coupons with expiry and optional tax-inclusive discount ceilings.
-* Order, payment, shipment and administrator notifications.
-* Lifecycle, birthday, VIP and next-purchase campaigns; segmented bulk messages and product suggestions.
-* Stock alerts, surveys, referrals, promotional games and local sales/traffic reports.
-* Simple-print and branded invoices with display controls and protected sample/order previews.
+Use these WooCommerce abandoned cart recovery tools to help increase sales. Send an SMS cart reminder to bring shoppers back to checkout and make it easier for them to complete their purchase.
+
+* Recover abandoned carts with up to three reminders, a phone-bound cart recovery code and an optional single-use recovery coupon. Eligible unpaid orders can be reopened through the recovery flow. Set coupon expiry and an optional discount ceiling that includes tax.
+* Send WooCommerce SMS notifications for new orders, selected order statuses, payment confirmation and shipment tracking. Configure administrator notifications for events such as failed payments or cancelled orders, with custom recipients for each administrator order notification.
+* Run scheduled bulk SMS campaigns for customer segments. Use product recommendations and discount offers in your WooCommerce SMS marketing, and give customers a link to unsubscribe from marketing messages.
+* Use WooCommerce customer loyalty campaigns to support customer retention with birthday SMS and coupons, VIP campaigns and referral rewards. Use customer win-back campaigns to re-engage inactive shoppers, and send repeat purchase reminders based on estimated next-purchase intervals.
+* Send back-in-stock SMS alerts and post-purchase surveys. Collect product feedback and offer an optional survey reward coupon.
+* Offer coupon rewards in WooCommerce promotional games, including a spin-to-win discount wheel, scratch card, prize boxes and cards, slots, treasure hunt, daily rewards, quiz, memory and milestone games.
+* Let customers print a WooCommerce invoice or save it as a PDF from My Account or an expiring invoice link. Use a simple print layout or a branded invoice with a logo, colors and display controls.
+* Review local sales and traffic reports, cart recovery activity and sales attributed to coupons.
 
 = Setup and language =
 Manage capabilities inside Settings. Configure SMS, email and messenger connections separately. Choose SMS, email, messengers and/or configured social accounts for sign-in. All SMS features use the single provider selected in Service providers. Customer-facing features load their files only when needed.
@@ -46,7 +52,13 @@ Persian RTL translations are bundled; English LTR is supported. Anar is 100% fre
 
 [Setup guide](https://github.com/mehran-mrn/anar-login/blob/main/guide-fa.txt) | [Source and support](https://github.com/mehran-mrn/anar-login) | [Product website](https://mrnwp.ir/anar/)
 
-انار، ورود پیامکی و بازیابی سبد خرید را در یک رابط ساده، سبک و زیبا کنار هم قرار می‌دهد. فرم ورود پاپ‌آپ، ورود کد در باکس‌های تک‌رقمی، انتخاب رنگ و حاشیه و تنظیمات پیشرفتهٔ جمع‌شونده به شما کمک می‌کنند فرم را با ظاهر فروشگاه هماهنگ کنید. هر قابلیت جداگانه فعال می‌شود و کد درگاه منتخب هنگام نیاز بارگذاری می‌شود.
+= خلاصه امکانات انار برای فروشگاه فارسی =
+
+برای ورود پیامکی وردپرس و ثبت‌نام با شماره موبایل، انار از کد یک‌بارمصرف پیامکی، تأیید ایمیل و کد ورود واتساپ، تلگرام و بله پشتیبانی می‌کند. ورود با گوگل، فیسبوک، گیت‌هاب و مایکروسافت، بازیابی رمز عبور با پیامک، ورود دومرحله‌ای و کلید عبور هم قابل تنظیم‌اند. فرم ورود پیامکی را در پاپ‌آپ، صفحهٔ اختصاصی، المنتور یا گوتنبرگ قرار دهید و در صورت نیاز ورود را پیش از تسویه‌حساب ووکامرس الزامی کنید.
+
+برای کمک به افزایش فروش ووکامرس، از بازیابی سبد خرید رهاشده، پیامک یادآوری خرید ناتمام و کوپن بازیابی استفاده کنید تا بازگشت به خرید برای مشتری آسان‌تر شود. پیامک سفارش ووکامرس، تأیید پرداخت، وضعیت سفارش، کد رهگیری و اعلان لغو سفارش برای مدیر هم قابل تنظیم‌اند.
+
+باشگاه مشتریان ووکامرس را با پیامک تبریک تولد، کد تخفیف تولد، کمپین مشتریان ویژه، معرفی دوستان و پاداش معرفی راه‌اندازی کنید. بازاریابی پیامکی و ارسال انبوه، کمپین بازگشت مشتریان غیرفعال، یادآوری خرید مجدد و پیشنهاد محصول به حفظ و افزایش وفاداری مشتریان کمک می‌کنند. موجود شدن کالا را پیامک کنید، نظرسنجی پس از خرید بفرستید، گردونهٔ تخفیف و بازی‌های جایزه‌دار فعال کنید یا فاکتور قابل چاپ و گزارش فروش را در اختیار فروشگاه بگذارید.
 
 نسخهٔ ۲ از ۱۸۰ سرویس پیامکی مستقل، درگاه سفارشی، تلگرام، واتساپ و بله پشتیبانی می‌کند. پنل‌های ایرانی شامل کاوه‌نگار، ملی‌پیامک، آی‌پی‌پنل (IPPanel)، فراز پیامک، SMS.ir، پنل‌چی، مکث‌اس‌ام‌اس، قاصدک، مدیانا و پارس‌گرین هستند؛ Twilio، Vonage، MessageBird، Plivo و دیگر سرویس‌های جهانی نیز در همان افزونه قرار دارند. ورود با گوگل، فیسبوک، گیت‌هاب و مایکروسافت در کنار پیامک و ایمیل قابل تنظیم است. جست‌وجو و فیلتر، انتخاب سرویس را در یک فهرست جمع‌وجور ممکن می‌کند. تمام امکانات انار رایگان‌اند؛ حساب و هزینهٔ ارسال هر سرویس جداست. رابط فارسی راست‌چین و انگلیسی چپ‌چین همراه افزونه عرضه می‌شود.
 
