@@ -172,7 +172,8 @@ final class Worker {
 			if ( 0 === strpos( $job->event, 'status_' ) && substr( $job->event, 7 ) !== $order->get_status() ) {
 				$this->repository->finish( $job->id, 'cancelled', 'status_superseded' );
 				return; }
-			if ( 'failed_admin' === $job->event && 'failed' !== $order->get_status() ) {
+			$admin_statuses = array( 'failed_admin' => 'failed', 'cancelled_admin' => 'cancelled' );
+			if ( isset( $admin_statuses[ $job->event ] ) && $admin_statuses[ $job->event ] !== $order->get_status() ) {
 				$this->repository->finish( $job->id, 'cancelled', 'status_superseded' );
 				return; }
 			$variables = array_merge( $this->module->variables( $order ), OrderEvents::tracking( $order ) );

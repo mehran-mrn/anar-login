@@ -252,7 +252,14 @@ try {
 	$code = $match[1];
 	$wrong = '99999' === $code ? '88888' : '99999';
 	$assert( is_wp_error( $otp->verify( $email, $wrong, false ) ) && count( $created ) === $before, 'Wrong OTP cannot register' );
-	$assert( ! is_wp_error( $otp->verify( $email, $code, false ) ) && 1 === count( $created ) - $before, 'Verified email OTP registers exactly one safe user' );
+	$destination = home_url( '/my-account/?view=orders#details' );
+	$verified = $otp->verify( $email, $code, false, $destination );
+	$assert( ! is_wp_error( $verified ) && 1 === count( $created ) - $before, 'Verified email OTP registers exactly one safe user' );
+	$redirect = $verified['redirect'];
+	parse_str( wp_parse_url( $redirect, PHP_URL_QUERY ), $query );
+	$assert( wp_is_uuid( $query['anar_signed_in'] ?? '', 4 ) && remove_query_arg( 'anar_signed_in', $redirect ) === $destination, 'Sign-in requests a fresh destination while preserving its path, query and fragment' );
+	$admin_url = admin_url();
+	$assert( \Anar\Login\Frontend\PostLoginPage::url( $admin_url ) === $admin_url, 'Admin destinations keep their original URL' );
 	$before_cookies = $cookies;
 	$assert( is_wp_error( $otp->verify( $email, $code, false ) ) && $cookies === $before_cookies, 'Consumed OTP cannot be replayed' );
 	$expired_email = 'expired-' . wp_generate_password( 10, false ) . '@example.test';

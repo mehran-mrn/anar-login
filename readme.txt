@@ -4,7 +4,7 @@ Tags: otp, sms, social-login, woocommerce, abandoned-cart
 Requires at least: 6.2
 Tested up to: 7.2
 Requires PHP: 7.4
-Stable tag: 2.0.6
+Stable tag: 2.0.7
 License: GPLv2 or later
 License URI: https://www.gnu.org/licenses/gpl-2.0.html
 
@@ -214,6 +214,11 @@ Uninstall preserves data unless deletion was explicitly enabled beforehand. It d
 6. Digit-box code entry with a masked phone number. Demonstration data; no live SMS delivery is shown.
 
 == Changelog ==
+
+= 2.0.7 =
+* Choose custom recipients for each administrator order notification, with the shared administrator numbers as the default.
+* Add an optional administrator notification for cancelled orders.
+* Request a fresh storefront page after sign-in so the theme can display the signed-in account menu.
 
 = 2.0.6 =
 * Use {name} {last_name} to show the customer's billing first and last names in order messages.
@@ -499,6 +504,9 @@ Uninstall preserves data unless deletion was explicitly enabled beforehand. It d
 Full history: https://github.com/mehran-mrn/anar-login/blob/main/CHANGELOG.md
 
 == Upgrade Notice ==
+
+= 2.0.7 =
+Administrator order messages can use custom recipients. The optional administrator cancellation notice is off by default.
 
 = 2.0.6 =
 Use {last_name} to add the customer's billing surname. The {total} variable follows your WooCommerce price settings.

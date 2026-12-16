@@ -70,7 +70,7 @@ final class Admin {
 
 	private function input( $key, $label, $value, $type = 'text', $help = '' ) {
 		$id = 'anar-commerce-' . sanitize_key( str_replace( array( '[', ']' ), '-', $key ) );
-		$direction = 'admin_phones' === $key || false !== strpos( $key, '][params' ) || false !== strpos( $key, '][template' ) ? 'ltr' : 'auto';
+		$direction = 'admin_phones' === $key || 0 === strpos( $key, 'event_admin_phones][' ) || false !== strpos( $key, '][params' ) || false !== strpos( $key, '][template' ) ? 'ltr' : 'auto';
 		?>
 		<div class="anar-commerce-field"><label for="<?php echo esc_attr( $id ); ?>"><strong><?php echo esc_html( $label ); ?></strong></label><?php \Anar\Login\Admin\Help::button( $help ); ?><br>
 		<?php if ( 'textarea' === $type ) : ?>
@@ -129,14 +129,27 @@ final class Admin {
 	<a href="#anar-store-recovery"><?php esc_html_e( 'Cart recovery', 'anar-toolkit' ); ?></a><a href="#anar-store-discounts"><?php esc_html_e( 'Recovery discounts', 'anar-toolkit' ); ?></a><?php endif; ?></nav>
 				<div class="anar-commerce-card" id="anar-store-connection"><h2><?php esc_html_e( 'Order messages and connection', 'anar-toolkit' ); ?><?php \Anar\Login\Admin\Help::button( __( 'Payment messages are triggered by WooCommerce payment completion, not by viewing the thank-you page. Merely creating an order or choosing cash on delivery does not trigger them.', 'anar-toolkit' ) ); ?></h2>
 					<?php
-					foreach ( array( 'paid_customer' => $labels['paid_customer'], 'paid_admin' => $labels['paid_admin'], 'recovery' => __( 'Cart and unpaid-order reminders', 'anar-toolkit' ), 'new_admin' => $labels['new_admin'], 'failed_admin' => $labels['failed_admin'], 'shipment_customer' => $labels['shipment_customer'], 'status_processing' => $labels['status_processing'], 'status_completed' => $labels['status_completed'], 'status_on-hold' => $labels['status_on-hold'], 'status_cancelled' => $labels['status_cancelled'], 'status_refunded' => $labels['status_refunded'] ) as $key => $label ) :
+					foreach ( array( 'paid_customer' => $labels['paid_customer'], 'paid_admin' => $labels['paid_admin'], 'recovery' => __( 'Cart and unpaid-order reminders', 'anar-toolkit' ), 'new_admin' => $labels['new_admin'], 'failed_admin' => $labels['failed_admin'], 'cancelled_admin' => $labels['cancelled_admin'], 'shipment_customer' => $labels['shipment_customer'], 'status_processing' => $labels['status_processing'], 'status_completed' => $labels['status_completed'], 'status_on-hold' => $labels['status_on-hold'], 'status_cancelled' => $labels['status_cancelled'], 'status_refunded' => $labels['status_refunded'] ) as $key => $label ) :
 						if ( 'recovery' === $key ? ! $flags['recovery'] : ! $flags['orders'] ) {
 							continue; }
 						?>
-						<div class="anar-order-event" data-order-event="<?php echo esc_attr( $key ); ?>"><label><input type="hidden" name="<?php echo esc_attr( Settings::OPTION ); ?>[<?php echo esc_attr( $key ); ?>]" value="0"><input type="checkbox" name="<?php echo esc_attr( Settings::OPTION ); ?>[<?php echo esc_attr( $key ); ?>]" value="1" <?php checked( $value[ $key ] ); ?>> <?php echo esc_html( $label ); ?></label>
+						<div class="anar-order-event" data-order-event="<?php echo esc_attr( $key ); ?>">
+							<div>
+								<label><input type="hidden" name="<?php echo esc_attr( Settings::OPTION ); ?>[<?php echo esc_attr( $key ); ?>]" value="0"><input type="checkbox" name="<?php echo esc_attr( Settings::OPTION ); ?>[<?php echo esc_attr( $key ); ?>]" value="1" <?php checked( $value[ $key ] ); ?>> <?php echo esc_html( $label ); ?></label>
+							<?php
+							if ( in_array( $key, Settings::ADMIN_EVENTS, true ) ) :
+								$phones = $value['event_admin_phones'][ $key ] ?? '';
+								?>
+								<details class="anar-order-recipients">
+									<summary><?php echo esc_html( $phones ? __( 'Custom recipients set', 'anar-toolkit' ) : __( 'Custom recipients', 'anar-toolkit' ) ); ?></summary>
+									<?php $this->input( 'event_admin_phones][' . $key, __( 'Mobile numbers for this notification', 'anar-toolkit' ), $phones, 'text', __( 'Enter up to five numbers separated by commas or spaces. Leave blank to use the shared administrator numbers.', 'anar-toolkit' ) ); ?>
+								</details>
+							<?php endif; ?>
+							</div>
 							<?php
 							if ( 'recovery' !== $key ) {
-								\Anar\Login\Admin\MessageCenter::summary( $key, 'orders', true ); }
+								\Anar\Login\Admin\MessageCenter::summary( $key, 'orders', true );
+							}
 							?>
 						</div>
 					<?php endforeach; ?>

@@ -158,6 +158,9 @@ final class Plugin {
 		}
 		// phpcs:enable WordPress.Security.NonceVerification.Recommended
 		$settings = $flags['login'] || $flags['reset'] || $flags['two_factor'] || \Anar\Login\Infrastructure\Features::queue_needed() ? new Settings() : null;
+		if ( $flags['login'] || $flags['two_factor'] ) {
+			add_action( 'template_redirect', array( \Anar\Login\Frontend\PostLoginPage::class, 'prepare' ), 0 );
+		}
 		if ( $flags['login'] || $flags['reset'] || $flags['two_factor'] ) {
 			$codes = new OtpRepository();
 			$limiter = new RateLimiter( $settings );

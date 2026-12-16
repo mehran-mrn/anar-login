@@ -1,5 +1,11 @@
 # Changelog
 
+## 2.0.7 - 2026-12-16
+
+- Choose custom recipients for each administrator order notification, with the shared administrator numbers as the default.
+- Add an optional administrator notification for cancelled orders.
+- Request a fresh storefront page after sign-in so the theme can display the signed-in account menu.
+
 ## 2.0.6 - 2026-12-15
 
 - Add `{last_name}` for the customer's billing surname in WooCommerce notification templates. Use `{name} {last_name}` to show both names.

@@ -16,6 +16,9 @@ final class Settings {
 	private $source;
 
 	const OPTION = 'anar_toolkit_commerce';
+	const ADMIN_EVENTS = array( 'paid_admin', 'new_admin', 'failed_admin', 'cancelled_admin' );
+	private const PHONE_SEPARATOR = '/[\s,;،]+/u';
+
 
 	public function defaults() {
 		$recovery = __( "{site}: Your purchase recovery code is {code} (valid for {minutes} minutes).\nEnter it here: {recovery_page}\nStop reminders: {unsubscribe_url}", 'anar-toolkit' );
@@ -24,6 +27,7 @@ final class Settings {
 			'paid_admin'    => array( 'message' => __( '{site}: Order #{order_id} paid by {name}. Total: {total} {currency}.', 'anar-toolkit' ) ),
 			'new_admin' => array( 'message' => __( '{site}: New order #{order_id} from {name}. Total: {total} {currency}. Status: {status}.', 'anar-toolkit' ) ),
 			'failed_admin' => array( 'message' => __( '{site}: Payment failed for order #{order_id}. Total: {total} {currency}.', 'anar-toolkit' ) ),
+			'cancelled_admin' => array( 'message' => __( '{site}: Order #{order_id} has been cancelled.', 'anar-toolkit' ) ),
 			'shipment_customer' => array( 'message' => __( '{site}: Order #{order_id} shipped. Carrier: {carrier}. Tracking: {tracking_number}. {tracking_url}', 'anar-toolkit' ) ),
 			'status_processing' => array( 'message' => __( '{site}: Your order #{order_id} is being processed.', 'anar-toolkit' ) ),
 			'status_completed' => array( 'message' => __( '{site}: Your order #{order_id} is complete.', 'anar-toolkit' ) ),
@@ -55,6 +59,7 @@ final class Settings {
 			'tracking_meta_key' => '',
 			'new_admin' => 0,
 			'failed_admin' => 0,
+			'cancelled_admin' => 0,
 			'shipment_customer' => 0,
 			'status_processing' => 0,
 			'status_completed' => 0,
@@ -63,6 +68,7 @@ final class Settings {
 			'status_refunded' => 0,
 			'provider'      => '',
 			'admin_phones'  => '',
+			'event_admin_phones' => array(),
 			'start_hour'    => 9,
 			'end_hour'      => 21,
 			'daily_limit'   => 3,
@@ -99,6 +105,33 @@ final class Settings {
 		return ( new \Anar\Login\Infrastructure\Settings() )->get( 'sms_provider' );
 	}
 
+	public function admin_recipients( $event ) {
+		$overrides = (array) $this->get( 'event_admin_phones' );
+		$phones = $overrides[ $event ] ?? '';
+		$phones = $phones ?: $this->get( 'admin_phones' );
+		return is_string( $phones ) ? ( preg_split( self::PHONE_SEPARATOR, $phones, -1, PREG_SPLIT_NO_EMPTY ) ?: array() ) : array();
+	}
+
+	private function normalize_phones( $raw, $strict = false ) {
+		if ( ! is_string( $raw ) ) {
+			return $strict ? null : array();
+		}
+		$tokens = preg_split( self::PHONE_SEPARATOR, $raw, -1, PREG_SPLIT_NO_EMPTY );
+		if ( false === $tokens || ( $strict && ! $tokens && ! preg_match( '/^\s*$/u', $raw ) ) ) {
+			return $strict ? null : array();
+		}
+		$phones = array();
+		foreach ( $tokens as $phone ) {
+			$identity = Identity::normalize( $phone );
+			if ( ! is_wp_error( $identity ) && 'sms' === $identity['channel'] ) {
+				$phones[ $identity['identity'] ] = $identity['identity'];
+			} elseif ( $strict ) {
+				return null;
+			}
+		}
+		return $strict && count( $phones ) > 5 ? null : array_slice( array_values( $phones ), 0, 5 );
+	}
+
 	public function enabled() {
 		foreach ( array_merge( array( 'recovery' ), array_keys( $this->defaults()['events'] ) ) as $key ) {
 			if ( 'recovery' !== $key && ! \Anar\Login\Infrastructure\Features::enabled( 'orders' ) ) {
@@ -115,7 +148,7 @@ final class Settings {
 			$input = array_replace_recursive( $this->all(), $input ); }
 		$input  = is_array( $input ) ? $input : array();
 		$output = $this->defaults();
-		foreach ( array( 'paid_customer', 'paid_admin', 'recovery', 'new_admin', 'failed_admin', 'shipment_customer', 'status_processing', 'status_completed', 'status_on-hold', 'status_cancelled', 'status_refunded', 'coupon_enabled', 'coupon_individual', 'coupon_exclude_sale' ) as $key ) {
+		foreach ( array_merge( \Anar\Login\Infrastructure\Features::order_events(), array( 'recovery', 'coupon_enabled', 'coupon_individual', 'coupon_exclude_sale' ) ) as $key ) {
 			$output[ $key ] = empty( $input[ $key ] ) ? 0 : 1;
 		}
 		$output['provider'] = sanitize_key( $input['provider'] ?? '' );
@@ -130,14 +163,18 @@ final class Settings {
 		$output['coupon_stage'] = max( 1, min( 3, (int) ( $input['coupon_stage'] ?? 2 ) ) );
 		$output['coupon_hours'] = max( 1, min( 720, (int) ( $input['coupon_hours'] ?? 48 ) ) );
 		$output['tracking_meta_key'] = sanitize_key( $input['tracking_meta_key'] ?? '' );
-		$phones = array();
-		foreach ( preg_split( '/[\s,;]+/', (string) ( $input['admin_phones'] ?? '' ) ) as $phone ) {
-			$identity = Identity::normalize( $phone );
-			if ( ! is_wp_error( $identity ) && 'sms' === $identity['channel'] ) {
-				$phones[] = $identity['identity'];
+		$output['admin_phones'] = implode( "\n", $this->normalize_phones( $input['admin_phones'] ?? '' ) );
+		foreach ( self::ADMIN_EVENTS as $key ) {
+			$phones = $this->normalize_phones( $input['event_admin_phones'][ $key ] ?? '', true );
+			if ( null === $phones ) {
+				/* translators: %s: order notification label. */
+				add_settings_error( self::OPTION, 'anar_invalid_recipients', sprintf( __( '%s: Enter up to five valid mobile numbers, separated by commas or spaces.', 'anar-toolkit' ), Dashboard::labels()[ $key ] ) );
+				return $this->all();
+			}
+			if ( $phones ) {
+				$output['event_admin_phones'][ $key ] = implode( ' ', $phones );
 			}
 		}
-		$output['admin_phones'] = implode( "\n", array_slice( array_unique( $phones ), 0, 5 ) );
 		foreach ( array( 'start_hour' => array( 0, 23 ), 'end_hour' => array( 1, 24 ), 'daily_limit' => array( 1, 10 ), 'retention' => array( 7, 90 ), 'link_days' => array( 1, 30 ), 'code_minutes' => array( 5, 1440 ) ) as $key => $bounds ) {
 			$output[ $key ] = max( $bounds[0], min( $bounds[1], (int) ( $input[ $key ] ?? $output[ $key ] ) ) );
 		}

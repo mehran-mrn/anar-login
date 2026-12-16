@@ -1,5 +1,5 @@
 msgid ""
-msgstr "Project-Id-Version: Anar SMS Toolkit 2.0.6\nLanguage: fa_IR\nMIME-Version: 1.0\nContent-Type: text/plain; charset=UTF-8\nContent-Transfer-Encoding: 8bit\nPlural-Forms: nplurals=2; plural=(n > 1);\nX-Domain: anar-toolkit\n"
+msgstr "Project-Id-Version: Anar SMS Toolkit 2.0.7\nLanguage: fa_IR\nMIME-Version: 1.0\nContent-Type: text/plain; charset=UTF-8\nContent-Transfer-Encoding: 8bit\nPlural-Forms: nplurals=2; plural=(n > 1);\nX-Domain: anar-toolkit\n"
 
 msgid "%1$d of %2$d steps complete"
 msgstr "%1$d از %2$d مرحله کامل شده"
@@ -21,6 +21,9 @@ msgstr "%s (پیش‌فرض تنظیمات پیامک)"
 
 msgid "%s per SMS"
 msgstr "%s برای هر پیامک"
+
+msgid "%s: Enter up to five valid mobile numbers, separated by commas or spaces."
+msgstr "در «%s» حداکثر پنج شمارهٔ موبایل معتبر وارد کنید و آن‌ها را با ویرگول یا فاصله جدا کنید."
 
 msgid "09121234567 or name@example.com"
 msgstr "09121234567 یا name@example.com"
@@ -745,6 +748,9 @@ msgstr "لغو پیام‌های باقی‌مانده"
 msgid "Cancelled"
 msgstr "لغوشده"
 
+msgid "Cancelled order to administrators"
+msgstr "اعلان لغو سفارش به مدیران"
+
 msgid "Cannot access your code?"
 msgstr "به کد تأیید دسترسی ندارید؟"
 
@@ -1450,6 +1456,12 @@ msgstr "درگاه سفارشی"
 msgid "Custom image"
 msgstr "تصویر دلخواه"
 
+msgid "Custom recipients"
+msgstr "گیرندگان اختصاصی"
+
+msgid "Custom recipients set"
+msgstr "گیرندگان اختصاصی تنظیم شده‌اند"
+
 msgid "Customer"
 msgstr "مشتری"
 
@@ -1845,6 +1857,9 @@ msgstr "کد تأیید را وارد کنید"
 
 msgid "Enter the verification code sent to your linked contact."
 msgstr "کد تأیید ارسال‌شده به شماره یا ایمیل متصل به حساب را وارد کنید."
+
+msgid "Enter up to five numbers separated by commas or spaces. Leave blank to use the shared administrator numbers."
+msgstr "حداکثر پنج شماره را با ویرگول یا فاصله جدا کنید. اگر خالی بماند، از شماره‌های مشترک مدیران استفاده می‌شود."
 
 msgid "Enter your Google password only on Google’s own page."
 msgstr "رمز حساب گوگل خود را فقط در صفحه خود گوگل وارد کنید."
@@ -2766,6 +2781,9 @@ msgstr "شماره موبایل یا ایمیل"
 
 msgid "Mobile number with country code"
 msgstr "شماره موبایل با کد کشور"
+
+msgid "Mobile numbers for this notification"
+msgstr "شماره‌های موبایل این اعلان"
 
 msgid "Mobile or email"
 msgstr "موبایل یا ایمیل"
@@ -5781,6 +5799,9 @@ msgstr "{site}: سلام {name}. {message} {product_url} {coupon_code} {action_u
 
 msgid "{site}: New order #{order_id} from {name}. Total: {total} {currency}. Status: {status}."
 msgstr "{site}: سفارش جدید #{order_id} از {name}. مبلغ: {total} {currency}. وضعیت: {status}."
+
+msgid "{site}: Order #{order_id} has been cancelled."
+msgstr "{site}، سفارش شمارهٔ {order_id} لغو شد."
 
 msgid "{site}: Order #{order_id} paid by {name}. Total: {total} {currency}."
 msgstr "{site}: سفارش {order_id} توسط {name} پرداخت شد. مبلغ: {total} {currency}."

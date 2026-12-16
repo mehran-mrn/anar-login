@@ -305,7 +305,7 @@ final class UserService {
 		$url        = (string) apply_filters( 'login_redirect', $url, $requested, $user ); // phpcs:ignore WordPress.NamingConventions.PrefixAllGlobals.NonPrefixedHooknameFound -- Core hook, applied for compatibility.
 		$url        = (string) apply_filters( 'anar_login_redirect_url', $url, $user->ID );
 
-		return wp_validate_redirect( $url, home_url( '/' ) );
+		return \Anar\Login\Frontend\PostLoginPage::url( wp_validate_redirect( $url, home_url( '/' ) ) );
 	}
 
 	/**

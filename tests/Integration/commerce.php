@@ -7,6 +7,7 @@
  */
 
 use Anar\Login\Commerce\Module;
+use Anar\Login\Commerce\OrderEvents;
 use Anar\Login\Commerce\Privacy;
 use Anar\Login\Commerce\Repository;
 use Anar\Login\Commerce\Settings;
@@ -17,6 +18,8 @@ use Anar\Login\Messaging\NotificationSender;
 if ( ! defined( 'WP_CLI' ) || ! WP_CLI || 'local' !== wp_get_environment_type() || ! class_exists( 'WooCommerce' ) ) {
 	throw new RuntimeException( 'Use a disposable local WooCommerce installation.' );
 }
+
+require_once ABSPATH . 'wp-admin/includes/template.php';
 
 global $wpdb, $anar_checks;
 $anar_checks = array();
@@ -100,6 +103,7 @@ try {
 	update_option( Settings::OPTION, $config );
 	$module->register();
 	$login_data = $old_login;
+	$login_data['sms_provider'] = 'kavenegar';
 	foreach ( array( 'kavenegar', 'ippanel', 'panelchi', 'maxsms', 'farazsms', 'melipayamak', 'smsir' ) as $provider ) {
 		$login_data[ 'provider_' . $provider ] = array( 'api_key' => 'TEST-ONLY', 'username' => 'TEST-ONLY', 'password' => 'TEST-ONLY', 'from' => '1000' );
 	}
@@ -189,8 +193,10 @@ try {
 			anar_toolkit_assert( is_wp_error( $sender->send( $provider, '+989123456789', $event, $vars ) ), $provider . ' is unavailable in the public release' );
 			continue;
 		}
+		update_option( \Anar\Login\Infrastructure\Settings::OPTION_KEY, array_replace( $login_data, array( 'sms_provider' => $provider ) ) );
 		anar_toolkit_assert( true === $sender->send( $provider, '+989123456789', $event, $vars ), $provider . ' multi-variable request format and success response' );
 	}
+	update_option( \Anar\Login\Infrastructure\Settings::OPTION_KEY, $login_data );
 	$before = count( $requests );
 	anar_toolkit_assert( is_wp_error( $sender->send( 'kavenegar', '+989123456789', $event, $vars, true ) ), 'Recovery message without code and opt-out link is rejected before HTTP' );
 	anar_toolkit_assert( count( $requests ) === $before, 'Invalid recovery code templates produce no network request' );
@@ -248,6 +254,25 @@ try {
 	anar_toolkit_assert( $erased['items_removed'] && $tombstone && '' === $tombstone->phone && '' === $tombstone->email && $tombstone->suppressed, 'WordPress privacy erasure removes identity and retains only a suppression tombstone' );
 	anar_toolkit_assert( wc_get_order( $test_order->get_id() ) instanceof WC_Order, 'Privacy erasure preserves WooCommerce order records' );
 	anar_toolkit_assert( 0 === (int) $wpdb->get_var( $wpdb->prepare( 'SELECT COUNT(*) FROM %i WHERE contact_id = %d', $repo->table( 'carts' ), $contact ) ), 'Erasure removes contact cart snapshots' );
+
+	$order_settings = $config;
+	$order_settings['cancelled_admin'] = 1;
+	$order_settings['status_cancelled'] = 1;
+	$order_settings['event_admin_phones'] = array( 'cancelled_admin' => '09123333333, 09124444444' );
+	$order_settings = $settings->sanitize( $order_settings );
+	update_option( Settings::OPTION, $order_settings );
+	$invalid_settings = $order_settings;
+	$invalid_settings['event_admin_phones']['cancelled_admin'] = 'bad, 09123333333';
+	anar_toolkit_assert( $order_settings === $settings->sanitize( $invalid_settings ), 'Invalid custom recipients leave the previous order settings in place' );
+	$test_order->update_status( 'cancelled' );
+	$order_events = new OrderEvents( $settings, $repo );
+	$order_events->status( $test_order->get_id(), 'processing', 'cancelled' );
+	$order_events->status( $test_order->get_id(), 'processing', 'cancelled' );
+	$worker->run();
+	$admin_recipients = $wpdb->get_col( $wpdb->prepare( "SELECT recipient FROM %i WHERE object_id = %d AND event = 'cancelled_admin' AND status = 'accepted' ORDER BY recipient", $repo->table( 'messages' ), $test_order->get_id() ) );
+	anar_toolkit_assert( array( '+989123333333', '+989124444444' ) === $admin_recipients, 'Cancellation messages go once to each custom administrator only' );
+	$customer_recipient = $wpdb->get_var( $wpdb->prepare( "SELECT recipient FROM %i WHERE object_id = %d AND event = 'status_cancelled' AND status = 'accepted'", $repo->table( 'messages' ), $test_order->get_id() ) );
+	anar_toolkit_assert( '+989123456789' === $customer_recipient, 'Customer cancellation still goes to the order billing number' );
 
 	$repo->enqueue( 'paid_customer', 999999, '+989121234567', time() );
 	$worker->run();

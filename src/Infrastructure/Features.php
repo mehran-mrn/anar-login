@@ -64,7 +64,7 @@ final class Features {
 		return ! empty( self::all()[ $key ] ); }
 
 	public static function order_events() {
-		return array( 'paid_customer', 'paid_admin', 'new_admin', 'failed_admin', 'shipment_customer', 'status_processing', 'status_completed', 'status_on-hold', 'status_cancelled', 'status_refunded' );
+		return array( 'paid_customer', 'paid_admin', 'new_admin', 'failed_admin', 'cancelled_admin', 'shipment_customer', 'status_processing', 'status_completed', 'status_on-hold', 'status_cancelled', 'status_refunded' );
 	}
 
 	public static function marketing_keys() {

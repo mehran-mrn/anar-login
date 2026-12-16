@@ -35,7 +35,7 @@ final class OrderEvents {
 		if ( ! $order || ! $this->settings->get( $event ) || in_array( $order->get_status(), array( 'auto-draft', 'checkout-draft', 'trash' ), true ) ) {
 			return;
 		}
-		$phones = 'new_admin' === $event || 'failed_admin' === $event ? preg_split( '/\s+/', trim( $this->settings->get( 'admin_phones' ) ) ) : array( $order->get_billing_phone() );
+		$phones = in_array( $event, Settings::ADMIN_EVENTS, true ) ? $this->settings->admin_recipients( $event ) : array( $order->get_billing_phone() );
 		foreach ( $phones as $raw ) {
 			$phone = Identity::normalize( $raw );
 			if ( ! is_wp_error( $phone ) && 'sms' === $phone['channel'] ) {
@@ -56,6 +56,9 @@ final class OrderEvents {
 			$this->queue( 'status_' . $to, $order );
 			if ( 'failed' === $to ) {
 				$this->queue( 'failed_admin', $order );
+			}
+			if ( 'cancelled' === $to ) {
+				$this->queue( 'cancelled_admin', $order );
 			}
 		}
 		$this->shipment( $order );

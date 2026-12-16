@@ -29,6 +29,7 @@ final class Dashboard {
 			'paid_admin' => __( 'Paid order to administrators', 'anar-toolkit' ),
 			'new_admin' => __( 'New order to administrators', 'anar-toolkit' ),
 			'failed_admin' => __( 'Payment failure alert', 'anar-toolkit' ),
+			'cancelled_admin' => __( 'Cancelled order to administrators', 'anar-toolkit' ),
 			'shipment_customer' => __( 'Shipment tracking', 'anar-toolkit' ),
 			'status_processing' => __( 'Order processing', 'anar-toolkit' ),
 			'status_completed' => __( 'Order completed', 'anar-toolkit' ),

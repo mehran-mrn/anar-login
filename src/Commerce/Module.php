@@ -359,7 +359,7 @@ final class Module {
 			}
 		}
 		if ( $this->settings->get( 'paid_admin' ) ) {
-			foreach ( array_filter( explode( "\n", (string) $this->settings->get( 'admin_phones' ) ) ) as $phone ) {
+			foreach ( $this->settings->admin_recipients( 'paid_admin' ) as $phone ) {
 				$ok     = $this->repository->enqueue( 'paid_admin', $order_id, $phone, time() ) && $ok;
 				$queued = true;
 			}

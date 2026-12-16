@@ -38,6 +38,30 @@ final class CommerceTest extends TestCase {
 		$this->assertStringNotContainsString( 'example', $value['admin_phones'] );
 	}
 
+	public function test_order_recipient_overrides_replace_shared_numbers_only_for_their_event() {
+		$settings = new Settings();
+		$GLOBALS['anar_test_options'][ Settings::OPTION ] = array( 'admin_phones' => "+989121111111\n+989122222222" );
+		$this->assertSame( array( '+989121111111', '+989122222222' ), $settings->admin_recipients( 'paid_admin' ) );
+		$this->assertSame( 0, $settings->get( 'cancelled_admin' ) );
+
+		$input = array(
+			'_partial'           => 1,
+			'cancelled_admin'    => 1,
+			'event_admin_phones' => array(
+				'cancelled_admin'  => '۰۹۱۲۳۳۳۳۳۳۳، +989123333333, 09124444444',
+				'status_cancelled' => '09125555555',
+			),
+		);
+		$GLOBALS['anar_test_options'][ Settings::OPTION ] = $settings->sanitize( $input );
+		$this->assertTrue( \Anar\Login\Infrastructure\Features::enabled( 'orders' ) );
+		$this->assertSame( array( 'cancelled_admin' => '+989123333333 +989124444444' ), $settings->get( 'event_admin_phones' ) );
+		$this->assertSame( array( '+989123333333', '+989124444444' ), $settings->admin_recipients( 'cancelled_admin' ) );
+		$this->assertSame( array( '+989121111111', '+989122222222' ), $settings->admin_recipients( 'paid_admin' ) );
+
+		$GLOBALS['anar_test_options'][ Settings::OPTION ] = $settings->sanitize( array( '_partial' => 1, 'event_admin_phones' => array( 'cancelled_admin' => ' ' ) ) );
+		$this->assertSame( array( '+989121111111', '+989122222222' ), $settings->admin_recipients( 'cancelled_admin' ) );
+	}
+
 	public function test_schedule_is_ordered_bounded_and_can_disable_a_stage() {
 		$value = ( new Settings() )->sanitize( array( 'events' => array( 'recovery_1' => array( 'minutes' => '۶۰' ), 'recovery_2' => array( 'minutes' => 30 ), 'recovery_3' => array( 'minutes' => 0 ) ), 'daily_limit' => 100, 'retention' => 7, 'link_days' => 30, 'start_hour' => 23, 'end_hour' => 9 ) );
 		$this->assertSame( 60, $value['events']['recovery_1']['minutes'] );

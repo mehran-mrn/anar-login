@@ -29,7 +29,8 @@ final class MessageSettingsTest extends TestCase {
 
 	public function test_all_existing_purposes_have_one_catalog_entry() {
 		$items = MessageCatalog::all();
-		$this->assertCount( 35, $items );
+		$this->assertCount( 36, $items );
+		$this->assertSame( 'orders', $items['cancelled_admin']['group'] );
 		$this->assertArrayHasKey( 'recovery_request', $items );
 		$this->assertArrayHasKey( 'stock_verification', $items );
 		$this->assertArrayHasKey( 'mkt_birthday', $items );
