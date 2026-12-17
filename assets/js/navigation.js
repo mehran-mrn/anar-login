@@ -35,7 +35,7 @@
         const current = new URL(window.location.href);
         if (address.pathname === current.pathname && address.searchParams.get('page') === current.searchParams.get('page') && address.searchParams.get('section') === current.searchParams.get('section') && address.hash) return;
         if (address.searchParams.get('page') === 'anar-login-settings' && root.querySelector('.anar-connection-form')) {
-            const section = address.searchParams.get('section') || 'general';
+            const section = address.searchParams.get('section') || (root.querySelector('[data-tab="setup"]') ? 'setup' : 'general');
             const button = root.querySelector('[data-tab="' + CSS.escape(section) + '"]');
             if (button) { event.preventDefault(); button.click(); return; }
         }

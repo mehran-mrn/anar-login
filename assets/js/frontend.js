@@ -307,15 +307,20 @@
 				const input = document.createElement('input');
 				input.type = 'text';
 				input.name = name;
-				input.required = true;
+				input.required = result.profile.fields?.[name] !== 'optional';
+				if (input.required) wrap.append(' *');
 				input.maxLength = 60;
 				input.autocomplete = autocomplete;
 				wrap.appendChild(input);
 				fields.appendChild(wrap);
 				return input;
 			};
-			const first = field('first_name', text.first, 'given-name');
-			field('last_name', text.last, 'family-name');
+			const autocomplete = { first_name: 'given-name', last_name: 'family-name', city: 'address-level2', company: 'organization' };
+			const labels = result.profile.labels || { first_name: text.first, last_name: text.last };
+			for (const name of Object.keys(result.profile.fields || labels)) {
+				field(name, labels[name], autocomplete[name]);
+			}
+			const first = fields.querySelector('input');
 			const save = document.createElement('button');
 			save.type = 'submit';
 			save.className = 'anar-btn anar-btn--primary';
@@ -341,7 +346,7 @@
 				loading(save, true);
 				message('');
 				try {
-					await request('profile/complete', { token: result.profile.token, first_name: form.elements.first_name.value.trim(), last_name: form.elements.last_name.value.trim() });
+					await request('profile/complete', { token: result.profile.token, ...Object.fromEntries(new FormData(form)) });
 					go();
 				} catch (error) {
 					loading(save, false);

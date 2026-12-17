@@ -1,5 +1,12 @@
 # Changelog
 
+## 2.0.8 - 2026-12-17
+
+* Set up SMS or email registration and a login popup from Quick start.
+* Select required and optional profile fields for new OTP accounts.
+* Preview six form designs, colors, borders and logos on desktop and mobile before saving.
+* Simplify navigation, update the plugin title and add optional feedback before deactivation or removal.
+
 ## 2.0.7 - 2026-12-16
 
 - Choose custom recipients for each administrator order notification, with the shared administrator numbers as the default.

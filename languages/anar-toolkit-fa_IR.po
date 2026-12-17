@@ -1,5 +1,5 @@
 msgid ""
-msgstr "Project-Id-Version: Anar SMS Toolkit 2.0.7\nLanguage: fa_IR\nMIME-Version: 1.0\nContent-Type: text/plain; charset=UTF-8\nContent-Transfer-Encoding: 8bit\nPlural-Forms: nplurals=2; plural=(n > 1);\nX-Domain: anar-toolkit\n"
+msgstr "Project-Id-Version: Anar SMS Toolkit 2.0.8\nLanguage: fa_IR\nMIME-Version: 1.0\nContent-Type: text/plain; charset=UTF-8\nContent-Transfer-Encoding: 8bit\nPlural-Forms: nplurals=2; plural=(n > 1);\nX-Domain: anar-toolkit\n"
 
 msgid "%1$d of %2$d steps complete"
 msgstr "%1$d از %2$d مرحله کامل شده"
@@ -250,11 +250,17 @@ msgstr "قابلیت‌های فعال ابتدا نمایش داده می‌ش�
 msgid "Adaptive (recommended)"
 msgstr "هوشمند (پیشنهادی)"
 
+msgid "Add SMS registration"
+msgstr "افزودن ثبت‌نام پیامکی"
+
 msgid "Add [anar_recover_cart] to a custom page. SMS includes its URL and a separate recovery code. The URL itself contains no code or account-access token."
 msgstr "در صفحه دلخواه، [anar_recover_cart] را قرار دهید. پیامک شامل آدرس صفحه و کد بازیابی جداگانه خواهد بود. آدرس صفحه، کد یا توکن ورود به حساب ندارد."
 
 msgid "Add a passkey"
 msgstr "افزودن کلید عبور"
+
+msgid "Add email registration"
+msgstr "افزودن ثبت‌نام ایمیلی"
 
 msgid "Add one value for each variable in the template, in the same order as in your SMS panel."
 msgstr "به ازای هر متغیر الگو یک مقدار اضافه کنید. ترتیب مقادیر باید با ترتیب متغیرها در الگوی پنل پیامک یکسان باشد."
@@ -279,6 +285,9 @@ msgstr "افزودن متغیر"
 
 msgid "Add your own registration fields"
 msgstr "افزودن فیلدهای دلخواه به ثبت‌نام"
+
+msgid "Additional comments"
+msgstr "توضیحات بیشتر"
 
 msgid "Additional tracking-number meta key"
 msgstr "کلید متای اضافی کد رهگیری"
@@ -376,6 +385,9 @@ msgstr "این سقف برای مجموع درصد کدهای صادرشده ا�
 msgid "An updated balance is needed."
 msgstr "نیاز به بررسی تازه"
 
+msgid "Anar"
+msgstr "انار"
+
 msgid "Anar SMS Toolkit"
 msgstr "جعبه ابزار پیامکی انار"
 
@@ -453,6 +465,9 @@ msgstr "پشتیبانی انار"
 
 msgid "Anar user discount"
 msgstr "تخفیف کاربران انار"
+
+msgid "Anar – OTP Login, Registration & WooCommerce SMS"
+msgstr "انار | ورود و ثبت‌نام پیامکی، گوگل و پیامک ووکامرس"
 
 msgid "Anar: SMS credit is running low."
 msgstr "انار: اعتبار پیامکی رو به پایان است."
@@ -868,6 +883,9 @@ msgstr "موجودی این حساب به‌صورت دوره‌ای بررسی 
 msgid "Check this account to see its balance and unit."
 msgstr "برای مشاهدهٔ موجودی و واحد آن، حساب را بررسی کنید."
 
+msgid "Check this field (maximum 60 characters): %s"
+msgstr "این فیلد را بررسی کنید (حداکثر ۶۰ نویسه): %s"
+
 msgid "Checking accounts…"
 msgstr "در حال بررسی حساب‌ها…"
 
@@ -961,6 +979,9 @@ msgstr "حداقل یک روش ورود را انتخاب کنید. ورود ف�
 msgid "Choose at least one sign-in method: SMS, Email, Bale or configured Google."
 msgstr "حداقل یک روش ورود را انتخاب کنید: پیامک، ایمیل، بله یا گوگل با تنظیمات کامل."
 
+msgid "Choose fields"
+msgstr "انتخاب فیلدها"
+
 msgid "Choose how customers receive their sign-in code."
 msgstr "روش‌های دریافت کد ورود را انتخاب کنید."
 
@@ -1008,6 +1029,9 @@ msgstr "اگر خط آخر الگوی پیامک دقیقاً به شکل زیر
 
 msgid "Citrus"
 msgstr "مرکبات"
+
+msgid "City"
+msgstr "شهر"
 
 msgid "Claim my milestone gift"
 msgstr "دریافت جایزهٔ خرید"
@@ -1066,6 +1090,9 @@ msgstr "نام متغیر کد"
 msgid "Code variable name in the pattern"
 msgstr "نام متغیر کد در پترن"
 
+msgid "Codes did not arrive"
+msgstr "کد تأیید نرسید"
+
 msgid "Colors, borders and custom CSS"
 msgstr "رنگ‌ها، حاشیه‌ها و CSS اختصاصی"
 
@@ -1077,6 +1104,9 @@ msgstr "سرویس پیامک فروشگاه"
 
 msgid "Commerce toolkit"
 msgstr "ابزارهای فروشگاه"
+
+msgid "Company"
+msgstr "شرکت"
 
 msgid "Compatible MRN Forms required"
 msgstr "نیاز به نسخهٔ سازگار MRN Forms"
@@ -1122,6 +1152,9 @@ msgstr "ابتدا اطلاعات اتصال درگاه را کامل کنید."
 
 msgid "Complete the selected provider credentials, then save. Your active provider has not changed."
 msgstr "اطلاعات اتصال سرویس انتخاب‌شده را کامل کنید و دوباره ذخیره کنید. سرویس‌دهندهٔ فعال شما تغییر نکرده است."
+
+msgid "Complete your profile"
+msgstr "تکمیل مشخصات"
 
 msgid "Completed"
 msgstr "تکمیل‌شده"
@@ -1213,6 +1246,9 @@ msgstr "شماره‌های دارای تداخل یا اطلاعات تغییر
 msgid "Connect Bale"
 msgstr "اتصال بله"
 
+msgid "Connect SMS"
+msgstr "اتصال پنل پیامک"
+
 msgid "Connect an SMS provider"
 msgstr "اتصال سرویس پیامک"
 
@@ -1291,6 +1327,9 @@ msgstr "ادامه"
 msgid "Continue a purchase with your recovery code"
 msgstr "ادامه خرید با کد بازیابی"
 
+msgid "Continue deactivation"
+msgstr "ادامه غیرفعال‌سازی"
+
 msgid "Continue editing"
 msgstr "ادامهٔ ویرایش"
 
@@ -1321,6 +1360,9 @@ msgstr "کپی شد ✓"
 msgid "Copy"
 msgstr "کپی"
 
+msgid "Copy and open support page"
+msgstr "کپی متن و باز کردن پشتیبانی"
+
 msgid "Copy code"
 msgstr "کپی کد"
 
@@ -1329,6 +1371,9 @@ msgstr "کپی کد تخفیف"
 
 msgid "Copy failed"
 msgstr "ناموفق"
+
+msgid "Copy feedback"
+msgstr "کپی بازخورد"
 
 msgid "Copy support report"
 msgstr "کپی گزارش پشتیبانی"
@@ -1563,6 +1608,9 @@ msgstr "سرویس ارسال"
 
 msgid "Describe what you were trying to do, what happened, and the Anar version you use. Replies appear under your question so other users can benefit from the solution too."
 msgstr "توضیح دهید قصد انجام چه کاری را داشتید، چه اتفاقی افتاد و از کدام نسخه انار استفاده می‌کنید. پاسخ‌ها زیر سؤال شما قرار می‌گیرند تا کاربران دیگر هم بتوانند از راه‌حل استفاده کنند."
+
+msgid "Design and placement"
+msgstr "طراحی و محل نمایش"
 
 msgid "Designed by Mehran Marandi"
 msgstr "طراحی و توسعه توسط مهران مرندی"
@@ -2254,6 +2302,9 @@ msgstr "سلام %s 👋"
 msgid "Help"
 msgstr "راهنما"
 
+msgid "Hidden"
+msgstr "مخفی"
+
 msgid "Honest customer feedback"
 msgstr "بازخورد مشتریان"
 
@@ -2289,6 +2340,9 @@ msgstr "خرید شما چطور بود؟"
 
 msgid "How was your purchase? Share your honest feedback."
 msgstr "خریدتان چطور بود؟ بازخورد خود را با ما به اشتراک بگذارید."
+
+msgid "I chose another plugin"
+msgstr "افزونه دیگری انتخاب کردم"
 
 msgid "I verified the requester and confirm erasure of the displayed records."
 msgstr "هویت درخواست‌کننده را بررسی کرده‌ام و حذف سوابق نمایش‌داده‌شده را تأیید می‌کنم."
@@ -2440,6 +2494,9 @@ msgstr "شمسی (جلالی)"
 msgid "Jalali birthdays use the PHP Intl extension. When Intl is unavailable, the birthday form offers the Gregorian calendar."
 msgstr "تولد شمسی به افزونهٔ PHP Intl نیاز دارد. اگر Intl موجود نباشد، فرم تولد تقویم میلادی را ارائه می‌کند."
 
+msgid "Just testing"
+msgstr "فقط برای آزمایش نصب کردم"
+
 msgid "Kavenegar"
 msgstr "کاوه‌نگار"
 
@@ -2538,6 +2595,9 @@ msgstr "محدودیت‌های ارسال و شرایط انتخاب مشتری
 
 msgid "Linked number: %s"
 msgstr "شمارهٔ متصل: %s"
+
+msgid "Live preview"
+msgstr "پیش‌نمایش زنده"
 
 msgid "Loading message…"
 msgstr "در حال دریافت پیام…"
@@ -2760,6 +2820,9 @@ msgstr "حداقل مبلغ سفارش مشتری معرفی‌شده"
 
 msgid "Minutes after the last cart change (0 = disabled)"
 msgstr "دقیقه پس از آخرین تغییر سبد (صفر = غیرفعال)"
+
+msgid "Missing feature"
+msgstr "امکان مورد نیازم را پیدا نکردم"
 
 msgid "Mobile"
 msgstr "موبایل"
@@ -3070,6 +3133,9 @@ msgstr "فقط مدیر واردشده به سایت می‌تواند ورود 
 msgid "Only confirmed failures can be retried here, up to three attempts. Uncertain results may already have been accepted; investigate them in the provider panel. Failed messages are not retried automatically."
 msgstr "فقط خطاهای قطعی را می‌توان تا سه تلاش دوباره ارسال کرد. نتیجه نامشخص ممکن است قبلاً پذیرفته شده باشد؛ آن را در پنل بررسی کنید. پیامک‌های ناموفق خودکار تکرار نمی‌شوند."
 
+msgid "Only new accounts see this step after code verification. MRN Forms uses its own fields."
+msgstr "این مرحله فقط برای کاربران جدید پس از تأیید کد نمایش داده می‌شود. فرم‌ساز MRN از فیلدهای خودش استفاده می‌کند."
+
 msgid "Only shoppers who save an explicit reminder preference are tracked. Add [anar_cart_reminders] and [anar_recover_cart] beside Cart or Checkout blocks. Classic pages show the forms automatically. Recovery uses a phone-bound six-digit code; OTP login never subscribes a shopper."
 msgstr "فقط سبد مشتریانی ذخیره می‌شود که رضایت یادآوری را ثبت کنند. کنار بلوک‌های سبد یا تسویه‌حساب، [anar_cart_reminders] و [anar_recover_cart] را قرار دهید. صفحات کلاسیک فرم‌ها را خودکار نشان می‌دهند. بازیابی با کد شش‌رقمی متصل به شماره انجام می‌شود؛ ورود پیامکی به معنای عضویت در یادآوری نیست."
 
@@ -3148,6 +3214,9 @@ msgstr "پاپ‌آپ ورود را باز می‌کند؛ کاربران وار
 msgid "Opens the sign-in popup, or the account page when signed in."
 msgstr "پنجرهٔ ورود را باز می‌کند؛ اگر کاربر وارد شده باشد، به صفحهٔ حساب می‌رود."
 
+msgid "Optional"
+msgstr "اختیاری"
+
 msgid "Optional Gregorian dates in the WordPress timezone. The end date is inclusive. Leave both empty for an ongoing promotion."
 msgstr "تاریخ‌ها اختیاری و بر اساس تقویم میلادی و منطقهٔ زمانی وردپرس هستند. روز پایان نیز شامل برنامه می‌شود. برای برگزاری بدون محدودیت زمانی، هر دو کادر را خالی بگذارید."
 
@@ -3162,6 +3231,9 @@ msgstr "اندازه‌گیری اختیاری در همین سایت"
 
 msgid "Optional six-digit color such as #86405B. Leave empty to use the selected palette. All games use your site font."
 msgstr "در صورت نیاز، کد رنگ شش‌رقمی مانند #86405B را وارد کنید. کادر خالی یعنی استفاده از رنگ پوسته. قلم همهٔ بازی‌ها از سایت شما گرفته می‌شود."
+
+msgid "Optional. Nothing is sent automatically. Paste your feedback on the public support page to share it. Avoid private information."
+msgstr "پاسخ اختیاری است و خودکار ارسال نمی‌شود. برای ثبت بازخورد، متن را در صفحه عمومی پشتیبانی جای‌گذاری کنید. اطلاعات خصوصی ننویسید."
 
 msgid "Optional. One per line as Name: value."
 msgstr "اختیاری. هر هدر در یک خط به شکل Name: value."
@@ -3210,6 +3282,9 @@ msgstr "سفارش‌ها"
 
 msgid "Orders and abandoned carts"
 msgstr "سفارش‌ها و سبدهای رهاشده"
+
+msgid "Other"
+msgstr "سایر موارد"
 
 msgid "Other SMS accounts"
 msgstr "سایر حساب‌های پیامکی"
@@ -3781,6 +3856,9 @@ msgstr "ثبت‌نام و حساب‌ها"
 msgid "Registration could not be confirmed. Check with Meli Payamak before submitting again."
 msgstr "وضعیت ثبت‌نام تأیید نشد. پیش از ثبت دوباره، وضعیت درخواست را با ملی‌پیامک بررسی کنید."
 
+msgid "Registration fields"
+msgstr "فیلدهای ثبت‌نام"
+
 msgid "Registration for new users is disabled."
 msgstr "ثبت‌نام کاربران جدید غیرفعال است."
 
@@ -3845,7 +3923,7 @@ msgid "Require sign-in before checkout"
 msgstr "ورود اجباری پیش از تسویه‌حساب"
 
 msgid "Required"
-msgstr "ضروری"
+msgstr "الزامی"
 
 msgid "Required variables"
 msgstr "متغیرهای ضروری"
@@ -4041,6 +4119,9 @@ msgstr "ذخیرهٔ تنظیمات کمپین"
 
 msgid "Save changes"
 msgstr "ذخیره تغییرات"
+
+msgid "Save changes before moving on."
+msgstr "پیش از ادامه، تغییرات را ذخیره کنید."
 
 msgid "Save code settings"
 msgstr "ذخیرهٔ تنظیمات کد"
@@ -4336,6 +4417,9 @@ msgstr "پیش از اجباری‌کردن ورود دومرحله‌ای، ا�
 msgid "Set up authenticator"
 msgstr "راه‌اندازی برنامهٔ رمزساز"
 
+msgid "Set up login and registration"
+msgstr "راه‌اندازی ورود و ثبت‌نام"
+
 msgid "Set up my recovery access"
 msgstr "آماده‌سازی بازیابی حساب من"
 
@@ -4353,6 +4437,12 @@ msgstr "تنظیمات ذخیره نشد. تغییرات شما در فرم با
 
 msgid "Setup steps"
 msgstr "مراحل راه‌اندازی"
+
+msgid "Setup was difficult"
+msgstr "راه‌اندازی دشوار بود"
+
+msgid "Share feedback before uninstalling"
+msgstr "بازخورد پیش از حذف افزونه"
 
 msgid "Share your link. An eligible first purchase can earn a personal coupon after completion and the store refund waiting period. Self-referrals and refunded orders do not qualify."
 msgstr "پیوندتان را به اشتراک بگذارید. اولین خرید واجد شرایط می‌تواند پس از تکمیل و پایان مهلت بازگشت وجه، برای شما کوپن اختصاصی داشته باشد. معرفی خود و سفارش مستردشده مشمول نیستند."
@@ -4594,6 +4684,9 @@ msgstr "زمان هر مرحله بر حسب دقیقه پس از آخرین ت�
 msgid "Start / resume history import"
 msgstr "شروع / ادامهٔ درون‌ریزی تاریخچه"
 
+msgid "Start a draft with registration and a login popup. Existing sign-in methods stay enabled. Review and save to publish."
+msgstr "با یک انتخاب، ثبت‌نام و پنجره ورود را آماده کنید. روش‌های قبلی فعال می‌مانند. پس از بررسی، تغییرات را ذخیره کنید."
+
 msgid "Start button text"
 msgstr "متن دکمهٔ شروع"
 
@@ -4744,6 +4837,9 @@ msgstr "پنل، ارسال آزمایشی را پذیرفت. دریافت پی�
 msgid "Test and troubleshoot"
 msgstr "تست و عیب‌یابی"
 
+msgid "Test delivery"
+msgstr "آزمایش ارسال"
+
 msgid "Test sign-in"
 msgstr "آزمون ورود"
 
@@ -4866,6 +4962,9 @@ msgstr "درگاه سفارشی از متن پیام استفاده می‌کن�
 
 msgid "The dedicated page opens in the same tab and returns visitors to their previous page after sign-in. No WordPress page is required."
 msgstr "صفحهٔ اختصاصی در همان تب باز می‌شود و کاربر پس از ورود به صفحهٔ قبلی برمی‌گردد. نیازی به ساخت برگه در وردپرس نیست."
+
+msgid "The design did not fit my site"
+msgstr "طراحی فرم مناسب سایتم نبود"
 
 msgid "The email could not be sent. Please check the site email settings."
 msgstr "ارسال ایمیل ناموفق بود. تنظیمات ایمیل سایت را بررسی کنید."
@@ -5037,6 +5136,9 @@ msgstr "بخش‌های گردونه، نتیجه‌های ممکن را نشا�
 
 msgid "Theme login"
 msgstr "ورود قالب"
+
+msgid "Theme or plugin conflict"
+msgstr "تداخل با قالب یا افزونه"
 
 msgid "These are WordPress hooks for developers, not shortcodes or settings. Use add_filter() to change a value and return the result, or add_action() to run custom code when an event occurs. Put this code in a custom plugin or child theme; do not edit Anar files."
 msgstr "این‌ها هوک‌های وردپرس برای توسعه‌دهنده هستند؛ شورت‌کد یا تنظیم قابل‌فعال‌سازی نیستند. با add_filter() یک مقدار را تغییر دهید و نتیجه را برگردانید، یا با add_action() هنگام رخ‌دادن یک رویداد کد سفارشی اجرا کنید. کد را در افزونهٔ سفارشی یا قالب فرزند بنویسید و فایل‌های انار را ویرایش نکنید."
@@ -5532,6 +5634,9 @@ msgstr "کاربردهای این سرویس‌دهنده"
 
 msgid "Who can create an account, what new customers are asked and where they go after signing in."
 msgstr "چه کسی می‌تواند حساب بسازد، از مشتری جدید چه پرسیده شود و پس از ورود به کجا برود."
+
+msgid "Why are you deactivating or removing Anar?"
+msgstr "چرا انار را غیرفعال یا حذف می‌کنید؟"
 
 msgid "Winning chance and single-reward fallback"
 msgstr "احتمال برد و جایزهٔ ثابت"

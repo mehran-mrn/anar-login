@@ -206,7 +206,7 @@ final class OtpService {
 			'redirect' => $this->users->redirect_url( $user, (string) $redirect_to ),
 			'user'     => $this->users->profile( $user ),
 		);
-		$profile = $this->users->created() ? \Anar\Login\Api\ProfileController::completion( $user, (string) $this->settings->get( 'profile_step', 'off' ) ) : null;
+		$profile = $this->users->created() ? \Anar\Login\Api\ProfileController::completion( $user, (string) $this->settings->get( 'profile_step', 'off' ), $this->settings->get( 'profile_fields', array() ) ) : null;
 		if ( $profile ) {
 			$result['profile'] = $profile;
 		}

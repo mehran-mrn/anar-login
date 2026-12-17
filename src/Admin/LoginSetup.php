@@ -13,6 +13,31 @@ use Anar\Login\Infrastructure\Settings;
 defined( 'ABSPATH' ) || exit;
 
 final class LoginSetup {
+	public static function design( $draft ) {
+		$draft = array_filter( $draft, 'is_string' );
+		$result = array();
+		foreach ( array( 'brand_color', 'form_background', 'form_text_color', 'form_border_color' ) as $key ) {
+			if ( isset( $draft[ $key ] ) && sanitize_hex_color( $draft[ $key ] ) ) {
+				$result[ $key ] = $draft[ $key ];
+			}
+		}
+		foreach ( array( 'form_radius', 'form_input_radius', 'form_border_width' ) as $key ) {
+			if ( isset( $draft[ $key ] ) ) {
+				$result[ $key ] = max( 0, min( 'form_border_width' === $key ? 5 : 48, (int) $draft[ $key ] ) );
+			}
+		}
+		if ( in_array( $draft['form_preset'] ?? '', Settings::FORM_PRESETS, true ) ) {
+			$result['form_preset'] = $draft['form_preset'];
+		}
+		if ( in_array( $draft['form_logo'] ?? '', array( 'site', 'icon', 'none', 'custom' ), true ) ) {
+			$result['form_logo'] = $draft['form_logo'];
+			if ( 'custom' === $draft['form_logo'] && isset( $draft['form_logo_url'] ) ) {
+				$result['form_logo_url'] = esc_url_raw( $draft['form_logo_url'], array( 'https', 'http' ) );
+			}
+		}
+		return $result;
+	}
+
 	/**
 	 * Saved-state checklist: each step says whether it is done and links to the one place that finishes it.
 	 *
@@ -122,6 +147,30 @@ final class LoginSetup {
 		$done = count( array_filter( array_column( $required, 'done' ) ) );
 		?>
 		<div data-login-setup>
+			<div class="anar-start">
+				<h2><?php esc_html_e( 'Set up login and registration', 'anar-toolkit' ); ?></h2>
+				<?php if ( empty( $value['mrn_registration_form'] ) ) : ?>
+					<p><?php esc_html_e( 'Start a draft with registration and a login popup. Existing sign-in methods stay enabled. Review and save to publish.', 'anar-toolkit' ); ?></p>
+					<div class="anar-quick-actions">
+						<button class="button button-primary" type="button" data-quick="sms" data-setup-target="general"><?php esc_html_e( 'Add SMS registration', 'anar-toolkit' ); ?></button>
+						<button class="button" type="button" data-quick="email" data-setup-target="general"><?php esc_html_e( 'Add email registration', 'anar-toolkit' ); ?></button>
+					</div>
+				<?php endif; ?>
+				<div class="anar-path">
+					<?php
+					foreach ( array(
+						array( 'general', __( 'Sign-in methods', 'anar-toolkit' ), 'sms', __( 'Connect SMS', 'anar-toolkit' ) ),
+						array( 'accounts', __( 'Registration fields', 'anar-toolkit' ), 'display', __( 'Design and placement', 'anar-toolkit' ) ),
+						array( 'test', __( 'Test delivery', 'anar-toolkit' ), 'preview', __( 'Preview saved form', 'anar-toolkit' ) ),
+					) as $index => $item ) :
+						?>
+						<div><b><?php echo (int) $index + 1; ?></b>
+							<button type="button" data-setup-target="<?php echo esc_attr( $item[0] ); ?>"><?php echo esc_html( $item[1] ); ?></button>
+							<button type="button" <?php echo 'preview' === $item[2] ? 'data-login-preview' : 'data-setup-target="' . esc_attr( $item[2] ) . '"'; ?>><?php echo esc_html( $item[3] ); ?></button>
+						</div>
+					<?php endforeach; ?>
+				</div>
+			</div>
 			<header class="anar-section-head"><span class="dashicons dashicons-flag" aria-hidden="true"></span><div><h2><?php esc_html_e( 'Quick start', 'anar-toolkit' ); ?></h2><p><?php esc_html_e( 'Your saved sign-in setup at a glance. Each step opens the place that completes it.', 'anar-toolkit' ); ?></p></div></header>
 			<div class="anar-setup-progress" role="status">
 				<?php /* translators: 1: Completed steps, 2: Total steps. */ ?>
@@ -175,6 +224,16 @@ final class LoginSetup {
 		nocache_headers();
 		header( "Content-Security-Policy: script-src 'none'; form-action 'none'; base-uri 'none'; frame-ancestors 'self'" );
 		header( 'Referrer-Policy: no-referrer' );
+		// Apply only visual controls to this isolated preview request.
+		$draft = isset( $_GET['design'] ) && is_array( $_GET['design'] ) ? map_deep( wp_unslash( $_GET['design'] ), 'sanitize_text_field' ) : array();
+		$overrides = self::design( $draft );
+		if ( $overrides ) {
+			$merge = static function ( $value ) use ( $overrides ) {
+				return array_replace( (array) $value, $overrides );
+			};
+			add_filter( 'option_' . Settings::OPTION_KEY, $merge );
+			add_filter( 'default_option_' . Settings::OPTION_KEY, $merge );
+		}
 		$settings = new Settings();
 		$html = ( new Shortcodes( $settings ) )->render_login( array( 'password_link' => $settings->get( 'popup_password_link', 0 ) ), true );
 		wp_enqueue_style( 'anar-login-preview', ANAR_LOGIN_URL . 'assets/css/frontend.css', array(), ANAR_LOGIN_VERSION );

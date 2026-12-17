@@ -62,7 +62,7 @@ with tempfile.TemporaryDirectory(prefix='anar-release-qa-') as folder:
             verify(not any(b'X-Affiliate-Api-Token' in bundle.read(name) for name in names), 'Private affiliate authentication stays outside the distributed payload')
             header = bundle.read('anar-toolkit/anar-login.php').decode('utf-8')
             verify('Text Domain:       anar-toolkit' in header, 'Gettext domain matches release folder')
-            title = 'Anar SMS Toolkit – SMS Login, Recovery & Marketing for WooCommerce'
+            title = 'Anar – OTP Login, Registration & WooCommerce SMS'
             verify(f'Plugin Name:       {title}\n' in header, 'The package uses the full plugin name')
             sender = bundle.read('anar-toolkit/src/Messaging/NotificationSender.php').decode('utf-8')
             verify('send_template' in sender and 'send_text' in sender and 'https://' not in sender, 'Commerce messages use the provider transports; no endpoint is duplicated')

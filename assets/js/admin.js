@@ -134,6 +134,7 @@
 					frame.on('select', () => {
 						const image = frame.state().get('selection').first().toJSON();
 						logoCustom.querySelector('input').value = (image.sizes && image.sizes.medium ? image.sizes.medium.url : image.url) || '';
+						logoCustom.querySelector('input').dispatchEvent(new Event('input', { bubbles: true }));
 					});
 				}
 				frame.open();

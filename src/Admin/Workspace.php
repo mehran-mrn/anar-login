@@ -14,7 +14,7 @@ defined( 'ABSPATH' ) || exit;
 final class Workspace {
 	public static function header( $title, $preview = false ) {
 		?>
-		<header class="anar-admin__header"><div class="anar-admin__title"><img src="<?php echo esc_url( ANAR_LOGIN_URL . 'assets/images/anar-logo.png?ver=' . ANAR_LOGIN_VERSION ); ?>" alt=""><div><div><h1><?php esc_html_e( 'Anar SMS Toolkit', 'anar-toolkit' ); ?></h1><span>v<?php echo esc_html( ANAR_LOGIN_VERSION ); ?></span></div><p><?php echo esc_html( $title ); ?></p></div></div><div class="anar-admin__header-actions"><div class="anar-admin__health"><span aria-hidden="true"></span><?php esc_html_e( 'Core is active', 'anar-toolkit' ); ?></div>
+		<header class="anar-admin__header"><div class="anar-admin__title"><img src="<?php echo esc_url( ANAR_LOGIN_URL . 'assets/images/anar-logo.png?ver=' . ANAR_LOGIN_VERSION ); ?>" alt=""><div><div><h1><?php esc_html_e( 'Anar – OTP Login, Registration & WooCommerce SMS', 'anar-toolkit' ); ?></h1><span>v<?php echo esc_html( ANAR_LOGIN_VERSION ); ?></span></div><p><?php echo esc_html( $title ); ?></p></div></div><div class="anar-admin__header-actions"><div class="anar-admin__health"><span aria-hidden="true"></span><?php esc_html_e( 'Core is active', 'anar-toolkit' ); ?></div>
 		<?php
 		if ( $preview && Features::enabled( 'login' ) ) :
 			?>
@@ -50,7 +50,7 @@ final class Workspace {
 					continue; }
 				if ( $settings ) {
 					?>
-					<button type="button" data-tab="<?php echo esc_attr( $key ); ?>" <?php echo 'general' === $key ? 'class="is-active"' : ''; ?>><?php echo esc_html( $label ); ?></button>
+					<button type="button" data-tab="<?php echo esc_attr( $key ); ?>" <?php echo ( isset( $settings_tabs['setup'] ) ? 'setup' : 'general' ) === $key ? 'class="is-active"' : ''; ?>><?php echo esc_html( $label ); ?></button>
 					<?php
 				} else {
 					self::link( admin_url( 'admin.php?page=anar-login-settings&section=' . $key ), $label, 'features' === $key && 'anar-features-other' === $page );

@@ -67,8 +67,10 @@ final class ProfileController {
 				'permission_callback' => '__return_true',
 				'args'                => array(
 					'token'      => array( 'required' => true, 'type' => 'string' ),
-					'first_name' => array( 'required' => true, 'type' => 'string' ),
-					'last_name'  => array( 'required' => true, 'type' => 'string' ),
+					'first_name' => array( 'required' => false, 'type' => 'string' ),
+					'last_name'  => array( 'required' => false, 'type' => 'string' ),
+					'city'       => array( 'required' => false, 'type' => 'string' ),
+					'company'    => array( 'required' => false, 'type' => 'string' ),
 				),
 			)
 		);
@@ -78,23 +80,28 @@ final class ProfileController {
 	 * Name step offered to a just-registered account, or null.
 	 *
 	 * @param \WP_User $user Account created by this sign-in.
-	 * @param string   $mode off, optional or required.
+	 * @param string   $mode off, optional, required or custom.
+	 * @param array    $fields Field settings for custom registration.
 	 * @return array<string,mixed>|null
 	 */
-	public static function completion( $user, $mode ) {
-		if ( ! in_array( $mode, array( 'optional', 'required' ), true ) || ( $user->first_name && $user->last_name ) ) {
+	public static function completion( $user, $mode, $fields = array() ) {
+		$custom = 'custom' === $mode;
+		$fields = $custom ? \Anar\Login\RegistrationFields::clean( $fields ) : array( 'first_name' => 'required', 'last_name' => 'required' );
+		if ( ! $fields || ( ! $custom && ( ! in_array( $mode, array( 'optional', 'required' ), true ) || ( $user->first_name && $user->last_name ) ) ) ) {
 			return null;
 		}
-		$token = ( new \Anar\Login\Auth\LoginFlowService() )->issue( 'profile_complete', array( 'user_id' => (int) $user->ID ), 600 );
+		$token = ( new \Anar\Login\Auth\LoginFlowService() )->issue( 'profile_complete', array( 'user_id' => (int) $user->ID, 'fields' => $fields ), 600 );
 		if ( is_wp_error( $token ) ) {
 			return null;
 		}
 
 		return array(
 			'token'    => $token,
-			'required' => 'required' === $mode,
+			'required' => $custom ? in_array( 'required', $fields, true ) : 'required' === $mode,
+			'fields'   => $fields,
+			'labels'   => \Anar\Login\RegistrationFields::labels(),
 			'strings'  => array(
-				'title' => __( 'Welcome! What should we call you?', 'anar-toolkit' ),
+				'title' => $custom ? __( 'Complete your profile', 'anar-toolkit' ) : __( 'Welcome! What should we call you?', 'anar-toolkit' ),
 				'first' => __( 'First name', 'anar-toolkit' ),
 				'last'  => __( 'Last name', 'anar-toolkit' ),
 				'save'  => __( 'Save and continue', 'anar-toolkit' ),
@@ -104,7 +111,7 @@ final class ProfileController {
 	}
 
 	/**
-	 * Save the name step for the account that just signed up.
+	 * Save only the profile fields issued for this new account.
 	 *
 	 * @param WP_REST_Request $request Request.
 	 * @return array<string,string>|WP_Error
@@ -113,34 +120,29 @@ final class ProfileController {
 		$flows   = new \Anar\Login\Auth\LoginFlowService();
 		$token   = (string) $request->get_param( 'token' );
 		$attempt = $flows->attempt( $token, 'profile_complete' );
-		$first   = sanitize_text_field( (string) $request->get_param( 'first_name' ) );
-		$last    = sanitize_text_field( (string) $request->get_param( 'last_name' ) );
 		if ( ! $attempt ) {
 			return new WP_Error( 'anar_profile_expired', __( 'This step has expired. You can add your name from your account page.', 'anar-toolkit' ), array( 'status' => 400 ) );
 		}
-		if ( '' === $first || '' === $last || mb_strlen( $first ) > 60 || mb_strlen( $last ) > 60 ) {
-			return new WP_Error( 'anar_profile_name', __( 'Enter your first and last name.', 'anar-toolkit' ), array( 'status' => 400 ) );
+		$fields = $attempt['data']['fields'] ?? array( 'first_name' => 'required', 'last_name' => 'required' );
+		$values = \Anar\Login\RegistrationFields::validate( $fields, $request );
+		if ( is_wp_error( $values ) ) {
+			return $values;
 		}
 		if ( ! $flows->consume( $token, 'profile_complete', $attempt ) ) {
 			return new WP_Error( 'anar_profile_expired', __( 'This step has expired. You can add your name from your account page.', 'anar-toolkit' ), array( 'status' => 400 ) );
 		}
-		$user = $this->users->update_profile(
-			(int) $attempt['data']['user_id'],
-			array(
-				'display_name' => $first . ' ' . $last,
-				'first_name'   => $first,
-				'last_name'    => $last,
-			)
-		);
-		if ( is_wp_error( $user ) ) {
-			return $user;
+		$id = (int) $attempt['data']['user_id'];
+		$names = array_intersect_key( $values, array_flip( array( 'first_name', 'last_name' ) ) );
+		if ( $names ) {
+			$names['display_name'] = implode( ' ', $names );
+			$user = wp_update_user( array( 'ID' => $id ) + $names );
+			if ( is_wp_error( $user ) ) {
+				return $user;
+			}
 		}
-		if ( function_exists( 'WC' ) ) {
-			// Prefill checkout with the same name.
-			foreach ( array( 'billing_first_name' => $first, 'billing_last_name' => $last ) as $key => $value ) {
-				if ( ! get_user_meta( $user->ID, $key, true ) ) {
-					update_user_meta( $user->ID, $key, $value );
-				}
+		foreach ( $values as $key => $value ) {
+			if ( ( function_exists( 'WC' ) || ! isset( $names[ $key ] ) ) && ! get_user_meta( $id, 'billing_' . $key, true ) ) {
+				update_user_meta( $id, 'billing_' . $key, $value );
 			}
 		}
 

@@ -47,6 +47,7 @@ final class Settings {
 			'logout_redirect'     => '',
 			'role_redirects'      => array(),
 			'profile_step'        => 'off',
+			'profile_fields'      => array( 'first_name' => 'required', 'last_name' => 'required' ),
 			'otp_length'          => 5,
 			'otp_ttl'             => 120,
 			'resend_delay'        => 60,
@@ -443,7 +444,11 @@ final class Settings {
 			}
 		}
 		$profile_step                  = sanitize_key( $input['profile_step'] ?? $current['profile_step'] );
-		$output['profile_step']        = in_array( $profile_step, array( 'off', 'optional', 'required' ), true ) ? $profile_step : 'off';
+		$output['profile_step']        = in_array( $profile_step, array( 'off', 'optional', 'required', 'custom' ), true ) ? $profile_step : 'off';
+		$output['profile_fields'] = \Anar\Login\RegistrationFields::clean( $input['profile_fields'] ?? $current['profile_fields'] );
+		if ( 'custom' === $output['profile_step'] && ! $output['profile_fields'] ) {
+			$output['profile_step'] = 'off';
+		}
 		$output['role_redirects']      = array_key_exists( 'role_redirects', $input ) ? self::role_redirects( $input['role_redirects'] ) : (array) $current['role_redirects'];
 		$output['otp_length']          = max( 4, min( 8, absint( $input['otp_length'] ?? $defaults['otp_length'] ) ) );
 		$output['otp_ttl']             = max( 60, min( 600, absint( $input['otp_ttl'] ?? $defaults['otp_ttl'] ) ) );

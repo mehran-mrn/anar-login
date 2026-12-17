@@ -61,8 +61,8 @@ final class SettingsPage {
 		// Filled outline paths let WordPress recolor the SVG for every admin color scheme.
 		$menu_icon = '<svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 26"><path fill="black" d="M7 6 5 2 9 3 12 0.8 15 3 19 2 17 6 12 8ZM8 8C4 10 2 13 2 16c0 5 4 8 10 8s10-3 10-8c0-3-2-6-6-8l-1.5 1.2C18 10.8 20 13 20 16c0 4-3.2 6-8 6s-8-2-8-6c0-3 2-5.2 5.5-6.8ZM6 15c.5-3 2-4 4-4.5l.5 1.5c-1.5.5-2.5 1.5-3 3.5Zm12 0c-.5-3-2-4-4-4.5l-.5 1.5c1.5.5 2.5 1.5 3 3.5ZM12 14l2 2-2 2-2-2Z"/></svg>';
 		add_menu_page(
-			__( 'Anar SMS Toolkit', 'anar-toolkit' ),
-			__( 'Anar SMS Toolkit', 'anar-toolkit' ),
+			__( 'Anar – OTP Login, Registration & WooCommerce SMS', 'anar-toolkit' ),
+			__( 'Anar', 'anar-toolkit' ),
 			'manage_options',
 			'anar-login',
 			array( self::class, 'landing' ),
@@ -130,7 +130,9 @@ final class SettingsPage {
 			wp_enqueue_media(); }
 		wp_enqueue_style( 'anar-login-admin', ANAR_LOGIN_URL . 'assets/css/admin.css', array(), ANAR_LOGIN_VERSION );
 		wp_enqueue_style( 'anar-meli-signup', ANAR_LOGIN_URL . 'assets/css/meli-signup.css', array( 'anar-login-admin' ), ANAR_LOGIN_VERSION );
+		wp_enqueue_style( 'anar-studio', ANAR_LOGIN_URL . 'assets/css/studio.css', array( 'anar-login-admin' ), ANAR_LOGIN_VERSION );
 		wp_enqueue_script( 'anar-login-admin', ANAR_LOGIN_URL . 'assets/js/admin.js', array(), ANAR_LOGIN_VERSION, true );
+		wp_enqueue_script( 'anar-studio', ANAR_LOGIN_URL . 'assets/js/studio.js', array( 'anar-login-admin' ), ANAR_LOGIN_VERSION, true );
 		wp_enqueue_script( 'anar-delivery-check', ANAR_LOGIN_URL . 'assets/js/delivery-check.js', array( 'anar-login-admin', 'anar-settings-save' ), ANAR_LOGIN_VERSION, true );
 		wp_enqueue_script( 'anar-google-test', ANAR_LOGIN_URL . 'assets/js/google-test.js', array( 'anar-login-admin' ), ANAR_LOGIN_VERSION, true );
 		wp_enqueue_script( 'anar-settings-save', ANAR_LOGIN_URL . 'assets/js/settings-save.js', array( 'anar-login-admin' ), ANAR_LOGIN_VERSION, true );
@@ -195,7 +197,7 @@ final class SettingsPage {
 			<?php Workspace::header( __( 'Settings', 'anar-toolkit' ), true ); ?>
 			<?php // WordPress moves admin notices after this marker; without it they land inside the flex header next to the h1. ?>
 			<hr class="wp-header-end">
-			<?php Support::notice(); ?>
+			<details class="anar-help-fold"><summary><?php esc_html_e( 'Support and suggestions', 'anar-toolkit' ); ?></summary><?php Support::notice(); ?></details>
 
 			<?php settings_errors(); ?>
 			<?php if ( \Anar\Login\Infrastructure\Secrets::needs_attention() ) : ?>
@@ -207,6 +209,11 @@ final class SettingsPage {
 			<div class="anar-admin__layout">
 				<aside class="anar-admin__nav"><?php $this->navigation(); ?></aside>
 <div class="anar-admin__content">
+				<div data-guide hidden class="anar-guide">
+					<button type="button" class="button" data-setup-target="setup"><?php esc_html_e( 'Quick start', 'anar-toolkit' ); ?></button>
+					<span><?php esc_html_e( 'Save changes before moving on.', 'anar-toolkit' ); ?></span>
+					<button type="button" class="button" data-next></button>
+				</div>
 <form class="anar-connection-form" method="post" action="options.php">
 					<?php settings_fields( 'anar_login' ); ?>
 					<?php if ( \Anar\Login\Infrastructure\Features::enabled( 'login' ) ) : ?>
@@ -240,13 +247,15 @@ final class SettingsPage {
 							<?php $this->toggle( 'allow_registration', __( 'Allow new account registration', 'anar-toolkit' ), __( 'Let new users create an account after verification.', 'anar-toolkit' ), $value ); ?>
 							<div data-depends-on="anar-allow_registration">
 								<div class="anar-field-row">
-									<label for="anar-profile-step"><span class="anar-field-title"><strong><?php esc_html_e( 'Name after sign-up', 'anar-toolkit' ); ?></strong><?php Help::button( __( 'Ask new customers for their first and last name right after the code is verified, never before. Existing customers are not asked.', 'anar-toolkit' ) ); ?></span></label>
+									<label for="anar-profile-step"><span class="anar-field-title"><strong><?php esc_html_e( 'Registration fields', 'anar-toolkit' ); ?></strong><?php Help::button( __( 'Only new accounts see this step after code verification. MRN Forms uses its own fields.', 'anar-toolkit' ) ); ?></span></label>
 									<select id="anar-profile-step" name="<?php echo esc_attr( Settings::OPTION_KEY ); ?>[profile_step]">
 										<option value="off" <?php selected( $value['profile_step'], 'off' ); ?>><?php esc_html_e( 'Do not ask', 'anar-toolkit' ); ?></option>
 										<option value="optional" <?php selected( $value['profile_step'], 'optional' ); ?>><?php esc_html_e( 'Ask, with a skip option', 'anar-toolkit' ); ?></option>
 										<option value="required" <?php selected( $value['profile_step'], 'required' ); ?>><?php esc_html_e( 'Ask, without skipping', 'anar-toolkit' ); ?></option>
+										<option value="custom" <?php selected( $value['profile_step'], 'custom' ); ?>><?php esc_html_e( 'Choose fields', 'anar-toolkit' ); ?></option>
 									</select>
 								</div>
+								<?php \Anar\Login\RegistrationFields::editor( $value ); ?>
 								<?php $this->registration_roles( $value ); ?>
 								<?php if ( WooCommerce::active() ) : ?>
 									<?php $this->toggle( 'wc_customer_role', __( 'Register as customers', 'anar-toolkit' ), __( 'Prefer the WooCommerce Customer role when it is safe for public registration.', 'anar-toolkit' ), $value ); ?>
@@ -323,6 +332,12 @@ final class SettingsPage {
 								<?php if ( \Anar\Login\Infrastructure\Features::enabled( 'login' ) ) : ?>
 									<button type="button" class="button" data-login-preview><?php esc_html_e( 'Preview saved form', 'anar-toolkit' ); ?></button>
 								<?php endif; ?>
+							</div>
+							<div class="anar-live">
+								<header><strong><?php esc_html_e( 'Live preview', 'anar-toolkit' ); ?></strong>
+									<button class="button" type="button" data-device aria-pressed="false"><?php esc_html_e( 'Mobile', 'anar-toolkit' ); ?></button>
+								</header>
+								<iframe sandbox title="<?php esc_attr_e( 'Live preview', 'anar-toolkit' ); ?>" data-live-form></iframe>
 							</div>
 							<?php Appearance::render( $value ); ?>
 							<div class="anar-field-row">
@@ -507,6 +522,7 @@ final class SettingsPage {
 						<div class="anar-card">
 							<h3><?php esc_html_e( 'Maintenance', 'anar-toolkit' ); ?></h3>
 							<?php $this->toggle( 'debug_log', __( 'Technical error log', 'anar-toolkit' ), __( 'Log only error codes and channel names; OTPs and confidential data are never logged.', 'anar-toolkit' ), $value ); ?>
+							<button type="button" class="button" data-exit-survey><?php esc_html_e( 'Share feedback before uninstalling', 'anar-toolkit' ); ?></button>
 							<?php $this->toggle( 'delete_data', __( 'Clean up when uninstalling', 'anar-toolkit' ), __( 'A full uninstall removes the code table and plugin metadata. Deactivation keeps the data.', 'anar-toolkit' ), $value ); ?>
 						</div>
 						<div class="anar-security-summary">
@@ -533,6 +549,7 @@ final class SettingsPage {
 				</section>
 				</div>
 			<?php LoginSetup::dialog(); ?>
+			<?php ExitSurvey::render( true ); ?>
 				<?php
 				if ( isset( $providers['melipayamak'] ) ) {
 					MeliOffer::dialog(); }

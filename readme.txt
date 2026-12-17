@@ -1,10 +1,10 @@
-=== Anar SMS Toolkit – SMS Login, Recovery & Marketing for WooCommerce ===
+=== Anar – OTP Login, Registration & WooCommerce SMS ===
 Contributors: mrnwp
 Tags: otp, sms, social-login, woocommerce, abandoned-cart
 Requires at least: 6.2
 Tested up to: 7.2
 Requires PHP: 7.4
-Stable tag: 2.0.7
+Stable tag: 2.0.8
 License: GPLv2 or later
 License URI: https://www.gnu.org/licenses/gpl-2.0.html
 
@@ -13,6 +13,9 @@ SMS OTP login, WooCommerce SMS notifications, abandoned cart recovery, SMS marke
 == Description ==
 
 Anar SMS Toolkit adds passwordless SMS login, email verification and social login to WordPress. In WooCommerce, send order notifications, recover abandoned carts and bring customers back with SMS marketing and loyalty campaigns. Use one of 180 built-in SMS providers, a custom HTTPS gateway or a supported messenger for the channels your store needs.
+
+= Quick start =
+Choose SMS or email registration. Connect and test your SMS provider if needed. Configure optional or required profile fields after account creation. Preview six designs on desktop and mobile before saving. The optional exit survey opens public support without sending feedback automatically.
 
 **Questions, problems, or suggestions?** Visit the [Anar homepage and support discussion](https://mrnwp.ir/anar/#respond). I will do my best to help you and resolve your issue as quickly as possible. Email and phone are optional and are not displayed publicly. You can ask a question without leaving a rating.
 
@@ -226,6 +229,12 @@ Uninstall preserves data unless deletion was explicitly enabled beforehand. It d
 6. Digit-box code entry with a masked phone number. Demonstration data; no live SMS delivery is shown.
 
 == Changelog ==
+
+= 2.0.8 =
+* Set up SMS or email registration and a login popup from Quick start.
+* Select required and optional profile fields for new OTP accounts.
+* Preview six form designs, colors, borders and logos on desktop and mobile before saving.
+* Simplify navigation, update the plugin title and add optional feedback before deactivation or removal.
 
 = 2.0.7 =
 * Choose custom recipients for each administrator order notification, with the shared administrator numbers as the default.
@@ -516,6 +525,9 @@ Uninstall preserves data unless deletion was explicitly enabled beforehand. It d
 Full history: https://github.com/mehran-mrn/anar-login/blob/main/CHANGELOG.md
 
 == Upgrade Notice ==
+
+= 2.0.8 =
+Try Quick start, live form previews and configurable profile fields. Existing registration settings are preserved.
 
 = 2.0.7 =
 Administrator order messages can use custom recipients. The optional administrator cancellation notice is off by default.
