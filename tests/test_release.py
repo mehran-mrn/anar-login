@@ -66,7 +66,7 @@ with tempfile.TemporaryDirectory(prefix='anar-release-qa-') as folder:
             verify(f'Plugin Name:       {title}\n' in header, 'The package uses the full plugin name')
             sender = bundle.read('anar-toolkit/src/Messaging/NotificationSender.php').decode('utf-8')
             verify('send_template' in sender and 'send_text' in sender and 'https://' not in sender, 'Commerce messages use the provider transports; no endpoint is duplicated')
-            for adapter, endpoint in (('IPPanel', 'edge.ippanel.com'), ('Panelchi', 'api.panelchi.com'), ('Melipayamak', 'payamak-panel.com'), ('Kavenegar', 'api.kavenegar.com'), ('SmsIr', 'api.sms.ir'), ('FarazSms', 'ippanel.com/patterns')):
+            for adapter, endpoint in (('IPPanel', 'edge.ippanel.com'), ('Panelchi', 'api.panelchi.com'), ('Melipayamak', 'payamak-panel.com'), ('Kavenegar', 'api.kavenegar.com'), ('SmsIr', 'api.sms.ir'), ('FarazSms', 'api.iranpayamak.com/ws/v1/sms/pattern')):
                 source = bundle.read('anar-toolkit/src/Messaging/Providers/' + adapter + '.php').decode('utf-8')
                 verify(endpoint in source and 'function send_template' in source, adapter + ' owns its single commerce/OTP transport')
             registry = bundle.read('anar-toolkit/src/Messaging/ProviderRegistry.php').decode('utf-8')

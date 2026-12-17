@@ -148,8 +148,8 @@ Account activation and approved patterns are managed by the provider. Review the
 
 ### Faraz SMS
 
-Endpoint: https://ippanel.com/patterns/pattern
-Data: Faraz account username/password, sender, recipient, pattern code and OTP parameter as form fields. Delivery uses IPPanel infrastructure; consult your Faraz service contract for processing by that infrastructure.
+Endpoint: https://api.iranpayamak.com/ws/v1/sms/pattern
+Data: Api-Key header and JSON containing sender line, recipient, pattern code, variables and digit format.
 Official terms and privacy commitment (panel rules, clause 12): https://farazsms.com/terms-conditions/
 Official API documentation: https://docs.farazsms.com/
 

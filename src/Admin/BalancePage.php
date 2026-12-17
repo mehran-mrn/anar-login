@@ -201,7 +201,7 @@ else :
 			<?php
 			if ( 'farazsms' === $key ) :
 				?>
-				<p class="anar-balance-note"><?php esc_html_e( 'Faraz balance checks use the new API key for this same account. Enter it in connection settings; the sending password is kept separately.', 'anar-toolkit' ); ?></p><?php endif; ?>
+				<p class="anar-balance-note"><?php esc_html_e( 'For balance checks, enter a separate balance API key for the same Faraz account in connection settings.', 'anar-toolkit' ); ?></p><?php endif; ?>
 			<?php
 			if ( 'melipayamak' === $key ) :
 				?>

@@ -66,8 +66,8 @@ add_filter(
 		if ( false !== strpos( $url, 'payamak-panel.com' ) ) {
 			$body = array( 'RetStatus' => 1, 'Value' => '12345678901234567' );
 		}
-		if ( false !== strpos( $url, 'patterns/pattern' ) ) {
-			$body = 123456;
+		if ( false !== strpos( $url, 'api.iranpayamak.com/ws/v1/sms/pattern' ) ) {
+			$body = array( 'status' => 'success', 'data' => 123456 );
 		}
 		return array( 'headers' => array(), 'body' => wp_json_encode( $body ), 'response' => array( 'code' => 200, 'message' => 'OK' ), 'cookies' => array() );
 	},

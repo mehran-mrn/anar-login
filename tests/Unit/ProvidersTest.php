@@ -38,6 +38,35 @@ final class ProvidersTest extends TestCase {
 		$GLOBALS['anar_test_http_response'] = array( 'response' => array( 'code' => $status ), 'body' => wp_json_encode( $body ) );
 	}
 
+	public function test_faraz_pattern_requires_sending_key_and_uses_iranpayamak() {
+		$options = &$GLOBALS['anar_test_options'][ Settings::OPTION_KEY ];
+		$options['sms_provider'] = 'farazsms';
+		$options['provider_farazsms'] = array(
+			'username' => 'old', 'password' => 'legacy', 'balance_api_key' => 'balance',
+			'from' => '3000505', 'template_id' => 'login', 'code_parameter' => 'otp',
+		);
+		$registry = new ProviderRegistry( new Settings() );
+		$this->assertInstanceOf( WP_Error::class, $registry->send( '+989123456789', '012345', '' ) );
+		$this->assertEmpty( $GLOBALS['anar_test_http_requests'] );
+
+		$options['provider_farazsms']['api_key'] = 'sending';
+		$registry = new ProviderRegistry( new Settings() );
+		$this->respond( array( 'status' => 'success', 'data' => 42 ) );
+		$this->assertTrue( $registry->send( '+989123456789', '012345', '' ) );
+		$request = $GLOBALS['anar_test_http_requests'][0];
+		$this->assertSame( 'https://api.iranpayamak.com/ws/v1/sms/pattern', $request['url'] );
+		$this->assertSame( 'sending', $request['args']['headers']['Api-Key'] );
+		$this->assertSame( 'application/json', $request['args']['headers']['Content-Type'] );
+		$this->assertSame(
+			array( 'code' => 'login', 'attributes' => array( 'otp' => '012345' ), 'recipient' => '09123456789', 'line_number' => '3000505', 'number_format' => 'english' ),
+			json_decode( $request['args']['body'], true )
+		);
+		foreach ( array( 42, array( 'status' => 'error', 'data' => 42 ), array( 'status' => 'success' ) ) as $body ) {
+			$this->respond( $body );
+			$this->assertInstanceOf( WP_Error::class, $registry->send( '+989123456789', '012345', '' ) );
+		}
+	}
+
 	public function test_registry_and_otp_request_contract() {
 		$registry = new ProviderRegistry( new Settings() );
 		$this->assertArrayHasKey( 'ippanel', $registry->all() );

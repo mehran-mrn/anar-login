@@ -206,8 +206,7 @@ abstract class AbstractProvider implements SmsProviderInterface {
 				$rejected = false === ( $json['meta']['status'] ?? null );
 				break;
 			case 'farazsms':
-				$body = trim( (string) $detail, "\" \t\n\r\0\x0B" );
-				$rejected = is_numeric( $body ) && 0 >= (int) $body;
+				$rejected = 'error' === ( $json['status'] ?? null );
 				break;
 			case 'smsir':
 				$rejected = isset( $json['status'] ) && 1 !== (int) $json['status'];

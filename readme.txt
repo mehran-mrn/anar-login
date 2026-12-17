@@ -4,7 +4,7 @@ Tags: otp, sms, social-login, woocommerce, abandoned-cart
 Requires at least: 6.2
 Tested up to: 7.2
 Requires PHP: 7.4
-Stable tag: 2.0.8
+Stable tag: 2.0.9
 License: GPLv2 or later
 License URI: https://www.gnu.org/licenses/gpl-2.0.html
 
@@ -187,7 +187,7 @@ Uses https://api.panelchi.com/sms/pattern with account token, pattern, recipient
 Uses Panelchi infrastructure with its own credentials. Service documentation: https://maxsms.co/webservice/ .
 
 = Faraz SMS =
-Uses the configured Faraz account through https://ippanel.com/patterns or its supported text endpoint. Documentation: https://docs.farazsms.com/ .
+Pattern messages use https://api.iranpayamak.com/ws/v1/sms/pattern. Existing users must enter a Faraz API key for sending and verify their line and pattern code. Documentation: https://docs.farazsms.com/ .
 
 = SMS.ir =
 Uses https://api.sms.ir/ with API key, recipient and template/variables or configured text/sender. Documentation: https://github.com/IPeCompany/SmsPanelV2.TypeScript . Referral link: https://app.sms.ir/auth/sign-up?ref=3NQTF .
@@ -229,6 +229,9 @@ Uninstall preserves data unless deletion was explicitly enabled beforehand. It d
 6. Digit-box code entry with a masked phone number. Demonstration data; no live SMS delivery is shown.
 
 == Changelog ==
+
+= 2.0.9 =
+* Faraz SMS pattern messages now go directly to IranPayamak using an API key. Earlier versions sent Faraz credentials and pattern data to IPPanel. IPPanel settings are unchanged.
 
 = 2.0.8 =
 * Set up SMS or email registration and a login popup from Quick start.
@@ -525,6 +528,9 @@ Uninstall preserves data unless deletion was explicitly enabled beforehand. It d
 Full history: https://github.com/mehran-mrn/anar-login/blob/main/CHANGELOG.md
 
 == Upgrade Notice ==
+
+= 2.0.9 =
+Faraz SMS users: rotate the previous web service password, enter a sending API key and verify the sender line and pattern code.
 
 = 2.0.8 =
 Try Quick start, live form previews and configurable profile fields. Existing registration settings are preserved.

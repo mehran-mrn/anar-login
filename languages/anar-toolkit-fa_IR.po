@@ -1,5 +1,5 @@
 msgid ""
-msgstr "Project-Id-Version: Anar SMS Toolkit 2.0.8\nLanguage: fa_IR\nMIME-Version: 1.0\nContent-Type: text/plain; charset=UTF-8\nContent-Transfer-Encoding: 8bit\nPlural-Forms: nplurals=2; plural=(n > 1);\nX-Domain: anar-toolkit\n"
+msgstr "Project-Id-Version: Anar SMS Toolkit 2.0.9\nLanguage: fa_IR\nMIME-Version: 1.0\nContent-Type: text/plain; charset=UTF-8\nContent-Transfer-Encoding: 8bit\nPlural-Forms: nplurals=2; plural=(n > 1);\nX-Domain: anar-toolkit\n"
 
 msgid "%1$d of %2$d steps complete"
 msgstr "%1$d از %2$d مرحله کامل شده"
@@ -1867,6 +1867,9 @@ msgstr "یکی از کدهای بازیابی ذخیره‌شده این حسا�
 msgid "Enter shipment details in the Anar box on the WooCommerce order. Standard WooCommerce Shipment Tracking metadata is also supported. For another shipping plugin, enter its tracking-number meta key."
 msgstr "اطلاعات مرسوله را در جعبهٔ انار در سفارش ووکامرس وارد کنید. داده‌های استاندارد افزونهٔ WooCommerce Shipment Tracking هم پشتیبانی می‌شوند. برای افزونهٔ حمل‌ونقل دیگر، کلید متای کد رهگیری آن را وارد کنید."
 
+msgid "Enter the Faraz API key for sending patterns. Legacy usernames and passwords are no longer used."
+msgstr "کلید API فراز را برای ارسال پترن وارد کنید. نام کاربری و رمز قبلی دیگر استفاده نمی‌شوند."
+
 msgid "Enter the ID or slug of the template approved in your SMS panel. A template must match the purpose of this message."
 msgstr "شناسه یا نامک الگوی تأییدشده در پنل پیامکی را وارد کنید. کاربرد الگو باید با موضوع این پیام مطابقت داشته باشد."
 
@@ -2100,6 +2103,9 @@ msgstr "برای تخفیف درصدی، عددی بین ۰ تا ۱۰۰ وارد
 
 msgid "For balance checks only: enter the new Faraz API key belonging to this same account. Keep the existing sending username and password below."
 msgstr "کلید API جدید فراز را برای همین حساب وارد کنید. این کلید فقط برای دریافت موجودی است؛ نام کاربری و رمز ارسال پیامک را در بخش زیر نگه دارید."
+
+msgid "For balance checks, enter a separate balance API key for the same Faraz account in connection settings."
+msgstr "برای دریافت موجودی، کلید API موجودی همان حساب فراز را در فیلد جداگانهٔ تنظیمات اتصال وارد کنید."
 
 msgid "For example, 3 awards a gift after the third paid order, then after the sixth, and so on. Each milestone can be claimed once."
 msgstr "برای مثال، عدد ۳ یعنی مشتری پس از سومین سفارش پرداخت‌شده، سپس ششمین سفارش و به همین ترتیب جایزه می‌گیرد. جایزهٔ هر مرحله فقط یک بار قابل دریافت است."

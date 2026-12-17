@@ -1,6 +1,6 @@
 <?php
 return array(
-'project-id-version' => 'Anar SMS Toolkit 2.0.8',
+'project-id-version' => 'Anar SMS Toolkit 2.0.9',
 'language' => 'fa_IR',
 'plural-forms' => 'nplurals=2; plural=(n > 1);',
 'messages' => array(
@@ -626,6 +626,7 @@ return array(
 'Enter each variable name exactly as it appears in the SMS panel, then enter a value or choose from the variable list.' => 'نام هر متغیر را دقیقاً مطابق الگو در پنل پیامک وارد کنید. در کادر روبه‌رو، از فهرست متغیرها انتخاب کنید یا یک مقدار ثابت بگذارید.',
 'Enter one of the recovery codes you saved for this account. If none is available, contact your site administrator. Site owners can use the documented hosting recovery command.' => 'یکی از کدهای بازیابی ذخیره‌شده این حساب را وارد کنید. اگر کدی ندارید با مدیر سایت تماس بگیرید. مدیر سایت می‌تواند از دستور بازیابی مستندشده در هاست استفاده کند.',
 'Enter shipment details in the Anar box on the WooCommerce order. Standard WooCommerce Shipment Tracking metadata is also supported. For another shipping plugin, enter its tracking-number meta key.' => 'اطلاعات مرسوله را در جعبهٔ انار در سفارش ووکامرس وارد کنید. داده‌های استاندارد افزونهٔ WooCommerce Shipment Tracking هم پشتیبانی می‌شوند. برای افزونهٔ حمل‌ونقل دیگر، کلید متای کد رهگیری آن را وارد کنید.',
+'Enter the Faraz API key for sending patterns. Legacy usernames and passwords are no longer used.' => 'کلید API فراز را برای ارسال پترن وارد کنید. نام کاربری و رمز قبلی دیگر استفاده نمی‌شوند.',
 'Enter the ID or slug of the template approved in your SMS panel. A template must match the purpose of this message.' => 'شناسه یا نامک الگوی تأییدشده در پنل پیامکی را وارد کنید. کاربرد الگو باید با موضوع این پیام مطابقت داشته باشد.',
 'Enter the UltraMsg instance ID, such as instance12345.' => 'شناسه نمونه UltraMsg را وارد کنید؛ مانند instance12345.',
 'Enter the approved template and its variables.' => 'شناسهٔ الگوی تأییدشده و متغیرهای آن را وارد کنید.',
@@ -704,6 +705,7 @@ return array(
 'For a login page or theme modal.' => 'برای صفحه ورود یا مودال قالب.',
 'For a percentage coupon, enter a value from 0 to 100. For a fixed coupon, enter the amount in the store currency. The gift name below changes its displayed label, not its discount value.' => 'برای تخفیف درصدی، عددی بین ۰ تا ۱۰۰ وارد کنید. برای تخفیف مبلغ ثابت، مقدار را بر اساس واحد پول فروشگاه بنویسید. «نام نمایشی جایزه» در بخش هر بازی فقط عنوان جایزه را تعیین می‌کند و مقدار تخفیف را تغییر نمی‌دهد.',
 'For balance checks only: enter the new Faraz API key belonging to this same account. Keep the existing sending username and password below.' => 'کلید API جدید فراز را برای همین حساب وارد کنید. این کلید فقط برای دریافت موجودی است؛ نام کاربری و رمز ارسال پیامک را در بخش زیر نگه دارید.',
+'For balance checks, enter a separate balance API key for the same Faraz account in connection settings.' => 'برای دریافت موجودی، کلید API موجودی همان حساب فراز را در فیلد جداگانهٔ تنظیمات اتصال وارد کنید.',
 'For example, 3 awards a gift after the third paid order, then after the sixth, and so on. Each milestone can be claimed once.' => 'برای مثال، عدد ۳ یعنی مشتری پس از سومین سفارش پرداخت‌شده، سپس ششمین سفارش و به همین ترتیب جایزه می‌گیرد. جایزهٔ هر مرحله فقط یک بار قابل دریافت است.',
 'For example: 10% off your next order. This name appears above the coupon code and on the winning half of the wheel. This version offers one coupon reward and one no-reward outcome; separate prizes for individual wheel segments are not supported.' => 'برای مثال: «۱۰ درصد تخفیف خرید بعدی». این نام بالای کد تخفیف و، در گردونه، روی نیمهٔ دارای جایزه نمایش داده می‌شود. این نسخه یک جایزهٔ تخفیف و یک نتیجهٔ بدون جایزه دارد؛ تعیین جایزه‌های متفاوت برای بخش‌های گردونه در دسترس نیست.',
 'For example: 10% off your next order. This name appears on the wheel and above the coupon. Clear it to remove this prize from future draws.' => 'برای مثال: «۱۰ درصد تخفیف خرید بعدی». این نام روی گردونه و بالای کد تخفیف نمایش داده می‌شود. با خالی کردن نام، این جایزه از انتخاب‌های بعدی حذف می‌شود.',

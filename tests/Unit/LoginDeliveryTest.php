@@ -64,7 +64,7 @@ final class LoginDeliveryTest extends TestCase {
 			array( 'melipayamak', '{"RetStatus":5}', true ),
 			array( 'ippanel', '{"meta":{"status":false}}', true ),
 			array( 'smsir', '{"status":0}', true ),
-			array( 'farazsms', '"-1"', true ),
+			array( 'farazsms', '{"status":"error"}', true ),
 			array( 'custom', '{"error":"unrecognized"}', false ),
 			array( 'panelchi', '<html>unknown</html>', false ),
 			array( 'maxsms', '{}', false ),

@@ -1,6 +1,6 @@
 <?php
 /**
- * Faraz SMS provider (IPPanel-compatible pattern API).
+ * Faraz SMS provider (IranPayamak pattern API).
  *
  * @package AnarLogin
  */
@@ -25,9 +25,8 @@ final class FarazSms extends AbstractProvider {
 	/** @inheritDoc */
 	public function fields() {
 		return array(
-			'balance_api_key' => array( 'label' => __( 'Balance API key (optional)', 'anar-toolkit' ), 'help' => __( 'For balance checks only: enter the new Faraz API key belonging to this same account. Keep the existing sending username and password below.', 'anar-toolkit' ) ),
-			'username'       => __( 'Username', 'anar-toolkit' ),
-			'password'       => __( 'Web service password', 'anar-toolkit' ),
+			'api_key'         => array( 'label' => __( 'API key', 'anar-toolkit' ), 'help' => __( 'Enter the Faraz API key for sending patterns. Legacy usernames and passwords are no longer used.', 'anar-toolkit' ) ),
+			'balance_api_key' => __( 'Balance API key (optional)', 'anar-toolkit' ),
 			'from'           => __( 'Sender number', 'anar-toolkit' ),
 			'template_id'    => __( 'Pattern code', 'anar-toolkit' ),
 			'code_parameter' => __( 'Code variable name in the pattern', 'anar-toolkit' ),
@@ -36,7 +35,7 @@ final class FarazSms extends AbstractProvider {
 
 	/** @inheritDoc */
 	public function template_credentials() {
-		return array( 'username', 'password', 'from' );
+		return array( 'api_key', 'from' );
 	}
 
 	/** @inheritDoc */
@@ -49,15 +48,21 @@ final class FarazSms extends AbstractProvider {
 
 		$result = $this->http->request(
 			'POST',
-			'https://ippanel.com/patterns/pattern',
+			'https://api.iranpayamak.com/ws/v1/sms/pattern',
 			array(
-				'body' => array(
-					'username'     => $config['username'],
-					'password'     => $config['password'],
-					'from'         => $config['from'],
-					'to'           => wp_json_encode( array( $this->local_phone( $recipient ) ) ),
-					'input_data'   => wp_json_encode( $params, JSON_UNESCAPED_UNICODE ),
-					'pattern_code' => (string) $template,
+				'headers' => array(
+					'Api-Key'      => trim( $config['api_key'] ),
+					'Content-Type' => 'application/json',
+				),
+				'body'    => wp_json_encode(
+					array(
+						'code'          => (string) $template,
+						'attributes'    => (object) $params,
+						'recipient'     => $this->local_phone( $recipient ),
+						'line_number'   => (string) $config['from'],
+						'number_format' => 'english',
+					),
+					JSON_UNESCAPED_UNICODE
 				),
 			)
 		);
@@ -65,8 +70,11 @@ final class FarazSms extends AbstractProvider {
 			return $result;
 		}
 
-		$body = trim( $result['body'], "\" \t\n\r\0\x0B" );
+		$json = $result['json'];
+		if ( 'success' === ( $json['status'] ?? null ) && is_numeric( $json['data'] ?? null ) && $json['data'] > 0 ) {
+			return true;
+		}
 
-		return is_numeric( $body ) && 0 < (int) $body ? true : $this->gateway_error( $result['body'] );
+		return $this->gateway_error( $result['body'] );
 	}
 }

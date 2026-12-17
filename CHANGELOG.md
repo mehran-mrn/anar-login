@@ -1,5 +1,9 @@
 # Changelog
 
+## 2.0.9 - 2026-12-17
+
+* Faraz SMS pattern messages now go directly to IranPayamak using an API key. Earlier versions sent Faraz credentials and pattern data to IPPanel. IPPanel settings are unchanged.
+
 ## 2.0.8 - 2026-12-17
 
 * Set up SMS or email registration and a login popup from Quick start.
