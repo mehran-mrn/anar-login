@@ -42,8 +42,12 @@ final class ProvidersTest extends TestCase {
 		$options = &$GLOBALS['anar_test_options'][ Settings::OPTION_KEY ];
 		$options['sms_provider'] = 'farazsms';
 		$options['provider_farazsms'] = array(
-			'username' => 'old', 'password' => 'legacy', 'balance_api_key' => 'balance',
-			'from' => '3000505', 'template_id' => 'login', 'code_parameter' => 'otp',
+			'username' => 'old',
+			'password' => 'legacy',
+			'balance_api_key' => 'balance',
+			'from' => '3000505',
+			'template_id' => 'login',
+			'code_parameter' => 'otp',
 		);
 		$registry = new ProviderRegistry( new Settings() );
 		$this->assertInstanceOf( WP_Error::class, $registry->send( '+989123456789', '012345', '' ) );

@@ -4,7 +4,7 @@ Tags: otp, sms, social-login, woocommerce, abandoned-cart
 Requires at least: 6.2
 Tested up to: 7.2
 Requires PHP: 7.4
-Stable tag: 2.0.9
+Stable tag: 2.0.10
 License: GPLv2 or later
 License URI: https://www.gnu.org/licenses/gpl-2.0.html
 
@@ -230,7 +230,7 @@ Uninstall preserves data unless deletion was explicitly enabled beforehand. It d
 
 == Changelog ==
 
-= 2.0.9 =
+= 2.0.10 =
 * Faraz SMS pattern messages now go directly to IranPayamak using an API key. Earlier versions sent Faraz credentials and pattern data to IPPanel. IPPanel settings are unchanged.
 
 = 2.0.8 =
@@ -529,7 +529,7 @@ Full history: https://github.com/mehran-mrn/anar-login/blob/main/CHANGELOG.md
 
 == Upgrade Notice ==
 
-= 2.0.9 =
+= 2.0.10 =
 Faraz SMS users: rotate the previous web service password, enter a sending API key and verify the sender line and pattern code.
 
 = 2.0.8 =

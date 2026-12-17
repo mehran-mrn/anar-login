@@ -1,5 +1,9 @@
 # Changelog
 
+## 2.0.10 - 2026-12-17
+
+* Publish the Faraz SMS fix to WordPress.org after correcting test formatting in 2.0.9.
+
 ## 2.0.9 - 2026-12-17
 
 * Faraz SMS pattern messages now go directly to IranPayamak using an API key. Earlier versions sent Faraz credentials and pattern data to IPPanel. IPPanel settings are unchanged.
