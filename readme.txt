@@ -4,7 +4,7 @@ Tags: otp, sms, social-login, woocommerce, abandoned-cart
 Requires at least: 6.2
 Tested up to: 7.2
 Requires PHP: 7.4
-Stable tag: 2.0.10
+Stable tag: 2.1.0
 License: GPLv2 or later
 License URI: https://www.gnu.org/licenses/gpl-2.0.html
 
@@ -229,6 +229,11 @@ Uninstall preserves data unless deletion was explicitly enabled beforehand. It d
 6. Digit-box code entry with a masked phone number. Demonstration data; no live SMS delivery is shown.
 
 == Changelog ==
+
+= 2.1.0 =
+* Match WooCommerce billing numbers before creating mobile accounts. Require account ownership and mobile verification for self-service linking.
+* Scan in batches, export conflicts, sync suggestions and review sign-in numbers in user profiles.
+* Customize form fonts, spacing, width, headings and buttons with live previews and a design reset.
 
 = 2.0.10 =
 * Faraz SMS pattern messages now go directly to IranPayamak using an API key. Earlier versions sent Faraz credentials and pattern data to IPPanel. IPPanel settings are unchanged.
@@ -528,6 +533,9 @@ Uninstall preserves data unless deletion was explicitly enabled beforehand. It d
 Full history: https://github.com/mehran-mrn/anar-login/blob/main/CHANGELOG.md
 
 == Upgrade Notice ==
+
+= 2.1.0 =
+Review WooCommerce matches in User tools. Existing sign-in numbers are preserved. No automatic import is required.
 
 = 2.0.10 =
 Faraz SMS users: rotate the previous web service password, enter a sending API key and verify the sender line and pattern code.

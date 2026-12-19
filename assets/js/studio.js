@@ -54,6 +54,17 @@
 		if (event.target.closest('.anar-admin__nav') && event.isTrusted) remember(false);
 	}, true);
 	const display = root.querySelector('[data-panel="display"]');
+	const restore = display?.querySelector('[data-restore-design]');
+	restore?.addEventListener('click', () => {
+		const defaults = JSON.parse(restore.dataset.restoreDesign);
+		for (const input of display.querySelectorAll('[name]')) {
+			const key = input.name.match(/\[(\w+)\]$/)?.[1];
+			if (!Object.prototype.hasOwnProperty.call(defaults, key)) continue;
+			if (input.type === 'radio') input.checked = input.value === defaults[key];
+			else input.value = defaults[key];
+			input.dispatchEvent(new Event('change', { bubbles: true }));
+		}
+	});
 	const frame = display?.querySelector('[data-live-form]');
 	const source = root.querySelector('[data-login-preview-dialog] iframe')?.dataset.src;
 	let timer;
@@ -61,7 +72,7 @@
 		if (!frame || !source || display.hidden) return;
 		const url = new URL(source, location.href);
 		for (const input of display.querySelectorAll('[name]')) {
-			const key = input.name.match(/\[(brand_color|form_(?:preset|background|text_color|border_color|radius|border_width|input_radius|logo|logo_url))\]$/)?.[1];
+			const key = input.name.match(/\[(brand_color|form_(?:font|family|size|weight|padding|width|title|intro|send|verify|preset|background|text_color|border_color|radius|border_width|input_radius|logo|logo_url))\]$/)?.[1];
 			if (!key || (input.type === 'radio' && !input.checked)) continue;
 			if (key === 'form_logo_url' && root.querySelector('#anar-form-logo')?.value !== 'custom') continue;
 			url.searchParams.set('design[' + key + ']', input.value);

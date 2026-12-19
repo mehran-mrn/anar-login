@@ -62,7 +62,7 @@ final class SignInMethods {
 		?>
 		<div class="anar-card anar-methods" data-login-methods <?php echo $offered ? '' : 'hidden'; ?>>
 			<h3><?php esc_html_e( 'How customers sign in', 'anar-toolkit' ); ?><?php Help::button( __( 'SMS and Bale send the same code to the entered mobile number. Email sends a code only to the email address entered by the customer. Google adds a separate button and needs no code.', 'anar-toolkit' ) ); ?></h3>
-			<p class="anar-methods__intro"><?php esc_html_e( 'Turn on the methods you want. Each method shows what it still needs; open its card to finish the setup.', 'anar-toolkit' ); ?></p>
+			<p class="anar-methods__intro"><?php esc_html_e( 'To stop SMS sign-in, enable another method and turn off SMS here. To keep your current login form, disable the sign-in module under Features. Other modules remain available.', 'anar-toolkit' ); ?></p>
 			<input type="hidden" name="<?php echo esc_attr( Settings::OPTION_KEY ); ?>[login_methods_present]" value="1">
 			<fieldset class="anar-method-list">
 				<legend class="screen-reader-text"><?php esc_html_e( 'Sign-in methods', 'anar-toolkit' ); ?></legend>

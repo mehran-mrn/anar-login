@@ -47,7 +47,10 @@ final class UserService {
 			return get_user_by( 'email', $identity['identity'] );
 		}
 
-		$found = PhoneDirectory::find( $identity['identity'], 1 );
+		$found = PhoneDirectory::find( $identity['identity'], 2 );
+		if ( count( $found ) > 1 ) {
+			return new WP_Error( 'anar_phone_review', __( 'This number needs review. Contact the store before registering.', 'anar-toolkit' ), array( 'status' => 409 ) );
+		}
 		if ( ! $found ) {
 			return false;
 		}
@@ -320,6 +323,12 @@ final class UserService {
 			return $role;
 		}
 		$is_email = 'email' === $identity['channel'];
+		if ( ! $is_email && class_exists( 'WooCommerce' ) ) {
+			$guard = \Anar\Login\Support\BillingPhones::guard( $identity['identity'] );
+			if ( is_wp_error( $guard ) ) {
+				return $guard;
+			}
+		}
 		// Phone users get a random login so the number never leaks through author URLs or usernames.
 		$base = $is_email ? strtok( $identity['identity'], '@' ) : 'user-' . strtolower( wp_generate_password( 8, false ) );
 		/**
@@ -344,8 +353,8 @@ final class UserService {
 			return $user_id;
 		}
 
-		if ( $form_id ) {
-			$linked = PhoneDirectory::claim( $user_id, $identity['identity'], 'mrn_forms', false );
+		if ( ! $is_email ) {
+			$linked = PhoneDirectory::claim( $user_id, $identity['identity'], $form_id ? 'mrn_forms' : 'otp', false );
 			if ( is_wp_error( $linked ) ) {
 				if ( is_multisite() ) {
 					require_once ABSPATH . 'wp-admin/includes/ms.php';
@@ -356,9 +365,9 @@ final class UserService {
 				}
 				return $linked;
 			}
-			update_user_meta( $user_id, '_anar_mrn_form_entry', array( 'form_id' => $form_id, 'entry_id' => $entry_id ) );
-		} elseif ( ! $is_email ) {
-			update_user_meta( $user_id, '_anar_phone', $identity['identity'] );
+			if ( $form_id ) {
+				update_user_meta( $user_id, '_anar_mrn_form_entry', array( 'form_id' => $form_id, 'entry_id' => $entry_id ) );
+			}
 		}
 
 		do_action( 'anar_login_user_registered', $user_id, $identity['channel'], $identity );

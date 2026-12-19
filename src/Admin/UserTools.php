@@ -16,13 +16,14 @@ final class UserTools {
 
 	public function register() {
 		( new DigitsNotice() )->register();
+		BillingTools::register();
 		add_action( 'admin_menu', array( $this, 'menu' ), 30 );
 		add_action( 'admin_enqueue_scripts', array( $this, 'assets' ) );
 		add_action( 'wp_ajax_anar_user_tools', array( $this, 'request' ) );
 	}
 
 	public function menu() {
-		add_submenu_page( DigitsNotice::needed() ? 'anar-login' : null, __( 'User tools', 'anar-toolkit' ), __( 'User tools', 'anar-toolkit' ), 'manage_options', 'anar-login-user-tools', array( $this, 'render' ) );
+		add_submenu_page( ( class_exists( 'WooCommerce' ) || DigitsNotice::needed() ) ? 'anar-login' : null, __( 'User tools', 'anar-toolkit' ), __( 'User tools', 'anar-toolkit' ), 'manage_options', 'anar-login-user-tools', array( $this, 'render' ) );
 	}
 
 	public function assets( $hook ) {
@@ -71,6 +72,7 @@ final class UserTools {
 		Workspace::start( __( 'User tools', 'anar-toolkit' ) );
 		?>
 		<div class="anar-user-tools" data-user-tools>
+			<?php BillingTools::render(); ?>
 			<section class="anar-card">
 				<h2><?php esc_html_e( 'Check account mobile numbers', 'anar-toolkit' ); ?></h2>
 				<p><?php esc_html_e( 'Find shared mobile numbers, inconsistent account records and numbers that need attention. Checking does not change any user data.', 'anar-toolkit' ); ?></p>
@@ -202,7 +204,7 @@ final class UserTools {
 			);
 		}
 		return array(
-			'tools' => DigitsNotice::needed(),
+			'tools' => ( class_exists( 'WooCommerce' ) || DigitsNotice::needed() ),
 			'token' => $token,
 			'done' => $job['done'],
 			'scanned' => $job['scanned'],

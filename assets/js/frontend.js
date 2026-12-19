@@ -217,6 +217,8 @@
 		let otpRequest = null;
 
 		const message = (text, type) => {
+			const link = card.querySelector('[data-billing-login]');
+			if (link) link.hidden = true;
 			notice.textContent = text || '';
 			notice.className = 'anar-notice' + (type ? ' is-' + type : '');
 			notice.hidden = !text;
@@ -396,6 +398,11 @@
 				verifying = false;
 				loading(codeSubmit, false);
 				message(error.message, 'error');
+				if (error.code === 'anar_billing_match') {
+					const link = card.querySelector('[data-billing-login]');
+					if (link) { link.hidden = false; link.focus(); }
+					return;
+				}
 				codeInput.classList.remove('is-invalid');
 				void codeInput.offsetWidth; // Restart the shake animation.
 				codeInput.classList.add('is-invalid');

@@ -27,7 +27,7 @@ final class Workspace {
 		$commerce = 'anar-toolkit-commerce' === $page || (bool) Features::current_module();
 		$tabs = Features::workspace_tabs();
 		$settings_tabs = array_flip( Features::settings_tabs() );
-		$user_tools = DigitsNotice::needed();
+		$user_tools = ( class_exists( 'WooCommerce' ) || DigitsNotice::needed() );
 		$groups = array(
 			__( 'Features', 'anar-toolkit' ) => array( 'features' => __( 'Features', 'anar-toolkit' ) ),
 			__( 'Sign-in and accounts', 'anar-toolkit' ) => array( 'setup' => __( 'Quick start', 'anar-toolkit' ), 'general' => __( 'Sign-in methods', 'anar-toolkit' ), 'accounts' => __( 'Registration and accounts', 'anar-toolkit' ), 'display' => __( 'Form and display', 'anar-toolkit' ), 'security' => __( 'Security', 'anar-toolkit' ) ),

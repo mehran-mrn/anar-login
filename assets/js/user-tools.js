@@ -77,3 +77,101 @@
 	} );
 	lock( false );
 }() );
+
+(() => {
+	'use strict';
+	const panel = document.querySelector('[data-billing-tools]');
+	if (!panel || !window.AnarUserTools) return;
+	const config = window.AnarUserTools;
+	const labels = JSON.parse(panel.dataset.billingTools);
+	const status = panel.querySelector('[role=status]');
+	const list = panel.querySelector('ul');
+	const [scan, pause, resume, sync, download] = panel.querySelectorAll('button');
+	let rows, cursor, queue, paused, running;
+	const review = row => ['invalid', 'review'].includes(row.status);
+	const summarize = () => {
+		list.replaceChildren();
+		for (const [key, label] of Object.entries(labels)) {
+			const item = document.createElement('li');
+			item.textContent = label + ' — ' + rows.filter(row => row.status === key).length;
+			list.append(item);
+		}
+		sync.disabled = !rows.some(row => row.status === 'ready');
+		download.disabled = !rows.some(review);
+		status.textContent = config.strings.finished + ' ' + rows.length;
+	};
+	const classify = () => {
+		const owners = new Map();
+		for (const row of rows) {
+			for (const hash of [row.key, row.owner]) {
+				if (!hash) continue;
+				if (!owners.has(hash)) owners.set(hash, row.id);
+				else if (owners.get(hash) !== row.id) owners.set(hash, 0);
+			}
+		}
+		for (const row of rows) {
+			if (owners.get(row.key) === 0 || owners.get(row.owner) === 0) row.status = 'review';
+		}
+	};
+	const run = async () => {
+		if (running) return;
+		running = true;
+		paused = false;
+		scan.disabled = sync.disabled = resume.disabled = download.disabled = true;
+		pause.disabled = false;
+		try {
+			while (!paused) {
+				const body = new URLSearchParams({action: 'anar_billing_scan', nonce: config.nonce, cursor});
+				const batch = queue?.slice(0, 100);
+				if (batch) body.set('batch', JSON.stringify(Object.fromEntries(batch.map(row => [row.id, row.key]))));
+				const result = await (await fetch(config.url, {method: 'POST', body})).json();
+				if (!result.success) throw new Error();
+				const data = result.data;
+				if (batch) {
+					const updated = new Map(data.rows.map(row => [row.id, row.status]));
+					for (const row of batch) row.status = updated.get(row.id) || 'review';
+					queue.splice(0, batch.length);
+				} else {
+					rows.push(...data.rows);
+					cursor = data.cursor;
+				}
+				status.textContent = config.strings.scanning + ' ' + (queue ? rows.length - queue.length : rows.length);
+				if (queue ? !queue.length : data.done) {
+					paused = false;
+					classify();
+					summarize();
+					break;
+				}
+			}
+		} catch {
+			paused = true;
+			status.textContent = config.strings.failed;
+		} finally {
+			running = false;
+			scan.disabled = false;
+			resume.disabled = !paused;
+			pause.disabled = true;
+		}
+	};
+	scan.onclick = () => {
+		rows = [];
+		cursor = 0;
+		queue = null;
+		list.replaceChildren();
+		run();
+	};
+	pause.onclick = () => { paused = true; };
+	resume.onclick = run;
+	sync.onclick = () => {
+		queue = rows.filter(row => row.status === 'ready');
+		run();
+	};
+	download.onclick = () => {
+		const csv = ['ID,Status', ...rows.filter(review).map(row => row.id + ',' + labels[row.status])].join('\r\n');
+		const link = document.createElement('a');
+		link.href = URL.createObjectURL(new Blob(['\ufeff', csv], {type: 'text/csv;charset=utf-8'}));
+		link.download = 'anar-review.csv';
+		link.click();
+		setTimeout(() => URL.revokeObjectURL(link.href), 5000);
+	};
+})();

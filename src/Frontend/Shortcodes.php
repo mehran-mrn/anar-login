@@ -139,7 +139,7 @@ final class Shortcodes {
 
 		ob_start();
 		?>
-		<?php echo FormView::open( $this->settings, 'anar-login-card', $atts['redirect'], __( 'Welcome', 'anar-toolkit' ), $field['intro'], $code_login ? '' : __( 'Google sign-in', 'anar-toolkit' ) ); // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped -- Shared frame escapes its values. ?>
+		<?php echo FormView::open( $this->settings, 'anar-login-card', $atts['redirect'], $this->settings->get( 'form_title' ) ?: __( 'Welcome', 'anar-toolkit' ), $code_login && $this->settings->get( 'form_intro' ) ? $this->settings->get( 'form_intro' ) : $field['intro'], $code_login ? '' : __( 'Google sign-in', 'anar-toolkit' ) ); // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped -- Shared frame escapes its values. ?>
 				<?php echo Passkeys::button(); // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped -- Shared renderer escapes attributes and text. ?>
 				<?php if ( $code_login ) : ?>
 				<form class="anar-form anar-form--identity" novalidate>
@@ -163,11 +163,12 @@ final class Shortcodes {
 					</div>
 					<input class="anar-hp" type="text" name="website" tabindex="-1" autocomplete="off" aria-hidden="true">
 					<button class="anar-btn anar-btn--primary" type="submit">
-						<span><?php esc_html_e( 'Send login code', 'anar-toolkit' ); ?></span>
+						<span><?php echo esc_html( $this->settings->get( 'form_send' ) ?: __( 'Send login code', 'anar-toolkit' ) ); ?></span>
 						<svg viewBox="0 0 24 24" aria-hidden="true"><path d="m9.3 5.3 1.4 1.4L6.4 11H20v2H6.4l4.3 4.3-1.4 1.4L2.6 12l6.7-6.7Z"/></svg>
 					</button>
 				</form>
 
+				<a hidden class="anar-btn anar-btn--soft" data-billing-login href="<?php echo esc_url( add_query_arg( 'anar_password', 1, wp_login_url( add_query_arg( 'action', 'anar_security', wp_login_url() ) ) ) ); ?>"><?php esc_html_e( 'Sign in to verify my number', 'anar-toolkit' ); ?></a>
 				<form class="anar-form anar-form--code" hidden novalidate>
 					<button class="anar-auth__back" type="button">
 						<svg viewBox="0 0 24 24" aria-hidden="true"><path d="m14.7 5.3-1.4 1.4 4.3 4.3H4v2h13.6l-4.3 4.3 1.4 1.4 6.7-6.7-6.7-6.7Z"/></svg>
@@ -185,7 +186,7 @@ final class Shortcodes {
 						<span><?php esc_html_e( 'Keep me signed in on this device', 'anar-toolkit' ); ?></span>
 					</label>
 					<button class="anar-btn anar-btn--primary" type="submit">
-						<span><?php esc_html_e( 'Verify and sign in', 'anar-toolkit' ); ?></span>
+						<span><?php echo esc_html( $this->settings->get( 'form_verify' ) ?: __( 'Verify and sign in', 'anar-toolkit' ) ); ?></span>
 						<svg viewBox="0 0 24 24" aria-hidden="true"><path d="m9.3 5.3 1.4 1.4L6.4 11H20v2H6.4l4.3 4.3-1.4 1.4L2.6 12l6.7-6.7Z"/></svg>
 					</button>
 					<button class="anar-resend" type="button" disabled><span><?php esc_html_e( 'Resend code', 'anar-toolkit' ); ?></span> <time class="anar-resend__timer" aria-hidden="true"></time></button>

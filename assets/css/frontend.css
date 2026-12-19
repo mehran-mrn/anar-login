@@ -214,6 +214,7 @@ body.anar-wp-login .anar-registration .mrnf-form {
 	gap: 12px;
 }
 
+[data-billing-login][hidden],
 .anar-form[hidden],
 .anar-panel__view[hidden] {
 	display: none !important;

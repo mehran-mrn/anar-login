@@ -1,5 +1,11 @@
 # Changelog
 
+## 2.1.0 - 2026-12-19
+
+* Match WooCommerce billing numbers before creating mobile accounts. Require account ownership and mobile verification for self-service linking.
+* Scan in batches, export conflicts, sync suggestions and review sign-in numbers in user profiles.
+* Customize form fonts, spacing, width, headings and buttons with live previews and a design reset.
+
 ## 2.0.10 - 2026-12-17
 
 * Publish the Faraz SMS fix to WordPress.org after correcting test formatting in 2.0.9.

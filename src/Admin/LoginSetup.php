@@ -35,7 +35,7 @@ final class LoginSetup {
 				$result['form_logo_url'] = esc_url_raw( $draft['form_logo_url'], array( 'https', 'http' ) );
 			}
 		}
-		return $result;
+		return array_merge( $result, \Anar\Login\Frontend\FormStyle::design( $draft ) );
 	}
 
 	/**

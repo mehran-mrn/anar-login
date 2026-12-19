@@ -1,5 +1,5 @@
 msgid ""
-msgstr "Project-Id-Version: Anar SMS Toolkit 2.0.10\nLanguage: fa_IR\nMIME-Version: 1.0\nContent-Type: text/plain; charset=UTF-8\nContent-Transfer-Encoding: 8bit\nPlural-Forms: nplurals=2; plural=(n > 1);\nX-Domain: anar-toolkit\n"
+msgstr "Project-Id-Version: Anar SMS Toolkit 2.1.0\nLanguage: fa_IR\nMIME-Version: 1.0\nContent-Type: text/plain; charset=UTF-8\nContent-Transfer-Encoding: 8bit\nPlural-Forms: nplurals=2; plural=(n > 1);\nX-Domain: anar-toolkit\n"
 
 msgid "%1$d of %2$d steps complete"
 msgstr "%1$d از %2$d مرحله کامل شده"
@@ -436,6 +436,9 @@ msgstr "کمپین‌های مشتریان انار"
 msgid "Anar customer gift"
 msgstr "هدیهٔ مشتری انار"
 
+msgid "Anar default"
+msgstr "پیش‌فرض انار"
+
 msgid "Anar payment notifications"
 msgstr "اعلان پرداخت انار"
 
@@ -456,6 +459,9 @@ msgstr "رهگیری مرسولهٔ انار"
 
 msgid "Anar sign-in button"
 msgstr "دکمهٔ ورود انار"
+
+msgid "Anar sign-in details"
+msgstr "اطلاعات ورود انار"
 
 msgid "Anar sign-in form"
 msgstr "فرم ورود انار"
@@ -592,6 +598,9 @@ msgstr "متغیرهای قابل استفاده در این پیام"
 msgid "Average rating out of 5"
 msgstr "میانگین امتیاز از ۵"
 
+msgid "Awaiting owner verification"
+msgstr "در انتظار تأیید صاحب حساب"
+
 msgid "BUILD LASTING CONNECTIONS"
 msgstr "ارتباطی ماندگار با مشتری"
 
@@ -666,6 +675,9 @@ msgstr "زرشکی و کرم"
 
 msgid "Bill to"
 msgstr "صورتحساب برای"
+
+msgid "Billing number"
+msgstr "شماره صورتحساب"
 
 msgid "Birthday greetings"
 msgstr "تبریک تولد"
@@ -1008,6 +1020,9 @@ msgstr "پاسخ خود را انتخاب کنید"
 
 msgid "Choose one delivery method for this message."
 msgstr "برای هر پیام یکی از این دو روش ارسال را انتخاب کنید."
+
+msgid "Choose one valid, unique number and confirm ownership before linking."
+msgstr "یک شماره معتبر و غیرتکراری انتخاب و مالکیت آن را تأیید کنید."
 
 msgid "Choose separate limits to let a customer play each game once a day. Existing installations keep their shared limit until you change this setting. Attempts already used today still count."
 msgstr "برای اینکه مشتری بتواند روزانه یک بار در هر بازی شرکت کند، سهمیهٔ مستقل را انتخاب کنید. تنظیم قبلی تا زمان تغییر شما حفظ می‌شود. نوبت‌های استفاده‌شدهٔ امروز همچنان محاسبه می‌شوند."
@@ -1494,6 +1509,9 @@ msgstr "CSS اختصاصی پاپ‌آپ ورود"
 
 msgid "Custom accent color"
 msgstr "رنگ اصلی دلخواه"
+
+msgid "Custom font"
+msgstr "فونت دلخواه"
 
 msgid "Custom gateway"
 msgstr "درگاه سفارشی"
@@ -1990,6 +2008,9 @@ msgstr "کالاهای حراج‌شده مستثنا شوند"
 msgid "Excluded product IDs"
 msgstr "شناسهٔ کالاهای مستثنا"
 
+msgid "Existing Digits record"
+msgstr "دارای سابقه در دیجیتس"
+
 msgid "Existing coupon code"
 msgstr "کد تخفیف موجود"
 
@@ -1998,6 +2019,9 @@ msgstr "منقضی"
 
 msgid "Export masked campaign report (CSV)"
 msgstr "خروجی گزارش پوشیدهٔ کمپین‌ها (CSV)"
+
+msgid "Export review CSV"
+msgstr "خروجی CSV موارد نیازمند بررسی"
 
 msgid "Extra permissions are enabled."
 msgstr "مجوزهای اضافی فعال هستند."
@@ -2092,6 +2116,12 @@ msgstr "مبلغ ثابت سبد"
 msgid "Follow each cart back to purchase."
 msgstr "مسیر هر سبد را تا خرید دنبال کنید."
 
+msgid "Font name already loaded on the site"
+msgstr "نام فونتی که در سایت بارگذاری شده است"
+
+msgid "Font weight (100–900)"
+msgstr "وزن فونت (۱۰۰ تا ۹۰۰)"
+
 msgid "For Bale, open the Messengers category in Service providers, complete the Bale connection and save. Bale sends verification codes without an SMS message template."
 msgstr "برای بله، در «سرویس‌دهنده‌ها» دستهٔ «پیام‌رسان‌ها» را باز کنید و اطلاعات اتصال بله را تکمیل و ذخیره کنید. بله کد تأیید را بدون الگوی پیامکی ارسال می‌کند."
 
@@ -2143,11 +2173,17 @@ msgstr "پس‌زمینه فرم"
 msgid "Form fields"
 msgstr "فیلدهای فرم"
 
+msgid "Form font"
+msgstr "فونت فرم"
+
 msgid "Form logo"
 msgstr "لوگوی فرم"
 
 msgid "Form radius (px)"
 msgstr "گردی گوشه فرم (پیکسل)"
+
+msgid "Form width (px)"
+msgstr "عرض فرم (پیکسل)"
 
 msgid "Free game attempts per customer / day"
 msgstr "تعداد بازی رایگان هر مشتری در روز"
@@ -2350,6 +2386,9 @@ msgstr "خریدتان چطور بود؟ بازخورد خود را با ما ب
 msgid "I chose another plugin"
 msgstr "افزونه دیگری انتخاب کردم"
 
+msgid "I verified the account owner and control of this number independently. Replace the sign-in number and end existing sessions."
+msgstr "مالکیت حساب و شماره را جداگانه بررسی و تأیید کرده‌ام. شماره ورود جایگزین و نشست‌های فعال بسته شوند."
+
 msgid "I verified the requester and confirm erasure of the displayed records."
 msgstr "هویت درخواست‌کننده را بررسی کرده‌ام و حذف سوابق نمایش‌داده‌شده را تأیید می‌کنم."
 
@@ -2449,6 +2488,12 @@ msgstr "شناسهٔ دسته‌های مشمول (خالی یعنی همه)"
 msgid "Included product IDs (blank = all)"
 msgstr "شناسهٔ کالاهای مشمول (خالی یعنی همه)"
 
+msgid "Inherit theme font"
+msgstr "استفاده از فونت قالب"
+
+msgid "Inner spacing (px)"
+msgstr "فاصله داخلی (پیکسل)"
+
 msgid "Input radius (px)"
 msgstr "گردی گوشه ورودی (پیکسل)"
 
@@ -2463,6 +2508,9 @@ msgstr "شماره‌های بین‌المللی و محدودیت‌های ت�
 
 msgid "International numbers use +countrycode. Existing Iranian numbers remain valid. No geolocation request or flag images are loaded."
 msgstr "شماره بین‌المللی با + و کد کشور وارد می‌شود. شماره‌های ایرانی قبلی همچنان معتبرند. درخواست مکان‌یابی یا تصویر پرچم بارگذاری نمی‌شود."
+
+msgid "Invalid billing number"
+msgstr "شماره صورتحساب نامعتبر"
 
 msgid "Invalid, unsupported or inconsistent mobile number"
 msgstr "شماره نامعتبر، پشتیبانی‌نشده یا اطلاعات ناسازگار"
@@ -2562,6 +2610,9 @@ msgstr "آخرین بررسی موفق %s پیش"
 
 msgid "Last test accepted by the provider; handset delivery is not confirmed."
 msgstr "پنل، آخرین ارسال آزمایشی را پذیرفته است؛ دریافت پیام روی گوشی هنوز تأیید نشده است."
+
+msgid "Leave blank for defaults. Theme fonts may only appear on the site."
+msgstr "برای استفاده از مقادیر پیش‌فرض، کادرها را خالی بگذارید. فونت قالب ممکن است فقط در خود سایت نمایش داده شود."
 
 msgid "Leave empty to use the account page or home page."
 msgstr "خالی بگذارید تا صفحه پنل یا خانه استفاده شود."
@@ -2995,6 +3046,9 @@ msgstr "در حال حاضر بخش فعالی از این حساب برای ا�
 msgid "No backup"
 msgstr "بدون پشتیبان"
 
+msgid "No billing number"
+msgstr "بدون شماره صورتحساب"
+
 msgid "No completed test result was received. Check the Google tab and try again. An unfinished test does not confirm a connection."
 msgstr "نتیجه کامل تست دریافت نشد. تب گوگل را بررسی و دوباره تلاش کنید. تست ناتمام به معنی تأیید اتصال نیست."
 
@@ -3051,6 +3105,9 @@ msgstr "تنظیم نشده"
 
 msgid "Not connected to this account"
 msgstr "به این حساب متصل نیست"
+
+msgid "Not linked"
+msgstr "متصل نشده"
 
 msgid "Not selected"
 msgstr "انتخاب نشده"
@@ -3571,6 +3628,9 @@ msgstr "قبلی"
 msgid "Previous step"
 msgstr "مرحلهٔ قبل"
 
+msgid "Previously linked"
+msgstr "از قبل متصل شده"
+
 msgid "Primary mobile service"
 msgstr "سرویس اصلی کد موبایل"
 
@@ -3696,6 +3756,9 @@ msgstr "مسیر بازگشت به خرید"
 
 msgid "Raw OTPs are never stored in the database."
 msgstr "OTP خام هرگز در دیتابیس ذخیره نمی‌شود."
+
+msgid "Ready for verification"
+msgstr "آماده تأیید"
 
 msgid "Ready to test"
 msgstr "آمادهٔ تست"
@@ -3877,6 +3940,9 @@ msgstr "ثبت‌نام به دلیل نبود نقش امن برای کاربر
 msgid "Reload saved message"
 msgstr "دریافت آخرین نسخهٔ ذخیره‌شده"
 
+msgid "Reload the profile and review the current numbers before saving."
+msgstr "صفحه کاربر را دوباره بارگذاری کنید و پیش از ذخیره، شماره‌های فعلی را بررسی کنید."
+
 msgid "Reminder contact details"
 msgstr "اطلاعات مخاطب یادآوری"
 
@@ -3954,6 +4020,9 @@ msgstr "فاصله ارسال مجدد"
 
 msgid "Reserved and spent from this pool: %1$s %2$s."
 msgstr "مجموع تعهد و مصرف این مخزن: %1$s %2$s."
+
+msgid "Restore design defaults"
+msgstr "بازگردانی تنظیمات ظاهری پیش‌فرض"
 
 msgid "Result"
 msgstr "نتیجه"
@@ -4213,6 +4282,12 @@ msgstr "ثبت شد. پس از موجود شدن این کالا یک‌بار �
 msgid "Saving…"
 msgstr "در حال ذخیره…"
 
+msgid "Scan billing numbers"
+msgstr "اسکن شماره‌های صورتحساب"
+
+msgid "Scan first. Sync suggests matching numbers in account security for verification. It never grants access or overwrites linked numbers. Pause and resume in this tab."
+msgstr "ابتدا اسکن کنید. همگام‌سازی، شماره‌های منطبق را برای تأیید در بخش امنیت حساب پیشنهاد می‌دهد. این کار دسترسی ورود نمی‌دهد و شماره‌های متصل را تغییر نمی‌دهد. می‌توانید عملیات را در همین زبانه متوقف و ادامه دهید."
+
 msgid "Scan this QR code with your authenticator app, or enter the setup key below. Then enter the six-digit code from the app."
 msgstr "این کد را با برنامهٔ رمزساز اسکن کنید یا کلید زیر را در برنامه وارد کنید. سپس کد شش‌رقمی برنامه را بنویسید."
 
@@ -4323,6 +4398,9 @@ msgstr "از ویرایشگر پیام یک ارسال آزمایشی انجام
 
 msgid "Send a test to your own phone, then sign in from a private window with each enabled method. A provider acceptance does not confirm receipt on the phone."
 msgstr "یک پیام آزمایشی به شماره خودتان بفرستید، سپس در یک پنجره خصوصی با هر روش فعال وارد شوید. پذیرش درخواست توسط سرویس‌دهنده به معنای رسیدن پیام به گوشی نیست."
+
+msgid "Send button text"
+msgstr "متن دکمه ارسال"
 
 msgid "Send code to the new number"
 msgstr "ارسال کد به شمارهٔ جدید"
@@ -4462,6 +4540,9 @@ msgstr "تنظیمات مشترک بازاریابی"
 msgid "Shared campaign settings saved."
 msgstr "تنظیمات مشترک بازاریابی ذخیره شد."
 
+msgid "Shared or conflicting number"
+msgstr "شماره مشترک یا دارای مغایرت"
+
 msgid "Shared play and reward settings"
 msgstr "تنظیمات مشترک بازی‌ها و جایزه"
 
@@ -4549,6 +4630,12 @@ msgstr "برای تأیید شمارهٔ همراه، ابتدا وارد حسا
 msgid "Sign in to play"
 msgstr "ورود برای بازی"
 
+msgid "Sign in to verify my number"
+msgstr "ورود برای تأیید شماره"
+
+msgid "Sign in to your existing account with your password, then verify the mobile number in account security. Contact the store if you need help."
+msgstr "با رمز عبور وارد حساب قبلی خود شوید و در بخش امنیت حساب، موبایل را تأیید کنید. اگر به کمک نیاز دارید با فروشگاه تماس بگیرید."
+
 msgid "Sign in with a Google account, alone or alongside other methods."
 msgstr "ورود با حساب گوگل، به‌تنهایی یا در کنار روش‌های دیگر."
 
@@ -4615,6 +4702,9 @@ msgstr "ظاهر فرم ورود"
 msgid "Sign-in icon only"
 msgstr "فقط آیکون ورود"
 
+msgid "Sign-in instructions"
+msgstr "راهنمای ورود"
+
 msgid "Sign-in is temporarily unavailable. Please contact the site administrator."
 msgstr "ورود موقتاً در دسترس نیست. لطفاً با مدیر سایت تماس بگیرید."
 
@@ -4623,6 +4713,9 @@ msgstr "روش ورود"
 
 msgid "Sign-in methods"
 msgstr "روش‌های ورود"
+
+msgid "Sign-in number"
+msgstr "شماره ورود"
 
 msgid "Sign-in protection"
 msgstr "امنیت ورود"
@@ -4801,6 +4894,9 @@ msgstr "پشتیبانی و پیشنهادها"
 msgid "Support report"
 msgstr "گزارش پشتیبانی"
 
+msgid "Sync eligible suggestions"
+msgstr "همگام‌سازی شماره‌های پیشنهادی"
+
 msgid "Sync your customer history"
 msgstr "همگام‌سازی تاریخچهٔ مشتریان"
 
@@ -4863,6 +4959,9 @@ msgstr "متن بالای بازی"
 
 msgid "Text color"
 msgstr "رنگ متن"
+
+msgid "Text size (px)"
+msgstr "اندازه متن (پیکسل)"
 
 msgid "Texts customers or store administrators about selected WooCommerce order events, such as payment, shipping, or a change of status."
 msgstr "برای رویدادهای انتخاب‌شدهٔ سفارش ووکامرس، مثل پرداخت، ارسال مرسوله یا تغییر وضعیت، به مشتری یا مدیر فروشگاه پیامک می‌فرستد."
@@ -5233,6 +5332,9 @@ msgstr "امکان اتصال این شماره به حساب شما وجود ن
 msgid "This number has stopped messages. Contact the store to change that preference."
 msgstr "این شماره دریافت پیام را متوقف کرده است. برای تغییر این انتخاب با فروشگاه تماس بگیرید."
 
+msgid "This number needs review. Contact the store before registering."
+msgstr "این شماره به بررسی نیاز دارد. لطفاً پیش از ثبت‌نام با فروشگاه تماس بگیرید."
+
 msgid "This play has already been reserved. Reload before starting another."
 msgstr "این نوبت بازی قبلاً رزرو شده است. پیش از شروع نوبت دیگر، صفحه را تازه کنید."
 
@@ -5316,6 +5418,9 @@ msgstr "برای ایجاد حساب، از فرم ثبت‌نام استفاد�
 
 msgid "To send plain text, save your sender number in SMS connection settings."
 msgstr "برای ارسال متنی، شمارهٔ فرستنده را در تنظیمات اتصال پیامک ذخیره کنید."
+
+msgid "To stop SMS sign-in, enable another method and turn off SMS here. To keep your current login form, disable the sign-in module under Features. Other modules remain available."
+msgstr "برای غیرفعال‌کردن ورود پیامکی، ابتدا یک روش دیگر را فعال و سپس پیامک را خاموش کنید. برای حفظ فرم ورود فعلی سایت، ماژول ورود را در بخش امکانات خاموش کنید. سایر ماژول‌ها در دسترس می‌مانند."
 
 msgid "Today"
 msgstr "امروز"
@@ -5404,6 +5509,9 @@ msgstr "دو شورت‌کد سبک، سازگار با ویرایشگر کلا�
 msgid "Two-step verification"
 msgstr "ورود دومرحله‌ای"
 
+msgid "Typography, spacing and text"
+msgstr "فونت، فاصله‌ها و متن فرم"
+
 msgid "Unavailable for SMS"
 msgstr "برای پیامک قابل استفاده نیست"
 
@@ -5475,6 +5583,9 @@ msgstr "استفاده از مسیر ارسال کد موبایل"
 
 msgid "Use the same SMS settings as the sign-in code"
 msgstr "استفاده از تنظیمات ارسال پیامک کد ورود"
+
+msgid "Use the saved billing number"
+msgstr "استفاده از شماره ذخیره‌شده صورتحساب"
 
 msgid "Use the sign-in SMS provider"
 msgstr "استفاده از پنل پیامکی ورود"
@@ -5563,6 +5674,9 @@ msgstr "نام الگوی Verify Lookup"
 msgid "Verify and sign in"
 msgstr "تأیید و ورود"
 
+msgid "Verify button text"
+msgstr "متن دکمه تأیید"
+
 msgid "Verify code and continue purchase"
 msgstr "تأیید کد و ادامه خرید"
 
@@ -5610,6 +5724,9 @@ msgstr "رمز عبور وب‌سرویس"
 
 msgid "Welcome"
 msgstr "خوش آمدید"
+
+msgid "Welcome title"
+msgstr "عنوان خوشامدگویی"
 
 msgid "Welcome! What should we call you?"
 msgstr "خوش آمدید! شما را چه صدا کنیم؟"
@@ -5667,6 +5784,9 @@ msgstr "ووکامرس"
 
 msgid "WooCommerce My Account"
 msgstr "حساب کاربری ووکامرس"
+
+msgid "WooCommerce mobile matching"
+msgstr "تطبیق شماره موبایل کاربران ووکامرس"
 
 msgid "WordPress export and erasure tools can locate reminders by the optional saved email. For a phone-only request, verify the requester first and remove that number here. This removes local reminder data and queue entries, not WooCommerce orders or records already held by the SMS provider."
 msgstr "ابزارهای برون‌بری و حذف اطلاعات وردپرس با ایمیل اختیاری ثبت‌شده، یادآوری‌ها را پیدا می‌کنند. برای درخواست مبتنی بر شماره، ابتدا هویت درخواست‌کننده را بررسی و سپس شماره را اینجا حذف کنید. داده‌های محلی یادآوری و صف حذف می‌شوند؛ سفارش‌های ووکامرس و سوابق ذخیره‌شده در پنل پیامکی باقی می‌مانند."

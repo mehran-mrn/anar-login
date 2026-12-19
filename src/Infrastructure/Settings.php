@@ -70,6 +70,16 @@ final class Settings {
 			'form_text_color' => '#20151a',
 			'form_border_color' => '#eee7e9',
 			'form_radius' => 28,
+			'form_font' => 'default',
+			'form_family' => '',
+			'form_size' => '',
+			'form_weight' => '',
+			'form_width' => '',
+			'form_padding' => '',
+			'form_title' => '',
+			'form_intro' => '',
+			'form_send' => '',
+			'form_verify' => '',
 			'form_border_width' => 1,
 			'form_input_radius' => 14,
 			'form_custom_css' => '',
@@ -355,6 +365,7 @@ final class Settings {
 		foreach ( array( 'form_radius' => 48, 'form_border_width' => 5, 'form_input_radius' => 32 ) as $key => $max ) {
 			$output[ $key ] = max( 0, min( $max, (int) ( $input[ $key ] ?? $current[ $key ] ) ) );
 		}
+		$output = array_replace( $output, \Anar\Login\Frontend\FormStyle::design( array_replace( $current, $input ) ) );
 		$output['form_custom_css'] = \Anar\Login\Frontend\FormStyle::sanitize( $input['form_custom_css'] ?? $current['form_custom_css'] );
 		foreach ( array( 'allowed_phone_prefixes', 'blocked_phones', 'blocked_email_domains' ) as $key ) {
 			$output[ $key ] = sanitize_textarea_field( substr( (string) ( $input[ $key ] ?? $current[ $key ] ), 0, 10000 ) );

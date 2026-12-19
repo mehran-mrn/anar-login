@@ -446,7 +446,8 @@ final class AccountSecurity {
 			if ( $identity || $enabled ) {
 				echo '<p><small>' . esc_html__( 'To change it, first enter the verification or authenticator code above, then the new number.', 'anar-toolkit' ) . '</small></p>';
 			}
-			echo '<label for="anar-new-phone">' . esc_html__( 'New mobile number', 'anar-toolkit' ) . '</label><input type="tel" class="input" id="anar-new-phone" name="new_phone" autocomplete="tel" inputmode="tel" dir="ltr"><button class="anar-btn anar-btn--soft" name="operation" value="phone_send" formnovalidate>' . esc_html__( 'Send code to the new number', 'anar-toolkit' ) . '</button>';
+			$suggested = $current ? '' : \Anar\Login\Support\BillingPhones::suggestion( $user->ID );
+			echo '<label for="anar-new-phone">' . esc_html__( 'New mobile number', 'anar-toolkit' ) . '</label><input type="tel" class="input" id="anar-new-phone" name="new_phone" value="' . esc_attr( $suggested ) . '" autocomplete="tel" inputmode="tel" dir="ltr"><button class="anar-btn anar-btn--soft" name="operation" value="phone_send" formnovalidate>' . esc_html__( 'Send code to the new number', 'anar-toolkit' ) . '</button>';
 			$sessions = \WP_Session_Tokens::get_instance( $user->ID )->get_all();
 			if ( count( $sessions ) > 1 ) {
 				echo '<h3>' . esc_html__( 'Signed-in devices', 'anar-toolkit' ) . '</h3><ul class="anar-sessions">';

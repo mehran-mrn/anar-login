@@ -153,6 +153,8 @@ final class PhoneDirectory {
 		if ( ! update_user_meta( $user_id, self::META_KEY, $phone ) ) {
 			return false;
 		}
+		update_user_meta( $user_id, '_anar_link_source', sanitize_key( $source ) );
+		delete_user_meta( $user_id, BillingPhones::PENDING );
 		do_action( 'anar_login_phone_identity_linked', $user_id, $source );
 
 		return true;
