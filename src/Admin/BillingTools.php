@@ -35,11 +35,21 @@ final class BillingTools {
 		$linked = get_user_meta( $user->ID, PhoneDirectory::META_KEY, true );
 		$billing = get_user_meta( $user->ID, 'billing_phone', true );
 		$source = get_user_meta( $user->ID, '_anar_link_source', true );
+		$sources = array(
+			'admin' => __( 'Verified by administrator', 'anar-toolkit' ),
+			'admin-billing' => __( 'Billing number verified by administrator', 'anar-toolkit' ),
+			'otp' => __( 'Verified at sign-in', 'anar-toolkit' ),
+			'account_change' => __( 'Verified in account security', 'anar-toolkit' ),
+			'digits_phone' => 'Digits',
+			'digits-migration' => 'Digits',
+			'mrn_forms' => 'MRN Forms',
+			'game_verification' => __( 'Verified in a game', 'anar-toolkit' ),
+		);
 		wp_nonce_field( 'anar-profile-' . $user->ID . '-' . self::snapshot( $user->ID ), 'anar_phone_nonce', false );
 		?>
 		<h2 id="anar-phone"><?php esc_html_e( 'Anar sign-in details', 'anar-toolkit' ); ?></h2>
 		<p><?php esc_html_e( 'Sign-in number', 'anar-toolkit' ); ?> <bdi><?php echo esc_html( $linked ?: '—' ); ?></bdi>
-		<?php echo esc_html( $linked ? ( $source ?: __( 'Previously linked', 'anar-toolkit' ) ) : __( 'Not linked', 'anar-toolkit' ) ); ?></p>
+		<?php echo esc_html( $linked ? ( $sources[ $source ] ?? __( 'Previously linked', 'anar-toolkit' ) ) : __( 'Not linked', 'anar-toolkit' ) ); ?></p>
 		<p><?php esc_html_e( 'Billing number', 'anar-toolkit' ); ?> <bdi><?php echo esc_html( $billing ); ?></bdi></p>
 		<?php if ( get_current_user_id() === (int) $user->ID ) : ?>
 			<a href="<?php echo esc_url( add_query_arg( 'action', 'anar_security', wp_login_url() ) ); ?>"><?php esc_html_e( 'Account security', 'anar-toolkit' ); ?></a>

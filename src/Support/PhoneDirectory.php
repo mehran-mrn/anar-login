@@ -70,7 +70,7 @@ final class PhoneDirectory {
 				AND (candidate.meta_key = %s OR NOT EXISTS (
 					SELECT 1 FROM %i AS canonical WHERE canonical.user_id = candidate.user_id AND canonical.meta_key = %s AND canonical.meta_value <> ''
 				))
-				ORDER BY FIELD(candidate.meta_key, $key_list), candidate.umeta_id LIMIT %d",
+				GROUP BY candidate.user_id, candidate.meta_key ORDER BY FIELD(candidate.meta_key, $key_list), MIN(candidate.umeta_id) LIMIT %d",
 				array_merge( array( $wpdb->usermeta ), $keys, $values, array( absint( $exclude ), self::META_KEY, $wpdb->usermeta, self::META_KEY ), $keys, array( max( 1, absint( $limit ) ) * count( $keys ) ) )
 			)
 		);

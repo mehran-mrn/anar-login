@@ -99,7 +99,7 @@ try {
 	$assert( is_wp_error( \Anar\Login\Support\BillingPhones::guard( $mobile ) ), 'Billing match did not prevent registration.' );
 	$assert( ! PhoneDirectory::find( $mobile ), 'Billing number authorized sign-in.' );
 	update_user_meta( $billing, \Anar\Login\Support\BillingPhones::PENDING, \Anar\Login\Support\BillingPhones::fingerprint( $mobile ) );
-	$assert( $mobile === \Anar\Login\Support\BillingPhones::suggestion( $billing ), 'Expected a suggestion for the owner.' );
+	$assert( '+989000012349' === \Anar\Login\Support\BillingPhones::suggestion( $billing ), 'Expected a suggestion for the owner.' );
 	$shared = $create( array( 'billing_phone' => '۰۹۰۰ ۰۰۱ ۲۳۴۹' ) );
 	$assert( 'anar_phone_review' === \Anar\Login\Support\BillingPhones::guard( $mobile )->get_error_code(), 'Shared billing number accepted.' );
 	$assert( '' === \Anar\Login\Support\BillingPhones::suggestion( $billing ), 'Shared number was suggested.' );

@@ -1,4 +1,9 @@
 {
+  "Verified by administrator": "تأیید دستی مدیر",
+  "Billing number verified by administrator": "شماره صورتحساب با تأیید مدیر",
+  "Verified at sign-in": "تأییدشده هنگام ورود",
+  "Verified in account security": "تأییدشده در امنیت حساب",
+  "Verified in a game": "تأییدشده در بازی",
   "Reload the profile and review the current numbers before saving.": "صفحه کاربر را دوباره بارگذاری کنید و پیش از ذخیره، شماره‌های فعلی را بررسی کنید.",
   "Typography, spacing and text": "فونت، فاصله‌ها و متن فرم",
   "Form font": "فونت فرم",
@@ -35,7 +40,7 @@
   "Scan billing numbers": "اسکن شماره‌های صورتحساب",
   "Sync eligible suggestions": "همگام‌سازی شماره‌های پیشنهادی",
   "Export review CSV": "خروجی CSV موارد نیازمند بررسی",
-  "To stop SMS sign-in, enable another method and turn off SMS here. To keep your current login form, disable the sign-in module under Features. Other modules remain available.": "برای غیرفعال‌کردن ورود پیامکی، ابتدا یک روش دیگر را فعال و سپس پیامک را خاموش کنید. برای حفظ فرم ورود فعلی سایت، ماژول ورود را در بخش امکانات خاموش کنید. سایر ماژول‌ها در دسترس می‌مانند.",
+  "To stop SMS sign-in, enable another method and turn off SMS here. To keep your current login form, disable the sign-in module under Features. Other modules remain available.": "برای غیرفعال‌کردن ورود پیامکی، ابتدا یک روش دیگر را فعال و سپس پیامک را خاموش کنید. برای حفظ فرم ورود فعلی سایت، ماژول ورود را در بخش مدیریت قابلیت‌ها خاموش کنید. سایر ماژول‌ها در دسترس می‌مانند.",
   "This number needs review. Contact the store before registering.": "این شماره به بررسی نیاز دارد. لطفاً پیش از ثبت‌نام با فروشگاه تماس بگیرید.",
   "Sign in to verify my number": "ورود برای تأیید شماره",
   "Sign in to your existing account with your password, then verify the mobile number in account security. Contact the store if you need help.": "با رمز عبور وارد حساب قبلی خود شوید و در بخش امنیت حساب، موبایل را تأیید کنید. اگر به کمک نیاز دارید با فروشگاه تماس بگیرید."

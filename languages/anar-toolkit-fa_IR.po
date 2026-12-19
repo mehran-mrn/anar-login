@@ -679,6 +679,9 @@ msgstr "صورتحساب برای"
 msgid "Billing number"
 msgstr "شماره صورتحساب"
 
+msgid "Billing number verified by administrator"
+msgstr "شماره صورتحساب با تأیید مدیر"
+
 msgid "Birthday greetings"
 msgstr "تبریک تولد"
 
@@ -5420,7 +5423,7 @@ msgid "To send plain text, save your sender number in SMS connection settings."
 msgstr "برای ارسال متنی، شمارهٔ فرستنده را در تنظیمات اتصال پیامک ذخیره کنید."
 
 msgid "To stop SMS sign-in, enable another method and turn off SMS here. To keep your current login form, disable the sign-in module under Features. Other modules remain available."
-msgstr "برای غیرفعال‌کردن ورود پیامکی، ابتدا یک روش دیگر را فعال و سپس پیامک را خاموش کنید. برای حفظ فرم ورود فعلی سایت، ماژول ورود را در بخش امکانات خاموش کنید. سایر ماژول‌ها در دسترس می‌مانند."
+msgstr "برای غیرفعال‌کردن ورود پیامکی، ابتدا یک روش دیگر را فعال و سپس پیامک را خاموش کنید. برای حفظ فرم ورود فعلی سایت، ماژول ورود را در بخش مدیریت قابلیت‌ها خاموش کنید. سایر ماژول‌ها در دسترس می‌مانند."
 
 msgid "Today"
 msgstr "امروز"
@@ -5667,6 +5670,18 @@ msgstr "تأیید این مشخصات مجاز نیست. با مدیر سایت
 
 msgid "Verified"
 msgstr "تأییدشده"
+
+msgid "Verified at sign-in"
+msgstr "تأییدشده هنگام ورود"
+
+msgid "Verified by administrator"
+msgstr "تأیید دستی مدیر"
+
+msgid "Verified in a game"
+msgstr "تأییدشده در بازی"
+
+msgid "Verified in account security"
+msgstr "تأییدشده در امنیت حساب"
 
 msgid "Verify Lookup template name"
 msgstr "نام الگوی Verify Lookup"
