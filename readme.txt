@@ -4,7 +4,7 @@ Tags: otp, sms, social-login, woocommerce, abandoned-cart
 Requires at least: 6.2
 Tested up to: 7.2
 Requires PHP: 7.4
-Stable tag: 2.2.0
+Stable tag: 2.2.1
 License: GPLv2 or later
 License URI: https://www.gnu.org/licenses/gpl-2.0.html
 
@@ -81,6 +81,10 @@ Persian RTL translations are bundled; English LTR is supported. Anar is 100% fre
 [Read the Persian setup guide](https://github.com/mehran-mrn/anar-login/blob/main/guide-fa.txt).
 
 == Frequently Asked Questions ==
+
+= How do optional MRNWP tickets work? =
+
+Administrators can request a private ticket at [MRNWP](https://mrnwp.ir/support/). Requesting a sign-in code sends email and product to MRNWP. Guest submission needs no code. Sending a ticket shares email, name, URL, subject, messages and optional versions. Confirming the email link connects the ticket to the existing MRNWP account or creates a subscriber account. Checking public notices sends the product identifier. Automatic notice checks occur only when opted in on the support screen in this browser. The service receives the browser IP for these requests. No connection is needed for normal operation. [Privacy](https://mrnwp.ir/privacy/)
 
 = Where can I ask a question or share a suggestion? =
 
@@ -228,13 +232,9 @@ Uninstall preserves data unless deletion was explicitly enabled beforehand. It d
 5. The actual Anar login popup on an example store, available in English LTR and Persian RTL.
 6. Digit-box code entry with a masked phone number. Demonstration data; no live SMS delivery is shown.
 
-== Optional MRNWP support service ==
-
-Administrators can request a private ticket at [MRNWP](https://mrnwp.ir/support/). Requesting a sign-in code sends email and product to MRNWP. Guest submission needs no code. Sending a ticket shares email, name, URL, subject, messages and optional versions. Confirming the email link connects the ticket to the existing MRNWP account or creates a subscriber account. Checking public notices sends the product identifier. Automatic notice checks occur only when opted in on the support screen in this browser. The service receives the browser IP for these requests. No connection is needed for normal operation. [Privacy](https://mrnwp.ir/privacy/)
-
 == Changelog ==
 
-= 2.2.0 =
+= 2.2.1 =
 * Added optional private tickets and product notices.
 
 = 2.1.0 =
