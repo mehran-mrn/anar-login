@@ -3,7 +3,7 @@
  * Plugin Name:       Anar – OTP Login, Registration & WooCommerce SMS
  * Plugin URI:        https://mrnwp.ir/anar/
  * Description:       International SMS, email and social login, Telegram and WhatsApp OTP, password reset and customer communication tools for WooCommerce. <a href="https://mrnwp.ir/anar/">Support and uninstall feedback</a>.
- * Version:           2.1.0
+ * Version:           2.2.0
  * Requires at least: 6.2
  * Requires PHP:      7.4
  * Author:            Mehran Marandi
@@ -18,7 +18,7 @@
 
 defined( 'ABSPATH' ) || exit;
 
-define( 'ANAR_LOGIN_VERSION', '2.1.0' );
+define( 'ANAR_LOGIN_VERSION', '2.2.0' );
 define( 'ANAR_LOGIN_FILE', __FILE__ );
 define( 'ANAR_LOGIN_PATH', plugin_dir_path( __FILE__ ) );
 define( 'ANAR_LOGIN_URL', plugin_dir_url( __FILE__ ) );
@@ -49,3 +49,7 @@ add_action(
 		\Anar\Login\Plugin::instance()->boot();
 	}
 );
+
+if ( is_admin() ) {
+	( require __DIR__ . '/src/mrn-support/boot.php' )( __FILE__, 'anar-login', 'anar', 'انار', 'https://mrnwp.ir/anar/' );
+}
