@@ -5,17 +5,17 @@ document.querySelectorAll('.mrns[data-support]').forEach(root=>{
     let email=c.email, product=c.product, token='', offset=0, project='', state='active', q='', guest='', last=null;
     const esc=s=>String(s??'').replace(/[&<>"']/g,ch=>'&#'+ch.charCodeAt(0)+';');
     const states={open:'جدید',working:'در حال پیگیری',hold:'معلق',answered:'پاسخ داده شد',closed:'بسته'};
-    const signed=()=>!!(token||c.nonce);
+    const signed=()=>!!(c.local||token||c.nonce);
     const key=k=>storage+':'+product+':'+k;
-    function remember(value){if(c.uid)try{sessionStorage.setItem(storage,value)}catch{}}
-    if(c.uid)try{token=sessionStorage.getItem(storage)||''}catch{}
+    function remember(value){if(c.uid&&!c.local)try{sessionStorage.setItem(storage,value)}catch{}}
+    if(c.uid&&!c.local)try{token=sessionStorage.getItem(storage)||''}catch{}
     function preference(k,value){
         try{if(value!==undefined)localStorage.setItem(key(k),value);return localStorage.getItem(key(k))}catch{return null}
     }
     const button=(action,label,style='ms-soft')=>'<button type="button" class="'+style+'" data-do="'+action+'">'+label+'</button>';
     const close=()=>{dialog.close();content.replaceChildren()};
     const status=()=>dialog.open?$('dialog .ms-status'):$('.ms-status');
-    const chip=s=>'<span class="ms-chip '+s+'">'+states[s]+'</span>';
+    const chip=s=>'<span class="ms-chip '+esc(s)+'">'+states[s]+'</span>';
     const options=(values,current)=>Object.entries(values).map(([v,label])=>'<option value="'+esc(v)+'" '+(v===current?'selected':'')+'>'+esc(label)+'</option>').join('');
     const products=()=>c.uid?'':'<select name="product" aria-label="محصول">'+options(c.products,product)+'</select>';
     const input=(key,label,type='text',value='',max=100)=>'<label>'+label+'<input required type="'+type+'" name="'+key+'" value="'+esc(value)+'" maxlength="'+max+'" '+(type==='text'?'':'dir="ltr"')+'></label>';
@@ -31,10 +31,10 @@ document.querySelectorAll('.mrns[data-support]').forEach(root=>{
     async function call(op,data={}){
         const headers={'Content-Type':'application/json'};
         if(c.nonce)headers['X-WP-Nonce']=c.nonce;
-        const res=await fetch(c.url,{method:'POST',credentials:c.nonce?'same-origin':'omit',redirect:'error',referrerPolicy:'no-referrer',headers,
-            body:JSON.stringify({op,product,...(op==='news'?{}:{email,token,guest}),...data}),signal:AbortSignal.timeout(25000)});
+        const res=await fetch(c.url,{method:'POST',credentials:c.local||c.nonce?'same-origin':'omit',redirect:'error',referrerPolicy:'no-referrer',headers,
+            body:JSON.stringify(c.local?{op,...data}:{op,product,...(op==='news'?{}:{email,token,guest}),...data}),signal:AbortSignal.timeout(25000)});
         const result=await res.json();
-        if(res.status===401){token='';remember('');guest='';last=null;close();start()}
+        if(!c.local&&res.status===401){token='';remember('');guest='';last=null;close();start()}
         if(!res.ok)throw Error(result.message||'خطا در دریافت پاسخ');
         return result;
     }
@@ -73,19 +73,20 @@ document.querySelectorAll('.mrns[data-support]').forEach(root=>{
         const sites=Object.fromEntries((r.sites||[]).map(site=>[site,site.replace(/^https?:\/\//,'')]));
         const total=Number(r.total??r.items.length);
         panel.innerHTML=bar()+'<section class="ms-card">'+tabs(r.counts)+
+            (c.local?'<small>سوابق این سایت از زمان فعال شدن ذخیره محلی نمایش داده می‌شود. برای دریافت آخرین پاسخ، تیکت را باز کنید.</small>':'')+
             '<form class="ms-tools" data-op="search"><input type="search" aria-label="جستجو در تیکت‌ها" name="q" value="'+esc(q)+'" placeholder="جستجوی موضوع، پیام یا شماره…" maxlength="120">'+products()+
             (Object.keys(sites).length>1||project?'<select name="project" aria-label="پروژه">'+options({'':'همه پروژه‌ها',...sites},project)+'</select>':'')+
             '<select name="state" aria-label="وضعیت">'+options({active:'همه بازها',history:'همه وضعیت‌ها',...states},state)+'</select><button>جستجو</button></form>'+
             (r.items.length?rows(r.items):'<div class="ms-empty">تیکتی در این فهرست نیست.</div>')+
-            '<div class="ms-bar"><small>'+total+' تیکت</small><div class="ms-actions">'+(offset?button('prev','قبلی'):'')+(offset+20<total?button('next','بعدی'):'')+button('reset','پاک کردن فیلترها')+button('refresh','به‌روزرسانی')+(token?button('logout','خروج'):'')+'</div></div></section>';
+            '<div class="ms-bar"><small>'+total+' تیکت</small><div class="ms-actions">'+(offset?button('prev','قبلی'):'')+(offset+20<total?button('next','بعدی'):'')+button('reset','پاک کردن فیلترها')+button('refresh',c.local?'بازخوانی فهرست محلی':'به‌روزرسانی')+(token?button('logout','خروج'):'')+'</div></div></section>';
     }
     function create(){
         const identity=c.uid?'<div class="ms-id"><bdi>'+esc(c.site)+'</bdi><bdi>'+esc(c.email)+'</bdi></div>':
         '<div class="ms-fields"><label>محصول'+products()+'</label>'+(!c.name?input('name','نام'):'')+(!c.nonce?input('email','ایمیل پیگیری','email',email):'')+
         (project?'<bdi>'+esc(project)+'</bdi>':input('site','نشانی سایت پروژه','url','',500))+'</div>';
         modal('تیکت جدید','<form data-op="new">'+identity+input('subject','موضوع','text','',180)+'<label>شرح درخواست'+field+'</label>'+note+
-            '<div class="ms-disclosure">با ارسال تیکت، نام، ایمیل و نشانی سایت برای پیگیری'+(c.info?' و نسخه‌های زیر برای تشخیص ناسازگاری':'')+' به MRNWP فرستاده می‌شوند.'+
-            (c.info?'<bdi>'+esc(c.info)+'</bdi>':'')+(!signed()?'پس از تأیید لینک ایمیل، در صورت نیاز حساب ساخته می‌شود.':'')+'</div>'+
+            (c.local?'':'<div class="ms-disclosure">با ارسال تیکت، نام، ایمیل و نشانی سایت برای پیگیری'+(c.info?' و نسخه‌های زیر برای تشخیص ناسازگاری':'')+' به MRNWP فرستاده می‌شوند.'+
+            (c.info?'<bdi>'+esc(c.info)+'</bdi>':'')+(!signed()?'پس از تأیید لینک ایمیل، در صورت نیاز حساب ساخته می‌شود.':'')+'</div>')+
             '<div class="ms-actions"><button>ارسال تیکت</button>'+button('close','انصراف')+'</div></form>');
     }
     async function read(id){
@@ -97,6 +98,7 @@ document.querySelectorAll('.mrns[data-support]').forEach(root=>{
             (t.state==='closed'?'<p>این گفتگو بسته شده است.</p>':'<form data-op="reply" data-id="'+Number(id)+'"><textarea aria-label="پاسخ شما" name="body" required rows="3" maxlength="4000" placeholder="پاسخ خود را بنویسید…"></textarea><button>ارسال پاسخ</button></form>')+
             '</section><aside class="ms-card">'+chip(t.state)+'<small>محصول</small>'+esc(c.products[t.product])+'<small>پروژه</small><bdi>'+esc(t.site)+'</bdi><small>آخرین تغییر</small><bdi>'+esc(t.updated)+'</bdi>'+
             (!signed()?'<p class="ms-warning">'+(last.sent===false?'ارسال لینک ناموفق بود.':'برای نگهداری این تیکت در سوابق، لینک ایمیل را تأیید کنید.')+' دسترسی مهمان محدود به همین صفحه است.</p>':'')+'</aside></div>';
+        if(r.cached)status().textContent='به‌روزرسانی انجام نشد. آخرین نسخه ذخیره‌شده در این سایت را می‌بینید.';
         const thread=$('.ms-thread');thread.scrollTop=thread.scrollHeight;
     }
     let notices=[];
@@ -168,6 +170,6 @@ document.querySelectorAll('.mrns[data-support]').forEach(root=>{
             }
         });
     });
-    start();
+    if(!c.local)start();else panel.innerHTML=bar();
     run(async()=>{if(signed())await list();if(preference('auto')==='1')await checkNews()});
 });

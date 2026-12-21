@@ -8,12 +8,13 @@
 defined( 'ABSPATH' ) || exit;
 
 return static function ( $file, $menu, $product, $label, $guide ) {
+	( require __DIR__ . '/local.php' )( $product );
 	$slug = 'anar' === $product ? 'anar-toolkit-support' : $menu . '-support';
 	add_action(
 		'admin_enqueue_scripts',
 		static function () use ( $file, $slug ) {
 			if ( ( $GLOBALS['plugin_page'] ?? '' ) === $slug ) {
-				wp_enqueue_style( 'mrns-client-v2', plugin_dir_url( $file ) . 'assets/mrn-support/support.css', array(), '1.2.0' );
+				wp_enqueue_style( 'mrns-client-v2', plugin_dir_url( $file ) . 'assets/mrn-support/support.css', array(), '1.3.0' );
 			}
 		}
 	);
@@ -23,17 +24,22 @@ return static function ( $file, $menu, $product, $label, $guide ) {
 			if ( ! current_user_can( 'manage_options' ) ) {
 				return;
 			}
-			$user    = wp_get_current_user();
-			$version = get_file_data( $file, array( 'version' => 'Version' ) )['version'];
-			$config  = array(
-				'url'      => 'https://mrnwp.ir/wp-json/mrns/v1/support',
+			$user   = wp_get_current_user();
+			$config = array(
+				'url'      => add_query_arg(
+					array(
+						'action'      => 'mrns_local_' . $product,
+						'_ajax_nonce' => wp_create_nonce( 'mrns_local_' . $product ),
+					),
+					admin_url( 'admin-ajax.php' )
+				),
+				'local'    => true,
 				'product'  => $product,
 				'products' => array( $product => $label ),
 				'guide'    => $guide,
 				'site'     => home_url( '/' ),
 				'name'     => $user->display_name,
 				'email'    => $user->user_email,
-				'info'     => 'Plugin ' . $version . ' • WordPress ' . get_bloginfo( 'version' ) . ' • PHP ' . PHP_VERSION,
 				'uid'      => $user->ID,
 			);
 			require __DIR__ . '/view.php';
