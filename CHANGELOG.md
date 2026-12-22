@@ -1,5 +1,9 @@
 # Changelog
 
+## 2.4.1 - 2026-12-22
+
+* Accept the nested message ID returned for queued Faraz SMS pattern requests.
+
 ## 2.1.0 - 2026-12-19
 
 * Match WooCommerce billing numbers before creating mobile accounts. Require account ownership and mobile verification for self-service linking.
