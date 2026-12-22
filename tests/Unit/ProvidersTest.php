@@ -65,7 +65,23 @@ final class ProvidersTest extends TestCase {
 			array( 'code' => 'login', 'attributes' => array( 'otp' => '012345' ), 'recipient' => '09123456789', 'line_number' => '3000505', 'number_format' => 'english' ),
 			json_decode( $request['args']['body'], true )
 		);
-		foreach ( array( 42, array( 'status' => 'error', 'data' => 42 ), array( 'status' => 'success' ) ) as $body ) {
+		$queued = array( 'status' => 'success', 'message' => '', 'data' => array( 'id' => 43, 'type' => 'pattern', 'status' => 'in-queue' ) );
+		$this->respond( $queued );
+		$this->assertTrue( $registry->send( '+989123456789', '012345', '' ) );
+
+		$queued['data']['id'] = '44';
+		$this->respond( $queued, 201 );
+		$this->assertTrue( $registry->get( 'farazsms' )->send_template( '+989123456789', 'order', array( 'name' => 'Test' ) ) );
+
+		$invalid = array(
+			42,
+			array( 'status' => 'error', 'data' => array( 'id' => 43 ) ),
+			array( 'status' => 'success' ),
+			array( 'status' => 'success', 'data' => array( 'status' => 'in-queue' ) ),
+			array( 'status' => 'success', 'data' => array( 'id' => 0 ) ),
+			array( 'status' => 'success', 'data' => array( 'id' => 'unknown' ) ),
+		);
+		foreach ( $invalid as $body ) {
 			$this->respond( $body );
 			$this->assertInstanceOf( WP_Error::class, $registry->send( '+989123456789', '012345', '' ) );
 		}

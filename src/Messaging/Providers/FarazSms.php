@@ -71,7 +71,10 @@ final class FarazSms extends AbstractProvider {
 		}
 
 		$json = $result['json'];
-		if ( 'success' === ( $json['status'] ?? null ) && is_numeric( $json['data'] ?? null ) && $json['data'] > 0 ) {
+		$data = $json['data'] ?? null;
+		// IranPayamak can return either a message ID or a queued message object.
+		$id = is_array( $data ) ? ( $data['id'] ?? null ) : $data;
+		if ( 'success' === ( $json['status'] ?? null ) && is_numeric( $id ) && $id > 0 ) {
 			return true;
 		}
 
