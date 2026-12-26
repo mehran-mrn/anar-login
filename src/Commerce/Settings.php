@@ -67,6 +67,7 @@ final class Settings {
 			'status_cancelled' => 0,
 			'status_refunded' => 0,
 			'provider'      => '',
+			'bots' => array(),
 			'admin_phones'  => '',
 			'event_admin_phones' => array(),
 			'start_hour'    => 9,
@@ -103,6 +104,18 @@ final class Settings {
 
 	public function provider() {
 		return ( new \Anar\Login\Infrastructure\Settings() )->get( 'sms_provider' );
+	}
+
+	public function admin_targets( $event ) {
+		$targets = $this->admin_recipients( $event );
+		foreach ( (array) $this->get( 'bots' ) as $service => $bot ) {
+			if ( ! empty( $bot['token'] ) ) {
+				foreach ( $bot['ids'] as $id ) {
+					$targets[] = 'bot:' . $service . ':' . $id;
+				}
+			}
+		}
+		return $targets;
 	}
 
 	public function admin_recipients( $event ) {
@@ -163,6 +176,24 @@ final class Settings {
 		$output['coupon_stage'] = max( 1, min( 3, (int) ( $input['coupon_stage'] ?? 2 ) ) );
 		$output['coupon_hours'] = max( 1, min( 720, (int) ( $input['coupon_hours'] ?? 48 ) ) );
 		$output['tracking_meta_key'] = sanitize_key( $input['tracking_meta_key'] ?? '' );
+		$output['bots'] = (array) $this->get( 'bots' );
+		foreach ( array( 'telegram', 'bale' ) as $service ) {
+			if ( ! isset( $input[ $service . '_ids' ] ) ) {
+				continue;
+			}
+			$ids = preg_split( self::PHONE_SEPARATOR, Identity::latin_digits( (string) $input[ $service . '_ids' ] ), -1, PREG_SPLIT_NO_EMPTY );
+			$ids = array_values( array_unique( $ids ) );
+			$token = trim( (string) ( $input[ $service . '_token' ] ?? '' ) );
+			$token = $token ?: ( $output['bots'][ $service ]['token'] ?? '' );
+			if ( ! $ids ) {
+				unset( $output['bots'][ $service ] );
+			} elseif ( count( $ids ) > 5 || preg_grep( '/^-?[1-9][0-9]{0,15}$/D', $ids, PREG_GREP_INVERT ) || ! preg_match( '/^[a-zA-Z0-9:_-]{16,160}$/D', $token ) ) {
+				add_settings_error( self::OPTION, 'anar_invalid_bot', __( 'Check the bot token and enter up to five numeric chat IDs per service.', 'anar-toolkit' ) );
+				return $this->all();
+			} else {
+				$output['bots'][ $service ] = array( 'token' => $token, 'ids' => $ids );
+			}
+		}
 		$output['admin_phones'] = implode( "\n", $this->normalize_phones( $input['admin_phones'] ?? '' ) );
 		foreach ( self::ADMIN_EVENTS as $key ) {
 			$phones = $this->normalize_phones( $input['event_admin_phones'][ $key ] ?? '', true );

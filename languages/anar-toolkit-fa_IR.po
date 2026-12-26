@@ -1,5 +1,5 @@
 msgid ""
-msgstr "Project-Id-Version: Anar SMS Toolkit 2.1.0\nLanguage: fa_IR\nMIME-Version: 1.0\nContent-Type: text/plain; charset=UTF-8\nContent-Transfer-Encoding: 8bit\nPlural-Forms: nplurals=2; plural=(n > 1);\nX-Domain: anar-toolkit\n"
+msgstr "Project-Id-Version: Anar SMS Toolkit 2.5.0\nLanguage: fa_IR\nMIME-Version: 1.0\nContent-Type: text/plain; charset=UTF-8\nContent-Transfer-Encoding: 8bit\nPlural-Forms: nplurals=2; plural=(n > 1);\nX-Domain: anar-toolkit\n"
 
 msgid "%1$d of %2$d steps complete"
 msgstr "%1$d از %2$d مرحله کامل شده"
@@ -291,6 +291,9 @@ msgstr "توضیحات بیشتر"
 
 msgid "Additional tracking-number meta key"
 msgstr "کلید متای اضافی کد رهگیری"
+
+msgid "Administrator alerts in Telegram and Bale"
+msgstr "اعلان مدیران در تلگرام و بله"
 
 msgid "Administrator mobile numbers (maximum 5, one per line)"
 msgstr "شماره موبایل مدیران (حداکثر ۵ شماره، هر شماره در یک خط)"
@@ -703,6 +706,9 @@ msgstr "رنگ حاشیه"
 msgid "Border width (px)"
 msgstr "ضخامت حاشیه (پیکسل)"
 
+msgid "Bot token"
+msgstr "توکن ربات"
+
 msgid "Both links must be included in the recovery parameter mapping (or the custom gateway message). Use templates approved for purchase reminders."
 msgstr "هر دو لینک بازیابی و لغو دریافت باید در نگاشت متغیرها (یا متن درگاه سفارشی) وجود داشته باشند. از قالب تأییدشده برای یادآوری خرید استفاده کنید."
 
@@ -847,6 +853,9 @@ msgstr "تغییر سرویس‌دهندهٔ این پیام"
 msgid "Changes to account security require verification."
 msgstr "تغییر تنظیمات امنیت حساب به تأیید هویت نیاز دارد."
 
+msgid "Chat IDs (up to five, comma separated)"
+msgstr "شناسه‌های عددی گفتگو (حداکثر ۵ مورد با ویرگول)"
+
 msgid "Check account mobile numbers"
 msgstr "بررسی شماره‌های کاربران"
 
@@ -882,6 +891,9 @@ msgstr "بررسی تنظیمات و آزمایش ارسال"
 
 msgid "Check the WhatsApp phone number ID and Graph API version."
 msgstr "شناسه شماره تلفن واتساپ و نسخه Graph API را بررسی کنید."
+
+msgid "Check the bot token and enter up to five numeric chat IDs per service."
+msgstr "توکن ربات را بررسی و برای هر پیام‌رسان حداکثر ۵ شناسهٔ عددی گفتگو وارد کنید."
 
 msgid "Check the highlighted field before saving."
 msgstr "پیش از ذخیره، مقدار فیلد مشخص‌شده را اصلاح کنید."
@@ -1636,6 +1648,9 @@ msgstr "طراحی و محل نمایش"
 msgid "Designed by Mehran Marandi"
 msgstr "طراحی و توسعه توسط مهران مرندی"
 
+msgid "Detailed sales invoice with order taxes, if any (print only, no tax filing)"
+msgstr "فاکتور فروش تفصیلی با مالیات ثبت‌شدهٔ سفارش، در صورت وجود (فقط چاپ، بدون ارسال به سامانهٔ مؤدیان)"
+
 msgid "Detected on this request: %s"
 msgstr "شناسایی‌شده در همین درخواست: %s"
 
@@ -1674,6 +1689,9 @@ msgstr "در حال غیرفعال‌کردن…"
 
 msgid "Discard changes"
 msgstr "کنار گذاشتن تغییرات"
+
+msgid "Discount"
+msgstr "تخفیف"
 
 msgid "Discount amount"
 msgstr "مقدار تخفیف"
@@ -2491,6 +2509,9 @@ msgstr "شناسهٔ دسته‌های مشمول (خالی یعنی همه)"
 msgid "Included product IDs (blank = all)"
 msgstr "شناسهٔ کالاهای مشمول (خالی یعنی همه)"
 
+msgid "Including tax"
+msgstr "با مالیات"
+
 msgid "Inherit theme font"
 msgstr "استفاده از فونت قالب"
 
@@ -2983,6 +3004,9 @@ msgstr "نیازمند بررسی"
 msgid "Needs the Bale connection"
 msgstr "نیاز به اتصال بله"
 
+msgid "Net amount"
+msgstr "مبلغ خالص"
+
 msgid "Netgsm requires a Turkish phone number (+90)."
 msgstr "Netgsm به شماره تلفن ترکیه با پیش‌شماره ‎+90 نیاز دارد."
 
@@ -3360,6 +3384,9 @@ msgstr "سایر قابلیت‌ها"
 
 msgid "Overall order feedback"
 msgstr "بازخورد کلی سفارش"
+
+msgid "Overdue. Check WP-Cron and scheduled actions."
+msgstr "ارسال عقب افتاده است. کرون وردپرس و اقدامات زمان‌بندی‌شده را بررسی کنید. مدت انتظار:"
 
 msgid "Overview"
 msgstr "نمای کلی"
@@ -4156,6 +4183,9 @@ msgstr "کلید دسترسی API سفیر (نسخهٔ ۳)"
 msgid "Safir OTP and store messages. Existing legacy OTP connections remain supported."
 msgstr "کد ورود و پیام‌های فروشگاه با سفیر. اتصال قدیمی کد ورود نیز پشتیبانی می‌شود."
 
+msgid "Sales invoice"
+msgstr "فاکتور فروش"
+
 msgid "Sample"
 msgstr "نمونه"
 
@@ -4795,6 +4825,9 @@ msgstr "متن دکمهٔ شروع"
 msgid "Start every selector with &. Rules apply only inside the login popup. Flat CSS rules only; imports and external resources are not allowed."
 msgstr "هر انتخابگر را با & شروع کنید. قواعد فقط در پاپ‌آپ ورود اعمال می‌شوند. فقط قواعد ساده CSS پذیرفته می‌شوند؛ وارد کردن فایل و منابع خارجی مجاز نیست."
 
+msgid "Start the bot first. Enabled administrator events send the store name, event, order number and total to all listed chats. Leave the token blank to keep it. Clear the IDs to disconnect."
+msgstr "ابتدا ربات را شروع کنید. نام فروشگاه، نوع رویداد فعال مدیران، شماره و مبلغ سفارش به همهٔ شناسه‌های همان پیام‌رسان فرستاده می‌شود. برای حفظ توکن آن را خالی بگذارید. برای قطع اتصال، شناسه‌ها را پاک کنید."
+
 msgid "Start the reels"
 msgstr "شروع بازی میوه‌ها"
 
@@ -4906,8 +4939,14 @@ msgstr "همگام‌سازی تاریخچهٔ مشتریان"
 msgid "THE BIG PICTURE"
 msgstr "نمای کلی"
 
+msgid "Tax"
+msgstr "مالیات"
+
 msgid "Technical error log"
 msgstr "گزارش خطای فنی"
+
+msgid "Telegram"
+msgstr "تلگرام"
 
 msgid "Telegram Gateway access token"
 msgstr "توکن دسترسی Telegram Gateway"
@@ -5517,6 +5556,9 @@ msgstr "فونت، فاصله‌ها و متن فرم"
 
 msgid "Unavailable for SMS"
 msgstr "برای پیامک قابل استفاده نیست"
+
+msgid "Unit price"
+msgstr "قیمت واحد"
 
 msgid "Unknown feature."
 msgstr "قابلیت مشخص‌شده معتبر نیست."

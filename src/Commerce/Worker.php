@@ -13,6 +13,7 @@ defined( 'ABSPATH' ) || exit;
 
 final class Worker {
 
+	const ORDERS = 'anar_toolkit_send_orders';
 	const HOOK = 'anar_toolkit_process_queue';
 	private $settings;
 	private $repository;
@@ -27,12 +28,52 @@ final class Worker {
 	}
 
 	public function register() {
+		add_action( 'anar_toolkit_order_pending', array( $this, 'wake' ) );
+		add_action( self::ORDERS, array( $this, 'orders' ) );
 		add_action( self::HOOK, array( $this, 'run' ) );
 		// phpcs:ignore WordPress.WP.CronInterval.CronSchedulesInterval -- Bounded opt-in queue; minute-level reminders need this precision.
 		add_filter( 'cron_schedules', array( $this, 'interval' ) );
 		// Reconcile schedules on administrative/cron requests and option changes, not storefront views.
 		if ( is_admin() || wp_doing_cron() ) {
 			add_action( 'init', array( $this, 'schedule' ), 20 ); }
+	}
+
+	public function wake() {
+		if ( ! has_action( 'shutdown', array( $this, 'dispatch' ) ) ) {
+			add_action( 'shutdown', array( $this, 'dispatch' ), 20 );
+		}
+	}
+
+	/** Wait for checkout to finish saving, then launch a separate WordPress request. */
+	public function dispatch() {
+		if ( ! wp_next_scheduled( self::ORDERS ) ) {
+			wp_schedule_single_event( time(), self::ORDERS );
+		}
+		if ( ! wp_doing_cron() && ! ( defined( 'DISABLE_WP_CRON' ) && DISABLE_WP_CRON ) && ! defined( 'ALTERNATE_WP_CRON' ) ) {
+			if ( spawn_cron() ) {
+				return;
+			}
+		}
+		if ( function_exists( 'as_enqueue_async_action' ) ) {
+			as_enqueue_async_action( self::ORDERS, array(), 'anar-toolkit', true, 0 );
+		}
+	}
+
+	public function orders() {
+		if ( ! class_exists( 'WooCommerce' ) || ! \Anar\Login\Infrastructure\Features::enabled( 'orders' ) ) {
+			return;
+		}
+		$start = time();
+		foreach ( $this->repository->due_orders() as $index => $job ) {
+			if ( $index >= 10 || time() - $start >= 20 ) {
+				$this->wake();
+				break;
+			}
+			// The regular worker can safely race this batch. Only one claim can succeed.
+			if ( $this->repository->claim( $job->id ) ) {
+				$this->process( $job );
+			}
+		}
 	}
 
 	public function interval( $schedules ) {
@@ -57,8 +98,10 @@ final class Worker {
 	}
 
 	public static function unschedule() {
+		wp_clear_scheduled_hook( self::ORDERS );
 		wp_clear_scheduled_hook( self::HOOK );
 		if ( function_exists( 'as_unschedule_all_actions' ) ) {
+			as_unschedule_all_actions( self::ORDERS, array(), 'anar-toolkit' );
 			as_unschedule_all_actions( self::HOOK, array(), 'anar-toolkit' );
 		}
 	}
@@ -73,9 +116,10 @@ final class Worker {
 		}
 		try {
 			$this->repository->expire_running();
+			$start = time();
+			$this->orders();
 			$this->scan();
 			do_action( 'anar_toolkit_scan_campaigns' );
-			$start = time();
 			foreach ( $this->repository->due() as $job ) {
 				if ( time() - $start > 40 ) {
 					break;
@@ -176,6 +220,10 @@ final class Worker {
 			if ( isset( $admin_statuses[ $job->event ] ) && $admin_statuses[ $job->event ] !== $order->get_status() ) {
 				$this->repository->finish( $job->id, 'cancelled', 'status_superseded' );
 				return; }
+			if ( 0 === strpos( $job->recipient, 'bot:' ) ) {
+				AdminBots::deliver( $this->repository, $job, $order, $config );
+				return;
+			}
 			$variables = array_merge( $this->module->variables( $order ), OrderEvents::tracking( $order ) );
 			if ( 'shipment_customer' === $job->event && ( ! $variables['tracking_number'] || ! hash_equals( (string) $job->context, hash( 'sha256', $variables['tracking_number'] . '|' . $variables['carrier'] ) ) || in_array( $order->get_status(), array( 'cancelled', 'refunded', 'failed' ), true ) ) ) {
 				$this->repository->finish( $job->id, 'cancelled', 'shipment_superseded' );

@@ -196,7 +196,10 @@ final class Dashboard {
 						<?php
 else :
 	?>
-	<?php echo esc_html( $row->provider ?: '—' ); ?><small><code><?php echo esc_html( $row->error_code ); ?></code></small><?php endif; ?></td><td><?php echo esc_html( wp_date( 'Y/m/d H:i', $row->updated_at ) ); ?></td><td>
+	<?php echo esc_html( $row->provider ?: '—' ); ?><small><code><?php echo esc_html( $row->error_code ); ?></code></small><?php endif; ?></td><td><?php echo esc_html( wp_date( 'Y/m/d H:i', $row->updated_at ) ); ?>
+				<?php if ( 'messages' === $kind && in_array( $row->event, \Anar\Login\Infrastructure\Features::order_events(), true ) && 'pending' === $row->status && $row->scheduled_at < time() - 300 ) : ?>
+					<small><?php esc_html_e( 'Overdue. Check WP-Cron and scheduled actions.', 'anar-toolkit' ); ?> <?php echo esc_html( human_time_diff( $row->scheduled_at ) ); ?></small>
+				<?php endif; ?></td><td>
 				<?php
 				if ( 'messages' === $kind && $row->object_id > 0 && 'failed' === $row->status && $row->attempts < 3 && 'login_otp' !== $row->event && 'password_reset' !== $row->event ) :
 					?>

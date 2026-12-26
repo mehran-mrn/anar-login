@@ -4,7 +4,7 @@ Tags: otp, sms, social-login, woocommerce, abandoned-cart
 Requires at least: 6.2
 Tested up to: 7.2
 Requires PHP: 7.4
-Stable tag: 2.4.1
+Stable tag: 2.5.0
 License: GPLv2 or later
 License URI: https://www.gnu.org/licenses/gpl-2.0.html
 
@@ -17,12 +17,12 @@ Anar SMS Toolkit adds passwordless SMS login, email verification and social logi
 = Quick start =
 Choose SMS or email registration. Connect and test your SMS provider if needed. Configure optional or required profile fields after account creation. Preview six designs on desktop and mobile before saving. The optional exit survey opens public support without sending feedback automatically.
 
-**Questions, problems, or suggestions?** Visit the [Anar homepage and support discussion](https://mrnwp.ir/anar/#respond). I will do my best to help you and resolve your issue as quickly as possible. Email and phone are optional and are not displayed publicly. You can ask a question without leaving a rating.
+**Questions, problems, or suggestions?** Visit the [Anar homepage and support discussion](https://mrnwp.ir/anar/#respond). Email and phone are optional and are not displayed publicly. You can ask a question without leaving a rating.
 
 = Sign-in and accounts =
-* Offer passwordless SMS OTP login and registration by phone number. Customers can sign in or create an account with a one-time password, and existing users can verify a new mobile number from account security.
+* Offer passwordless SMS OTP login and registration. Existing users can verify a new mobile number from account security.
 * Use email OTP for passwordless email login and verification. Set up Google, Facebook, GitHub or Microsoft social login through OAuth, or enable optional Firebase Phone Authentication.
-* Send verification codes through Telegram Gateway, WhatsApp Cloud API (Meta), UltraMsg, SendApp WhatsApp or Bale Safir. These messenger connections deliver OTPs for sign-in.
+* Send verification codes through Telegram Gateway, WhatsApp Cloud API (Meta), UltraMsg, SendApp WhatsApp or Bale Safir.
 * Choose a login popup, a dedicated login page or a standalone shortcode form. Add a login button to your menu, use the WordPress block editor or place the sign-in form, account button and cart recovery form with Elementor widgets.
 * Customize the login form with brand colors, borders, a corner radius and scoped popup CSS. Choose a single OTP field or separate code boxes. Use the country selector, country-code restrictions and phone or email-domain blocklists to manage sign-in.
 * Enable SMS password reset, two-step verification with authenticator apps or supported codes, and passkeys. Account security includes recovery codes, sign-out from other sessions and adaptive bot checks for public code requests.
@@ -159,6 +159,9 @@ Recovery coupons support an optional maximum monetary discount including tax (0 
 
 Services are optional and administrator-configured. Sending discloses the destination, message/code or template variables, sender and authentication credentials to the selected provider. Campaign variables can include customer/order information and recovery/unsubscribe links. Providers see the server IP and HTTP metadata. No provider registry is fetched remotely. See the bundled services.txt for the full endpoint inventory and existing detailed disclosures.
 
+= Administrator order bots (optional) =
+When configured, enabled administrator order events send the chat ID, store name, event, order number and total via the configured bot token. Telegram: https://core.telegram.org/bots/api#sendmessage and https://telegram.org/privacy . Bale: https://docs.bale.ai/ and https://bale.ai/ . These connections are separate from sign-in.
+
 = Bale Safir OTP (optional) =
 Uses the configured Safir account to send numeric verification codes through Bale. No commerce text or SMS pattern is sent. Documentation: https://docs.bale.ai/ and https://safir.bale.ai/ .
 
@@ -233,6 +236,11 @@ Uninstall preserves data unless deletion was explicitly enabled beforehand. It d
 6. Digit-box code entry with a masked phone number. Demonstration data; no live SMS delivery is shown.
 
 == Changelog ==
+
+= 2.5.0 =
+* Process new order notifications in a separate priority batch after checkout, with scheduled fallback.
+* Add optional Telegram and Bale bot alerts for up to five administrator chats per service.
+* Add a detailed printable sales invoice with unit prices, discounts and recorded taxes when applicable.
 
 = 2.4.1 =
 * Fixed a false send error when Faraz SMS returns a queued pattern message with a nested message ID.

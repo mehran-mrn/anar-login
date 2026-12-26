@@ -1,5 +1,11 @@
 # Changelog
 
+## 2.5.0 - 2026-12-26
+
+* Process new order notifications in a separate priority batch after checkout, with scheduled fallback.
+* Add optional Telegram and Bale bot alerts for up to five administrator chats per service.
+* Add a detailed printable sales invoice with unit prices, discounts and recorded taxes when applicable.
+
 ## 2.4.1 - 2026-12-22
 
 * Accept the nested message ID returned for queued Faraz SMS pattern requests.

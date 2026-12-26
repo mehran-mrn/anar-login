@@ -35,8 +35,12 @@ final class OrderEvents {
 		if ( ! $order || ! $this->settings->get( $event ) || in_array( $order->get_status(), array( 'auto-draft', 'checkout-draft', 'trash' ), true ) ) {
 			return;
 		}
-		$phones = in_array( $event, Settings::ADMIN_EVENTS, true ) ? $this->settings->admin_recipients( $event ) : array( $order->get_billing_phone() );
+		$phones = in_array( $event, Settings::ADMIN_EVENTS, true ) ? $this->settings->admin_targets( $event ) : array( $order->get_billing_phone() );
 		foreach ( $phones as $raw ) {
+			if ( 0 === strpos( $raw, 'bot:' ) ) {
+				$this->repository->enqueue( $event, $order->get_id(), $raw, time(), $bucket );
+				continue;
+			}
 			$phone = Identity::normalize( $raw );
 			if ( ! is_wp_error( $phone ) && 'sms' === $phone['channel'] ) {
 				$this->repository->enqueue( $event, $order->get_id(), $phone['identity'], time(), $bucket );

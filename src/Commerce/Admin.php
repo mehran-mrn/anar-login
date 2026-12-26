@@ -76,7 +76,7 @@ final class Admin {
 		<?php if ( 'textarea' === $type ) : ?>
 			<textarea dir="<?php echo esc_attr( $direction ); ?>" id="<?php echo esc_attr( $id ); ?>" name="<?php echo esc_attr( Settings::OPTION . '[' . $key . ']' ); ?>" rows="3" class="large-text"><?php echo esc_textarea( $value ); ?></textarea>
 		<?php else : ?>
-			<input dir="<?php echo esc_attr( $direction ); ?>" id="<?php echo esc_attr( $id ); ?>" name="<?php echo esc_attr( Settings::OPTION . '[' . $key . ']' ); ?>" type="<?php echo esc_attr( $type ); ?>" value="<?php echo esc_attr( $value ); ?>" class="regular-text" <?php echo 'number' === $type ? 'min="0" step="1"' : ''; ?>>
+			<input dir="<?php echo esc_attr( $direction ); ?>" id="<?php echo esc_attr( $id ); ?>" name="<?php echo esc_attr( Settings::OPTION . '[' . $key . ']' ); ?>" type="<?php echo esc_attr( $type ); ?>" <?php echo 'password' === $type ? 'autocomplete="new-password"' : ''; ?> value="<?php echo esc_attr( $value ); ?>" class="regular-text" <?php echo 'number' === $type ? 'min="0" step="1"' : ''; ?>>
 		<?php endif; ?>
 		</div>
 		<?php
@@ -157,6 +157,17 @@ final class Admin {
 
 					<p><a href="<?php echo esc_url( admin_url( 'admin.php?page=anar-login-settings&section=sms' ) ); ?>"><?php esc_html_e( 'Configure provider credentials in SMS settings', 'anar-toolkit' ); ?></a></p>
 									<?php $this->input( 'admin_phones', __( 'Administrator mobile numbers (maximum 5, one per line)', 'anar-toolkit' ), $value['admin_phones'], 'textarea' ); ?>
+					<?php if ( $flags['orders'] ) : ?>
+					<details class="anar-order-recipients"><summary><?php esc_html_e( 'Administrator alerts in Telegram and Bale', 'anar-toolkit' ); ?></summary>
+					<p><?php esc_html_e( 'Start the bot first. Enabled administrator events send the store name, event, order number and total to all listed chats. Leave the token blank to keep it. Clear the IDs to disconnect.', 'anar-toolkit' ); ?></p>
+						<?php
+						foreach ( array( 'telegram' => __( 'Telegram', 'anar-toolkit' ), 'bale' => __( 'Bale', 'anar-toolkit' ) ) as $service => $name ) {
+							$this->input( $service . '_token', $name . ' · ' . __( 'Bot token', 'anar-toolkit' ), '', 'password' );
+							$this->input( $service . '_ids', $name . ' · ' . __( 'Chat IDs (up to five, comma separated)', 'anar-toolkit' ), implode( ', ', $value['bots'][ $service ]['ids'] ?? array() ) );
+						}
+						?>
+					</details>
+					<?php endif; ?>
 				</div>
 								<?php endif; ?>
 				<?php

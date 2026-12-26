@@ -16,6 +16,30 @@ final class CommerceTest extends TestCase {
 		$GLOBALS['anar_test_timezone'] = 'Asia/Tehran';
 	}
 
+	public function test_admin_chats_are_deduplicated_and_can_be_disconnected() {
+		$settings = new Settings();
+		$token = '1234:example_token_for_tests';
+		$GLOBALS['anar_test_options'][ Settings::OPTION ] = $settings->sanitize( array( 'telegram_token' => $token, 'telegram_ids' => '۱۲۳، 123 -456', 'bale_token' => $token, 'bale_ids' => '123' ) );
+		$this->assertSame( array( 'bot:telegram:123', 'bot:telegram:-456', 'bot:bale:123' ), $settings->admin_targets( 'paid_admin' ) );
+		$this->assertSame( array(), $settings->admin_recipients( 'paid_admin' ) );
+		$value = $settings->sanitize( array( 'telegram_ids' => '', 'bale_ids' => '789', 'bale_token' => '' ) );
+		$this->assertArrayNotHasKey( 'telegram', $value['bots'] );
+		$this->assertSame( $token, $value['bots']['bale']['token'] );
+	}
+
+	public function test_bot_delivery_requires_explicit_acceptance() {
+		$GLOBALS['anar_test_http_response'] = array( 'response' => array( 'code' => 200 ), 'body' => '{"ok":true}' );
+		$this->assertSame( 'accepted', \Anar\Login\Commerce\AdminBots::send( 'telegram', 'test', '123', 'order' ) );
+		$request = end( $GLOBALS['anar_test_http_requests'] );
+		$this->assertSame( 'https://api.telegram.org/bottest/sendMessage', $request['url'] );
+		$this->assertSame( 0, $request['args']['redirection'] );
+		$GLOBALS['anar_test_http_response']['body'] = '{"ok":false}';
+		$this->assertSame( 'failed', \Anar\Login\Commerce\AdminBots::send( 'bale', 'test', '123', 'order' ) );
+		$GLOBALS['anar_test_http_response']['body'] = '';
+		$this->assertSame( 'uncertain', \Anar\Login\Commerce\AdminBots::send( 'bale', 'test', '123', 'order' ) );
+		unset( $GLOBALS['anar_test_http_response'], $GLOBALS['anar_test_http_requests'] );
+	}
+
 	public function test_new_modules_are_opt_in() {
 		$settings = new Settings();
 		$this->assertFalse( (bool) $settings->enabled() );

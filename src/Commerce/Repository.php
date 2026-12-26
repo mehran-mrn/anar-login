@@ -208,7 +208,19 @@ final class Repository {
 	public function enqueue( $event, $object_id, $recipient, $scheduled_at, $bucket = '' ) {
 		global $wpdb;
 		$key = hash( 'sha256', $event . '|' . $object_id . '|' . $recipient . '|' . $bucket );
-		return false !== $wpdb->query( $wpdb->prepare( 'INSERT IGNORE INTO %i (dedupe, event, object_id, recipient, context, scheduled_at, created_at, updated_at) VALUES (%s, %s, %d, %s, %s, %d, %d, %d)', $this->table( 'messages' ), $key, $event, $object_id, $recipient, $bucket, $scheduled_at, time(), time() ) );
+		$inserted = $wpdb->query( $wpdb->prepare( 'INSERT IGNORE INTO %i (dedupe, event, object_id, recipient, context, scheduled_at, created_at, updated_at) VALUES (%s, %s, %d, %s, %s, %d, %d, %d)', $this->table( 'messages' ), $key, $event, $object_id, $recipient, $bucket, $scheduled_at, time(), time() ) );
+		if ( 1 === $inserted && in_array( $event, \Anar\Login\Infrastructure\Features::order_events(), true ) ) {
+			do_action( 'anar_toolkit_order_pending' );
+		}
+		return false !== $inserted;
+	}
+
+	public function due_orders() {
+		global $wpdb;
+		$events = \Anar\Login\Infrastructure\Features::order_events();
+		$slots = implode( ',', array_fill( 0, count( $events ), '%s' ) );
+		// phpcs:ignore WordPress.DB.PreparedSQL.InterpolatedNotPrepared,WordPress.DB.PreparedSQLPlaceholders.ReplacementsWrongNumber -- One placeholder per event, plus table and timestamp.
+		return $wpdb->get_results( $wpdb->prepare( "SELECT * FROM %i WHERE status = 'pending' AND scheduled_at <= %d AND event IN ($slots) ORDER BY (LEFT(recipient, 4) = 'bot:'), scheduled_at, id LIMIT 11", array_merge( array( $this->table( 'messages' ), time() ), $events ) ) );
 	}
 
 	public function due() {

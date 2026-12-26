@@ -1,0 +1,17 @@
+{
+  "Overdue. Check WP-Cron and scheduled actions.": "ارسال عقب افتاده است. کرون وردپرس و اقدامات زمان‌بندی‌شده را بررسی کنید. مدت انتظار:",
+  "Administrator alerts in Telegram and Bale": "اعلان مدیران در تلگرام و بله",
+  "Start the bot first. Enabled administrator events send the store name, event, order number and total to all listed chats. Leave the token blank to keep it. Clear the IDs to disconnect.": "ابتدا ربات را شروع کنید. نام فروشگاه، نوع رویداد فعال مدیران، شماره و مبلغ سفارش به همهٔ شناسه‌های همان پیام‌رسان فرستاده می‌شود. برای حفظ توکن آن را خالی بگذارید. برای قطع اتصال، شناسه‌ها را پاک کنید.",
+  "Telegram": "تلگرام",
+  "Bale": "بله",
+  "Bot token": "توکن ربات",
+  "Chat IDs (up to five, comma separated)": "شناسه‌های عددی گفتگو (حداکثر ۵ مورد با ویرگول)",
+  "Check the bot token and enter up to five numeric chat IDs per service.": "توکن ربات را بررسی و برای هر پیام‌رسان حداکثر ۵ شناسهٔ عددی گفتگو وارد کنید.",
+  "Detailed sales invoice with order taxes, if any (print only, no tax filing)": "فاکتور فروش تفصیلی با مالیات ثبت‌شدهٔ سفارش، در صورت وجود (فقط چاپ، بدون ارسال به سامانهٔ مؤدیان)",
+  "Sales invoice": "فاکتور فروش",
+  "Unit price": "قیمت واحد",
+  "Discount": "تخفیف",
+  "Net amount": "مبلغ خالص",
+  "Tax": "مالیات",
+  "Including tax": "با مالیات"
+}
