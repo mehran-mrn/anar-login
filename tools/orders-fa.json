@@ -13,5 +13,12 @@
   "Discount": "تخفیف",
   "Net amount": "مبلغ خالص",
   "Tax": "مالیات",
-  "Including tax": "با مالیات"
+  "Including tax": "با مالیات",
+  "Process pending order notifications (up to 10)": "پردازش اعلان‌های معوق سفارش (حداکثر ۱۰ مورد)",
+  "Send order SMS immediately": "ارسال آنی پیامک‌های سفارش",
+  "For low-traffic stores. New order SMS are sent at the end of the current request. Slow providers may delay checkout. Overflow, bot alerts and campaigns still use the scheduler.": "مناسب فروشگاه‌های کم‌ترافیک. پیامک‌های جدید سفارش در پایان همان درخواست ارسال می‌شوند. کندی پنل پیامک ممکن است پرداخت را طولانی کند. پیام‌های باقی‌مانده، اعلان ربات‌ها و کمپین‌ها همچنان زمان‌بندی می‌شوند.",
+  "Set up cron on your hosting account or server": "راهنمای راه‌اندازی کرون در سی‌پنل، دایرکت‌ادمین و سرور",
+  "Choose one method. Set all five schedule fields to * for every minute if allowed. Replace the sample paths with those for your site and PHP version.": "یک روش را انتخاب کنید. اگر هاست اجازه می‌دهد برای اجرای هر دقیقه در هر پنج فیلد زمان‌بندی ستاره (*) بگذارید. مسیرهای نمونه را با مسیر واقعی سایت و نسخهٔ PHP هاست جایگزین کنید.",
+  "Run as the site user. Check the sending report and WooCommerce scheduled actions before disabling page-triggered cron. See guide-fa.txt for worker setup and troubleshooting.": "دستور را با کاربر سایت اجرا کنید. قبل از غیرفعال کردن کرون وابسته به بازدید، گزارش ارسال و اقدامات زمان‌بندی‌شدهٔ ووکامرس را بررسی کنید. آموزش ورکر و عیب‌یابی در راهنمای فارسی آمده است.",
+  "Persian setup guide": "راهنمای فارسی راه‌اندازی"
 }

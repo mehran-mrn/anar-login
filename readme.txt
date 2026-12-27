@@ -4,7 +4,7 @@ Tags: otp, sms, social-login, woocommerce, abandoned-cart
 Requires at least: 6.2
 Tested up to: 7.2
 Requires PHP: 7.4
-Stable tag: 2.5.0
+Stable tag: 2.5.1
 License: GPLv2 or later
 License URI: https://www.gnu.org/licenses/gpl-2.0.html
 
@@ -236,6 +236,9 @@ Uninstall preserves data unless deletion was explicitly enabled beforehand. It d
 6. Digit-box code entry with a masked phone number. Demonstration data; no live SMS delivery is shown.
 
 == Changelog ==
+
+= 2.5.1 =
+* Add optional immediate order SMS for low-traffic stores, manual processing of overdue order notifications and cron setup guidance.
 
 = 2.5.0 =
 * Process new order notifications in a separate priority batch after checkout, with scheduled fallback.

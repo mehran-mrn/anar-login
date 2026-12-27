@@ -25,6 +25,7 @@ final class Admin {
 
 	public function register() {
 		add_action( 'admin_init', array( $this, 'setting' ) );
+		add_action( 'admin_post_anar_process_orders', array( $this, 'process_orders' ) );
 		add_action( 'admin_post_anar_toolkit_retry', array( $this, 'retry' ) );
 		add_action( 'admin_post_anar_toolkit_forget', array( $this, 'forget' ) );
 		add_action( 'admin_post_anar_personal_data', array( \Anar\Login\Admin\PersonalData::class, 'submit' ) );
@@ -50,6 +51,14 @@ final class Admin {
 		if ( ! current_user_can( 'manage_options' ) ) {
 			wp_die( esc_html__( 'You cannot manage these settings.', 'anar-toolkit' ), '', array( 'response' => 403 ) );
 		}
+	}
+
+	public function process_orders() {
+		$this->guard();
+		check_admin_referer( 'anar_process_orders' );
+		do_action( Worker::ORDERS );
+		wp_safe_redirect( admin_url( 'admin.php?page=anar-toolkit-commerce&tab=messages' ) );
+		exit;
 	}
 
 	public function retry() {
@@ -105,6 +114,13 @@ final class Admin {
 				<button type="button" data-recovery-view="discounts"><?php esc_html_e( 'Recovery discounts', 'anar-toolkit' ); ?></button>
 			</nav>
 			<?php endif; ?>
+			<?php if ( 'messages' === $tab && $flags['orders'] && $this->repository->due_orders() ) : ?>
+				<form method="post" action="<?php echo esc_url( admin_url( 'admin-post.php' ) ); ?>">
+					<?php wp_nonce_field( 'anar_process_orders' ); ?>
+					<input type="hidden" name="action" value="anar_process_orders">
+					<button class="button"><?php esc_html_e( 'Process pending order notifications (up to 10)', 'anar-toolkit' ); ?></button>
+				</form>
+			<?php endif; ?>
 			<?php ( new Dashboard( $this->repository ) )->render(); ?>
 			<?php
 			if ( 'campaigns' === $tab ) {
@@ -129,6 +145,21 @@ final class Admin {
 	<a href="#anar-store-recovery"><?php esc_html_e( 'Cart recovery', 'anar-toolkit' ); ?></a><a href="#anar-store-discounts"><?php esc_html_e( 'Recovery discounts', 'anar-toolkit' ); ?></a><?php endif; ?></nav>
 				<div class="anar-commerce-card" id="anar-store-connection"><h2><?php esc_html_e( 'Order messages and connection', 'anar-toolkit' ); ?><?php \Anar\Login\Admin\Help::button( __( 'Payment messages are triggered by WooCommerce payment completion, not by viewing the thank-you page. Merely creating an order or choosing cash on delivery does not trigger them.', 'anar-toolkit' ) ); ?></h2>
 					<?php
+					if ( $flags['orders'] ) :
+						?>
+						<p><input type="hidden" name="anar_toolkit_commerce[instant_sms]" value="0">
+						<label><input type="checkbox" name="anar_toolkit_commerce[instant_sms]" value="1" <?php checked( $value['instant_sms'] ); ?>>
+						<strong><?php esc_html_e( 'Send order SMS immediately', 'anar-toolkit' ); ?></strong></label></p>
+						<p class="description"><?php esc_html_e( 'For low-traffic stores. New order SMS are sent at the end of the current request. Slow providers may delay checkout. Overflow, bot alerts and campaigns still use the scheduler.', 'anar-toolkit' ); ?></p>
+						<details class="anar-order-recipients"><summary><?php esc_html_e( 'Set up cron on your hosting account or server', 'anar-toolkit' ); ?></summary>
+						<p><?php esc_html_e( 'Choose one method. Set all five schedule fields to * for every minute if allowed. Replace the sample paths with those for your site and PHP version.', 'anar-toolkit' ); ?></p>
+						<p dir="ltr">cPanel → Advanced → Cron Jobs → Add New Cron Job<br><code>/usr/local/bin/php -q /home/USER/public_html/wp-cron.php</code></p>
+						<p dir="ltr">DirectAdmin → User Level → Advanced Features → Cron Jobs → Create Cron Job<br><code>/usr/local/bin/php -q /home/USER/domains/DOMAIN/public_html/wp-cron.php</code></p>
+						<p dir="ltr">Linux · WP-CLI · crontab -e<br><code>* * * * * /usr/bin/flock -n /home/USER/wp-cron.lock /usr/local/bin/wp --path=/home/USER/public_html cron event run --due-now</code></p>
+						<p><?php esc_html_e( 'Run as the site user. Check the sending report and WooCommerce scheduled actions before disabling page-triggered cron. See guide-fa.txt for worker setup and troubleshooting.', 'anar-toolkit' ); ?> <a href="<?php echo esc_url( ANAR_LOGIN_URL . 'guide-fa.txt' ); ?>" target="_blank" rel="noopener noreferrer"><?php esc_html_e( 'Persian setup guide', 'anar-toolkit' ); ?></a></p>
+						</details>
+						<?php
+					endif;
 					foreach ( array( 'paid_customer' => $labels['paid_customer'], 'paid_admin' => $labels['paid_admin'], 'recovery' => __( 'Cart and unpaid-order reminders', 'anar-toolkit' ), 'new_admin' => $labels['new_admin'], 'failed_admin' => $labels['failed_admin'], 'cancelled_admin' => $labels['cancelled_admin'], 'shipment_customer' => $labels['shipment_customer'], 'status_processing' => $labels['status_processing'], 'status_completed' => $labels['status_completed'], 'status_on-hold' => $labels['status_on-hold'], 'status_cancelled' => $labels['status_cancelled'], 'status_refunded' => $labels['status_refunded'] ) as $key => $label ) :
 						if ( 'recovery' === $key ? ! $flags['recovery'] : ! $flags['orders'] ) {
 							continue; }

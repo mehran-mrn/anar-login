@@ -179,11 +179,22 @@ try {
 	for ( $i = 0; $i < 12; ++$i ) {
 		$repo->enqueue( 'mkt_bulk', 799900 + $i, '+989123456789', time() - 60 );
 	}
+	$config['instant_sms'] = 1;
+	update_option( Settings::OPTION, $config );
+	add_action( 'anar_toolkit_order_pending', array( $worker, 'wake' ), 10, 2 );
 	$test_order->payment_complete( 'qa-transaction' );
 	$module->payment_complete( $test_order->get_id() );
 	$module->payment_complete( $test_order->get_id() );
 	$priority = $repo->due_orders();
 	anar_toolkit_assert( 2 === count( $priority ), 'Payment jobs bypass an older marketing backlog' );
+	$worker->dispatch();
+	anar_toolkit_assert( 3 === count( $requests ), 'Immediate SMS reaches both recipients before cron runs' );
+	$worker->dispatch();
+	anar_toolkit_assert( 3 === count( $requests ), 'A second dispatch cannot resend the same payment' );
+	remove_action( 'anar_toolkit_order_pending', array( $worker, 'wake' ), 10 );
+	remove_action( 'shutdown', array( $worker, 'dispatch' ), 20 );
+	$config['instant_sms'] = 0;
+	update_option( Settings::OPTION, $config );
 	$wpdb->query( $wpdb->prepare( 'DELETE FROM %i WHERE event = %s AND object_id BETWEEN 799900 AND 799911', $repo->table( 'messages' ), 'mkt_bulk' ) );
 	$worker->run();
 	anar_toolkit_assert( 3 === count( $requests ), 'One payment notification per customer and administrator despite repeated callbacks' );

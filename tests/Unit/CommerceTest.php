@@ -40,6 +40,14 @@ final class CommerceTest extends TestCase {
 		unset( $GLOBALS['anar_test_http_response'], $GLOBALS['anar_test_http_requests'] );
 	}
 
+	public function test_instant_order_sms_are_opt_in_and_survive_partial_saves() {
+		$settings = new Settings();
+		$this->assertSame( 0, $settings->get( 'instant_sms' ) );
+		$GLOBALS['anar_test_options'][ Settings::OPTION ] = $settings->sanitize( array( 'instant_sms' => '1' ) );
+		$this->assertSame( 1, $settings->sanitize( array( '_partial' => 1, 'recovery' => 1 ) )['instant_sms'] );
+		$this->assertSame( 0, $settings->sanitize( array( '_partial' => 1, 'instant_sms' => '0' ) )['instant_sms'] );
+	}
+
 	public function test_new_modules_are_opt_in() {
 		$settings = new Settings();
 		$this->assertFalse( (bool) $settings->enabled() );

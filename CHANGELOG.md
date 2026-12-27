@@ -1,5 +1,9 @@
 # Changelog
 
+## 2.5.1 - 2026-12-27
+
+* Add optional immediate order SMS for low-traffic stores, manual processing of overdue order notifications and cron setup guidance.
+
 ## 2.5.0 - 2026-12-26
 
 * Process new order notifications in a separate priority batch after checkout, with scheduled fallback.

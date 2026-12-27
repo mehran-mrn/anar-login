@@ -19,6 +19,8 @@ final class Worker {
 	private $repository;
 	private $module;
 	private $sender;
+	private $instant = array();
+	private $background = false;
 
 	public function __construct( Settings $settings, Repository $repository, Module $module, NotificationSender $sender ) {
 		$this->settings   = $settings;
@@ -28,7 +30,7 @@ final class Worker {
 	}
 
 	public function register() {
-		add_action( 'anar_toolkit_order_pending', array( $this, 'wake' ) );
+		add_action( 'anar_toolkit_order_pending', array( $this, 'wake' ), 10, 2 );
 		add_action( self::ORDERS, array( $this, 'orders' ) );
 		add_action( self::HOOK, array( $this, 'run' ) );
 		// phpcs:ignore WordPress.WP.CronInterval.CronSchedulesInterval -- Bounded opt-in queue; minute-level reminders need this precision.
@@ -38,14 +40,43 @@ final class Worker {
 			add_action( 'init', array( $this, 'schedule' ), 20 ); }
 	}
 
-	public function wake() {
+	public function wake( $id = 0, $is_bot = false ) {
+		if ( $id && ! $is_bot && $this->settings->get( 'instant_sms' ) && count( $this->instant ) < 10 ) {
+			$this->instant[ $id ] = get_current_blog_id();
+		} else {
+			$this->background = true;
+		}
 		if ( ! has_action( 'shutdown', array( $this, 'dispatch' ) ) ) {
 			add_action( 'shutdown', array( $this, 'dispatch' ), 20 );
 		}
 	}
 
-	/** Wait for checkout to finish saving, then launch a separate WordPress request. */
+	/** Only send newly inserted order SMS after WooCommerce has saved its final state. */
 	public function dispatch() {
+		$start = microtime( true );
+		$ids = $this->instant;
+		$this->instant = array();
+		foreach ( $ids as $id => $site ) {
+			if ( get_current_blog_id() !== $site || microtime( true ) - $start >= 10 || ! \Anar\Login\Infrastructure\Features::enabled( 'orders' ) ) {
+				$this->background = true;
+				continue;
+			}
+			$job = $this->repository->pending_message( $id );
+			if ( $job && in_array( $job->event, \Anar\Login\Infrastructure\Features::order_events(), true ) && 0 !== strpos( $job->recipient, 'bot:' ) && $this->repository->claim( $id ) ) {
+				try {
+					$this->process( $job );
+				} catch ( \Throwable $error ) {
+					// A provider may have accepted the message before throwing.
+					$this->repository->finish( $id, 'uncertain', 'instant_exception' );
+					$this->background = true;
+					break;
+				}
+			}
+		}
+		if ( ! $this->background && ! $this->instant ) {
+			return;
+		}
+		$this->background = false;
 		if ( ! wp_next_scheduled( self::ORDERS ) ) {
 			wp_schedule_single_event( time(), self::ORDERS );
 		}

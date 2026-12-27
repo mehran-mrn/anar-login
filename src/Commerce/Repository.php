@@ -210,9 +210,15 @@ final class Repository {
 		$key = hash( 'sha256', $event . '|' . $object_id . '|' . $recipient . '|' . $bucket );
 		$inserted = $wpdb->query( $wpdb->prepare( 'INSERT IGNORE INTO %i (dedupe, event, object_id, recipient, context, scheduled_at, created_at, updated_at) VALUES (%s, %s, %d, %s, %s, %d, %d, %d)', $this->table( 'messages' ), $key, $event, $object_id, $recipient, $bucket, $scheduled_at, time(), time() ) );
 		if ( 1 === $inserted && in_array( $event, \Anar\Login\Infrastructure\Features::order_events(), true ) ) {
-			do_action( 'anar_toolkit_order_pending' );
+			$is_bot = 0 === strpos( $recipient, 'bot:' );
+			do_action( 'anar_toolkit_order_pending', (int) $wpdb->insert_id, $is_bot );
 		}
 		return false !== $inserted;
+	}
+
+	public function pending_message( $id ) {
+		global $wpdb;
+		return $wpdb->get_row( $wpdb->prepare( "SELECT * FROM %i WHERE id = %d AND status = 'pending' AND scheduled_at <= %d", $this->table( 'messages' ), $id, time() ) );
 	}
 
 	public function due_orders() {

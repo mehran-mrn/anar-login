@@ -67,6 +67,7 @@ final class Settings {
 			'status_cancelled' => 0,
 			'status_refunded' => 0,
 			'provider'      => '',
+			'instant_sms' => 0,
 			'bots' => array(),
 			'admin_phones'  => '',
 			'event_admin_phones' => array(),
@@ -161,7 +162,7 @@ final class Settings {
 			$input = array_replace_recursive( $this->all(), $input ); }
 		$input  = is_array( $input ) ? $input : array();
 		$output = $this->defaults();
-		foreach ( array_merge( \Anar\Login\Infrastructure\Features::order_events(), array( 'recovery', 'coupon_enabled', 'coupon_individual', 'coupon_exclude_sale' ) ) as $key ) {
+		foreach ( array_merge( \Anar\Login\Infrastructure\Features::order_events(), array( 'instant_sms', 'recovery', 'coupon_enabled', 'coupon_individual', 'coupon_exclude_sale' ) ) as $key ) {
 			$output[ $key ] = empty( $input[ $key ] ) ? 0 : 1;
 		}
 		$output['provider'] = sanitize_key( $input['provider'] ?? '' );
