@@ -41,7 +41,50 @@
 .anar-admin{--anar-admin-accent:#d71d42;--anar-admin-accent-dark:#b91639;--anar-admin-ink:#24171c;--anar-admin-muted:#766b70;--anar-admin-line:#eee3e8;--anar-admin-soft:#fff0f4}
 .anar-admin__layout{grid-template-columns:230px minmax(0,1fr);border-radius:18px;box-shadow:0 8px 32px #22304b08;overflow:clip}
 .anar-admin__nav{background:#fffafb;border-inline-end:1px solid var(--anar-admin-line);padding:20px 12px}
-.anar-admin__nav .anar-admin__nav-label{background:none;border:0;padding:0 12px;color:#7c8799;font-size:10px;font-weight:600;letter-spacing:.02em;margin-bottom:8px}
+.anar-admin .anar-admin__nav .anar-admin__nav-label {
+	margin-inline: 0;
+	margin-bottom: 6px;
+	padding: 7px 13px;
+	border-inline: 0;
+	border-radius: 0;
+	border-block: 1px solid #e1e6ef;
+	background: #f3f5fa;
+	color: #48566e;
+	font-size: 12px;
+	font-weight: 700;
+	line-height: 1.7;
+	letter-spacing: normal;
+	cursor: default;
+}
+.anar-admin__header-actions .anar-admin__support {
+	display: inline-flex;
+	align-items: center;
+	gap: 8px;
+	padding: 5px 12px;
+	border: 1px solid #efbdcc;
+	border-radius: 20px;
+	background: #fff;
+	color: #982342;
+	font-weight: 600;
+	font-size: 12px;
+	line-height: 1.7;
+	text-decoration: none;
+}
+.anar-admin__support .dashicons {
+	width: 22px;
+	height: 22px;
+	border-radius: 50%;
+	background: #fce7ed;
+	font-size: 15px;
+	line-height: 22px;
+}
+.anar-admin__header-actions .anar-admin__support:is(:hover, :focus-visible) {
+	background: #fff1f5;
+	border-color: #b13658;
+	color: #831832;
+}
+.anar-admin .anar-bale-legacy summary { cursor: pointer; font-size: 13px; line-height: 1.8; color: #48566e; font-weight: 600; }
+.anar-admin .anar-bale-legacy[open] summary { margin-bottom: 14px; }
 .anar-admin__nav :is(button,.anar-workspace-link){color:#665c64!important;background:transparent;border:0;border-radius:9px;padding:9px 12px;font-size:12px;line-height:1.8}
 .anar-admin__nav :is(button,.anar-workspace-link):hover{background:#fff6f8;color:#d71d42!important}
 .anar-admin__nav :is(button,.anar-workspace-link).is-active{background:#fff0f4;color:#d71d42!important;border:0;font-weight:700;box-shadow:none}

@@ -1,5 +1,10 @@
 # Changelog
 
+## 2.5.2 - 2026-12-31
+
+* Fix saving new Bale Safir v3 connections and upgrading from v2. Accept Persian and Arabic bot ID digits.
+* Clarify messenger checks, group legacy fields and improve sidebar headings and header support access.
+
 ## 2.5.1 - 2026-12-27
 
 * Add optional immediate order SMS for low-traffic stores, manual processing of overdue order notifications and cron setup guidance.

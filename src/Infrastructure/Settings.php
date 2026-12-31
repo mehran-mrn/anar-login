@@ -505,6 +505,9 @@ final class Settings {
 
 			foreach ( $fields as $field => $definition ) {
 				$field = sanitize_key( $field );
+				if ( 'bale' === $provider && 'bot_id' === $field && isset( $raw[ $field ] ) && is_scalar( $raw[ $field ] ) ) {
+					$raw[ $field ] = \Anar\Login\Support\Identity::latin_digits( trim( (string) $raw[ $field ] ) );
+				}
 				if ( 'bale' === $provider && in_array( $field, array( 'api_key', 'bot_id' ), true ) && ! array_key_exists( $field, $old ) && empty( $raw[ $field ] ) ) {
 					// Keep legacy account fingerprints stable when the optional v3 fields are unused.
 					continue;

@@ -30,8 +30,9 @@ final class Bale extends AbstractProvider {
 		return __( 'Verification codes in Bale. OTP only.', 'anar-toolkit' ); }
 	public function fields() {
 		return array( 'api_key' => __( 'Safir API access key (v3)', 'anar-toolkit' ), 'bot_id' => __( 'Sender bot numeric ID (v3)', 'anar-toolkit' ), 'username' => __( 'Client ID', 'anar-toolkit' ), 'password' => __( 'Client secret', 'anar-toolkit' ) ); }
-	public function template_credentials() {
-		return ! empty( $this->config()['api_key'] ) ? array( 'api_key', 'bot_id' ) : array( 'username', 'password' ); }
+	public function template_credentials( ?array $config = null ) {
+		$config = $config ?? $this->config();
+		return ! empty( $config['api_key'] ) || ! empty( $config['bot_id'] ) ? array( 'api_key', 'bot_id' ) : array( 'username', 'password' ); }
 	public function send( $recipient, $code, $message ) {
 		return $this->send_template( $recipient, 'otp', array( 'code' => $code ) ); }
 	private function send_v3( $recipient, $data ) {

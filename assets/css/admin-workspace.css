@@ -32,7 +32,8 @@
 .anar-admin__header .anar-admin__title .anar-admin__free { margin-block-start: 10px; background: #eff8f3; color: #25715e; border: 1px solid #d9e9e2; font-size: 11px; }
 .anar-admin__header .anar-admin__credits { display: block; margin-block-start: 8px; color: #748096; font-size: 10px; }
 .anar-admin__header .anar-admin__author { color: #667387; font-weight: 400; }
-.anar-admin__header-actions { display: grid; justify-items: end; gap: 12px; flex-shrink: 0; }
+.anar-admin__header-actions { display: flex; flex-wrap: wrap; align-items: center; justify-content: flex-end; gap: 10px; }
+.anar-admin__header-actions > * { white-space: nowrap; }
 .anar-admin__header-actions .button { display: flex; align-items: center; gap: 8px; background: #fff; border-color: #dce3ee; color: #526783; }
 .anar-admin__header-actions .button:hover { background: #edf5fc; border-color: #b4cbe4; color: #315e94; }
 .anar-admin__header-actions .anar-admin__health { background: #eff8f3; border-color: #d9e9e2; color: #25715e; font-size: 11px; }

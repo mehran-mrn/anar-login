@@ -20,7 +20,9 @@ final class ProviderStatus {
 
 	/** Validate draft credentials without replacing the site's active option. */
 	public static function ready_config( $provider, $config ) {
-		if ( $provider instanceof AbstractProvider ) {
+		if ( $provider instanceof Providers\Bale ) {
+			$required = $provider->template_credentials( $config );
+		} elseif ( $provider instanceof AbstractProvider ) {
 			$required = 'custom' === $provider->key() ? array( 'url' ) : $provider->template_credentials();
 		} else {
 			$required = array_diff( array_keys( $provider->fields() ), array( 'template_id', 'code_parameter', 'balance_api_key' ) );

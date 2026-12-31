@@ -197,7 +197,6 @@ final class SettingsPage {
 			<?php Workspace::header( __( 'Settings', 'anar-toolkit' ), true ); ?>
 			<?php // WordPress moves admin notices after this marker; without it they land inside the flex header next to the h1. ?>
 			<hr class="wp-header-end">
-			<details class="anar-help-fold"><summary><?php esc_html_e( 'Support and suggestions', 'anar-toolkit' ); ?></summary><?php Support::notice(); ?></details>
 
 			<?php settings_errors(); ?>
 			<?php if ( \Anar\Login\Infrastructure\Secrets::needs_attention() ) : ?>

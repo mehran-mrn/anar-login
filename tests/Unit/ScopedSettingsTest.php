@@ -21,6 +21,28 @@ final class ScopedSettingsTest extends TestCase {
 		unset( $GLOBALS['anar_test_options'] );
 	}
 
+	public function test_bale_uses_submitted_credentials_for_new_connections_and_upgrades() {
+		$input = array( 'connection_category' => 'messengers', 'connection_provider' => 'bale' );
+		$old   = array( 'username' => 'legacy', 'password' => 'test-only' );
+		$v3    = array( 'api_key' => 'TEST-ONLY', 'bot_id' => '۱۲٣٤', 'username' => '', 'password' => '' );
+		foreach ( array( array(), $old ) as $saved ) {
+			$GLOBALS['anar_test_options'][ Settings::OPTION_KEY ]['provider_bale'] = $saved;
+			$values = ScopedSettings::values( 'connections', $input + array( 'provider_bale' => $v3 ) );
+			$this->assertSame( '1234', $values['provider_bale']['bot_id'] );
+			$this->assertSame( 'TEST-ONLY', $values['provider_bale']['api_key'] );
+			$this->assertSame( 'kavenegar', $values['sms_provider'] );
+		}
+		foreach ( array( array( 'api_key' => 'TEST' ), array( 'bot_id' => '123' ), array( 'api_key' => 'TEST', 'bot_id' => 'abc' ) ) as $partial ) {
+			$result = ScopedSettings::values( 'connections', $input + array( 'provider_bale' => $partial + $old ) );
+			$this->assertSame( 'anar_connection_incomplete', $result->get_error_code() );
+		}
+		$legacy = ScopedSettings::values( 'connections', $input + array( 'provider_bale' => $old ) );
+		$this->assertSame( 'legacy', $legacy['provider_bale']['username'] );
+		$GLOBALS['anar_test_options'][ Settings::OPTION_KEY ]['provider_bale'] = $v3;
+		$updated = ScopedSettings::values( 'connections', $input + array( 'provider_bale' => array( 'api_key' => '', 'bot_id' => '5678' ) ) );
+		$this->assertSame( 'TEST-ONLY', $updated['provider_bale']['api_key'] );
+	}
+
 	public function test_otp_save_cannot_change_provider_or_unrelated_settings() {
 		$before = $GLOBALS['anar_test_options'][ Settings::OPTION_KEY ];
 		$values = ScopedSettings::values( 'otp', array( 'otp_length' => '6', 'otp_ttl' => '180', 'resend_delay' => '45', 'max_requests_hour' => '9', 'max_verify_attempts' => '4', 'sms_provider' => 'melipayamak', 'google_enabled' => 0, 'provider_kavenegar' => array( 'api_key' => 'INJECTED' ) ) );

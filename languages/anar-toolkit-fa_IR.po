@@ -1,5 +1,5 @@
 msgid ""
-msgstr "Project-Id-Version: Anar SMS Toolkit 2.5.1\nLanguage: fa_IR\nMIME-Version: 1.0\nContent-Type: text/plain; charset=UTF-8\nContent-Transfer-Encoding: 8bit\nPlural-Forms: nplurals=2; plural=(n > 1);\nX-Domain: anar-toolkit\n"
+msgstr "Project-Id-Version: Anar SMS Toolkit 2.5.2\nLanguage: fa_IR\nMIME-Version: 1.0\nContent-Type: text/plain; charset=UTF-8\nContent-Transfer-Encoding: 8bit\nPlural-Forms: nplurals=2; plural=(n > 1);\nX-Domain: anar-toolkit\n"
 
 msgid "%1$d of %2$d steps complete"
 msgstr "%1$d از %2$d مرحله کامل شده"
@@ -933,6 +933,9 @@ msgstr "در حال بررسی پاسخ گوگل…"
 
 msgid "Checking your connection. Please try again."
 msgstr "در حال بررسی اتصال؛ لطفاً دوباره تلاش کنید."
+
+msgid "Checks SMS accounts where supported. For messengers, only checks field completeness. Nothing is saved."
+msgstr "حساب سرویس‌های پیامکی سازگار را بررسی می‌کند. برای پیام‌رسان‌ها فقط کامل بودن اطلاعات بررسی می‌شود. تغییری ذخیره نمی‌شود."
 
 msgid "Checks the balance of selected SMS accounts on a schedule and can warn administrators when credit falls below the threshold for an account."
 msgstr "اعتبار حساب‌های پیامکی انتخاب‌شده را دوره‌ای بررسی می‌کند و می‌تواند در صورت کاهش اعتبار هر حساب به زیر حد تعیین‌شده، به مدیران هشدار دهد."
@@ -1915,6 +1918,9 @@ msgstr "کلید API فراز را برای ارسال پترن وارد کنی�
 msgid "Enter the ID or slug of the template approved in your SMS panel. A template must match the purpose of this message."
 msgstr "شناسه یا نامک الگوی تأییدشده در پنل پیامکی را وارد کنید. کاربرد الگو باید با موضوع این پیام مطابقت داشته باشد."
 
+msgid "Enter the Safir web service token and a positive numeric bot ID. For a legacy connection, leave both v3 fields blank and enter the Client ID and Client secret."
+msgstr "توکن وب‌سرویس سفیر و شناسهٔ عددی بازو را وارد کنید. شناسه باید عددی بزرگ‌تر از صفر باشد. برای اتصال قدیمی، هر دو فیلد نسخهٔ ۳ را خالی بگذارید و اطلاعات نسخهٔ ۲ را وارد کنید."
+
 msgid "Enter the UltraMsg instance ID, such as instance12345."
 msgstr "شناسه نمونه UltraMsg را وارد کنید؛ مانند instance12345."
 
@@ -2649,6 +2655,9 @@ msgstr "خالی بگذارید تا صفحه پنل یا خانه استفاد�
 
 msgid "Leave this field empty to keep the saved value."
 msgstr "خالی‌گذاشتن این فیلد مقدار ذخیره‌شده را حفظ می‌کند."
+
+msgid "Legacy Bale connection (v2) — leave blank for Safir v3"
+msgstr "اتصال قدیمی بله (نسخهٔ ۲)؛ برای سفیر نسخهٔ ۳ نیازی به این بخش نیست"
 
 msgid "Let customers register a passkey from account security. Passkeys require HTTPS and PHP 8.0 or later; the current sign-in methods remain available."
 msgstr "کاربران می‌توانند از بخش امنیت حساب، کلید عبور ثبت کنند. این روش به اتصال HTTPS و PHP 8 یا جدیدتر نیاز دارد. روش‌های ورود فعلی نیز در دسترس می‌مانند."
@@ -4193,7 +4202,7 @@ msgid "SMS, email and Google login, SMS password reset, cart recovery and custom
 msgstr "ورود با پیامک، ایمیل و گوگل، بازیابی رمز عبور با پیامک، بازیابی سبد خرید و ابزارهای ارتباط با مشتریان ووکامرس. <a href=\"https://mrnwp.ir/anar/\">صفحه اصلی انار و پشتیبانی</a>."
 
 msgid "Safir API access key (v3)"
-msgstr "کلید دسترسی API سفیر (نسخهٔ ۳)"
+msgstr "توکن وب‌سرویس سفیر (نسخهٔ ۳)"
 
 msgid "Safir OTP and store messages. Existing legacy OTP connections remain supported."
 msgstr "کد ورود و پیام‌های فروشگاه با سفیر. اتصال قدیمی کد ورود نیز پشتیبانی می‌شود."
@@ -5175,6 +5184,9 @@ msgstr "حداکثر مبلغ تخفیف با احتساب کاهش مالیات
 
 msgid "The message changed in another session. Reload before saving."
 msgstr "این پیام در نشست دیگری تغییر کرده است. آخرین نسخهٔ ذخیره‌شده را دریافت و بررسی کنید."
+
+msgid "The messenger fields are complete. No request was sent and no settings were saved. Save and send a test message to verify delivery."
+msgstr "اطلاعات پیام‌رسان کامل است. در این بررسی درخواستی به پیام‌رسان ارسال نشد و تنظیمات ذخیره نشد. برای اطمینان از ارسال، تنظیمات را ذخیره و ارسال پیام را امتحان کنید."
 
 msgid "The operation could not be confirmed. Your changes are still here. Please try again."
 msgstr "نتیجهٔ عملیات مشخص نشد. تغییرات شما حفظ شده است؛ دوباره تلاش کنید."

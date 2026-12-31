@@ -16,6 +16,7 @@ final class Workspace {
 		?>
 		<header class="anar-admin__header"><div class="anar-admin__title"><img src="<?php echo esc_url( ANAR_LOGIN_URL . 'assets/images/anar-logo.png?ver=' . ANAR_LOGIN_VERSION ); ?>" alt=""><div><div><h1><?php esc_html_e( 'Anar – OTP Login, Registration & WooCommerce SMS', 'anar-toolkit' ); ?></h1><span>v<?php echo esc_html( ANAR_LOGIN_VERSION ); ?></span></div><p><?php echo esc_html( $title ); ?></p></div></div><div class="anar-admin__header-actions"><div class="anar-admin__health"><span aria-hidden="true"></span><?php esc_html_e( 'Core is active', 'anar-toolkit' ); ?></div>
 		<?php
+		Support::notice();
 		if ( $preview && Features::enabled( 'login' ) ) :
 			?>
 			<button type="button" class="button" data-login-preview><?php esc_html_e( 'Preview saved form', 'anar-toolkit' ); ?></button><?php endif; ?></div></header>

@@ -22,7 +22,7 @@ final class Support {
 	}
 
 	public static function notice() {
-		printf( '<a class="button" href="%s">%s</a>', esc_url( admin_url( 'admin.php?page=anar-toolkit-support' ) ), esc_html__( 'Support and suggestions', 'anar-toolkit' ) );
+		printf( '<a class="anar-admin__support" href="%s"><span class="dashicons dashicons-format-chat" aria-hidden="true"></span>%s</a>', esc_url( admin_url( 'admin.php?page=anar-toolkit-support' ) ), esc_html__( 'Support and suggestions', 'anar-toolkit' ) );
 	}
 
 	public static function render() {

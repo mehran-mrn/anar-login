@@ -1,6 +1,6 @@
 <?php
 return array(
-'project-id-version' => 'Anar SMS Toolkit 2.5.1',
+'project-id-version' => 'Anar SMS Toolkit 2.5.2',
 'language' => 'fa_IR',
 'plural-forms' => 'nplurals=2; plural=(n > 1);',
 'messages' => array(
@@ -315,6 +315,7 @@ return array(
 'Checking saved settings…' => 'در حال بررسی تنظیمات ذخیره‌شده…',
 'Checking the response from Google…' => 'در حال بررسی پاسخ گوگل…',
 'Checking your connection. Please try again.' => 'در حال بررسی اتصال؛ لطفاً دوباره تلاش کنید.',
+'Checks SMS accounts where supported. For messengers, only checks field completeness. Nothing is saved.' => 'حساب سرویس‌های پیامکی سازگار را بررسی می‌کند. برای پیام‌رسان‌ها فقط کامل بودن اطلاعات بررسی می‌شود. تغییری ذخیره نمی‌شود.',
 'Checks the balance of selected SMS accounts on a schedule and can warn administrators when credit falls below the threshold for an account.' => 'اعتبار حساب‌های پیامکی انتخاب‌شده را دوره‌ای بررسی می‌کند و می‌تواند در صورت کاهش اعتبار هر حساب به زیر حد تعیین‌شده، به مدیران هشدار دهد.',
 'Checks the selected account without sending an SMS. It does not save your changes.' => 'اطلاعات حساب انتخاب‌شده را بدون ارسال پیامک بررسی می‌کند. تغییرات این فرم با بررسی اتصال ذخیره نمی‌شوند.',
 'Cherry' => 'گیلاس',
@@ -642,6 +643,7 @@ return array(
 'Enter shipment details in the Anar box on the WooCommerce order. Standard WooCommerce Shipment Tracking metadata is also supported. For another shipping plugin, enter its tracking-number meta key.' => 'اطلاعات مرسوله را در جعبهٔ انار در سفارش ووکامرس وارد کنید. داده‌های استاندارد افزونهٔ WooCommerce Shipment Tracking هم پشتیبانی می‌شوند. برای افزونهٔ حمل‌ونقل دیگر، کلید متای کد رهگیری آن را وارد کنید.',
 'Enter the Faraz API key for sending patterns. Legacy usernames and passwords are no longer used.' => 'کلید API فراز را برای ارسال پترن وارد کنید. نام کاربری و رمز قبلی دیگر استفاده نمی‌شوند.',
 'Enter the ID or slug of the template approved in your SMS panel. A template must match the purpose of this message.' => 'شناسه یا نامک الگوی تأییدشده در پنل پیامکی را وارد کنید. کاربرد الگو باید با موضوع این پیام مطابقت داشته باشد.',
+'Enter the Safir web service token and a positive numeric bot ID. For a legacy connection, leave both v3 fields blank and enter the Client ID and Client secret.' => 'توکن وب‌سرویس سفیر و شناسهٔ عددی بازو را وارد کنید. شناسه باید عددی بزرگ‌تر از صفر باشد. برای اتصال قدیمی، هر دو فیلد نسخهٔ ۳ را خالی بگذارید و اطلاعات نسخهٔ ۲ را وارد کنید.',
 'Enter the UltraMsg instance ID, such as instance12345.' => 'شناسه نمونه UltraMsg را وارد کنید؛ مانند instance12345.',
 'Enter the approved template and its variables.' => 'شناسهٔ الگوی تأییدشده و متغیرهای آن را وارد کنید.',
 'Enter the code sent to %s.' => 'کد ارسال‌شده به %s را وارد کنید.',
@@ -887,6 +889,7 @@ return array(
 'Leave blank for defaults. Theme fonts may only appear on the site.' => 'برای استفاده از مقادیر پیش‌فرض، کادرها را خالی بگذارید. فونت قالب ممکن است فقط در خود سایت نمایش داده شود.',
 'Leave empty to use the account page or home page.' => 'خالی بگذارید تا صفحه پنل یا خانه استفاده شود.',
 'Leave this field empty to keep the saved value.' => 'خالی‌گذاشتن این فیلد مقدار ذخیره‌شده را حفظ می‌کند.',
+'Legacy Bale connection (v2) — leave blank for Safir v3' => 'اتصال قدیمی بله (نسخهٔ ۲)؛ برای سفیر نسخهٔ ۳ نیازی به این بخش نیست',
 'Let customers register a passkey from account security. Passkeys require HTTPS and PHP 8.0 or later; the current sign-in methods remain available.' => 'کاربران می‌توانند از بخش امنیت حساب، کلید عبور ثبت کنند. این روش به اتصال HTTPS و PHP 8 یا جدیدتر نیاز دارد. روش‌های ورود فعلی نیز در دسترس می‌مانند.',
 'Let me know when it is back.' => 'وقتی موجود شد خبرم کنید.',
 'Let new users create an account after verification.' => 'کاربران جدید می‌توانند پس از تأیید حساب بسازند.',
@@ -1401,7 +1404,7 @@ return array(
 'SMS units' => 'واحد پیامکی',
 'SMS, email and Google login, SMS password reset, cart recovery and customer communication tools for WooCommerce.' => 'ورود با پیامک، ایمیل و گوگل، بازیابی رمز پیامکی، بازیابی سبد و ابزارهای ارتباط با مشتری ووکامرس.',
 'SMS, email and Google login, SMS password reset, cart recovery and customer communication tools for WooCommerce. <a href="https://mrnwp.ir/anar/">Plugin homepage and support</a>.' => 'ورود با پیامک، ایمیل و گوگل، بازیابی رمز عبور با پیامک، بازیابی سبد خرید و ابزارهای ارتباط با مشتریان ووکامرس. <a href="https://mrnwp.ir/anar/">صفحه اصلی انار و پشتیبانی</a>.',
-'Safir API access key (v3)' => 'کلید دسترسی API سفیر (نسخهٔ ۳)',
+'Safir API access key (v3)' => 'توکن وب‌سرویس سفیر (نسخهٔ ۳)',
 'Safir OTP and store messages. Existing legacy OTP connections remain supported.' => 'کد ورود و پیام‌های فروشگاه با سفیر. اتصال قدیمی کد ورود نیز پشتیبانی می‌شود.',
 'Sales invoice' => 'فاکتور فروش',
 'Sample' => 'نمونه',
@@ -1729,6 +1732,7 @@ return array(
 'The login code could not be sent. Please try again later.' => 'ارسال کد ورود ناموفق بود. لطفاً کمی بعد دوباره تلاش کنید.',
 'The maximum total saving, including the tax reduction, in the store currency. Required for every prize when a monetary budget is enabled. The original percentage still applies up to this ceiling. Zero leaves the prize uncapped when no monetary budget is set.' => 'حداکثر مبلغ تخفیف با احتساب کاهش مالیات، بر اساس واحد پول فروشگاه است. با فعال بودن بودجهٔ پولی، برای هر جایزه این سقف را تعیین کنید. درصد جایزه تا همین مبلغ اعمال می‌شود. اگر بودجهٔ پولی ندارید، صفر یعنی بدون سقف مبلغ.',
 'The message changed in another session. Reload before saving.' => 'این پیام در نشست دیگری تغییر کرده است. آخرین نسخهٔ ذخیره‌شده را دریافت و بررسی کنید.',
+'The messenger fields are complete. No request was sent and no settings were saved. Save and send a test message to verify delivery.' => 'اطلاعات پیام‌رسان کامل است. در این بررسی درخواستی به پیام‌رسان ارسال نشد و تنظیمات ذخیره نشد. برای اطمینان از ارسال، تنظیمات را ذخیره و ارسال پیام را امتحان کنید.',
 'The operation could not be confirmed. Your changes are still here. Please try again.' => 'نتیجهٔ عملیات مشخص نشد. تغییرات شما حفظ شده است؛ دوباره تلاش کنید.',
 'The page that contains the [anar_account] shortcode.' => 'صفحه‌ای که شورت‌کد [anar_account] در آن قرار دارد.',
 'The passkey could not be registered. Please try again.' => 'کلید عبور ثبت نشد. دوباره تلاش کنید.',

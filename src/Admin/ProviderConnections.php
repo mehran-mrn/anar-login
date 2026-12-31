@@ -84,7 +84,7 @@ final class ProviderConnections {
 			<?php
 		endforeach;
 		?>
-		<div class="anar-scoped-actions"><button type="submit" form="anar-connections-form" class="button button-primary"><?php esc_html_e( 'Save connection settings', 'anar-toolkit' ); ?></button><button type="button" class="button" data-connection-check><?php esc_html_e( 'Check connection', 'anar-toolkit' ); ?></button><?php Help::button( __( 'Checks the selected account without sending an SMS. It does not save your changes.', 'anar-toolkit' ) ); ?><span data-scoped-feedback="connections" role="status" aria-live="polite" hidden></span></div>
+		<div class="anar-scoped-actions"><button type="submit" form="anar-connections-form" class="button button-primary"><?php esc_html_e( 'Save connection settings', 'anar-toolkit' ); ?></button><button type="button" class="button" data-connection-check><?php esc_html_e( 'Check connection', 'anar-toolkit' ); ?></button><?php Help::button( __( 'Checks SMS accounts where supported. For messengers, only checks field completeness. Nothing is saved.', 'anar-toolkit' ) ); ?><span data-scoped-feedback="connections" role="status" aria-live="polite" hidden></span></div>
 		<?php
 		self::usage();
 	}
@@ -139,6 +139,13 @@ final class ProviderConnections {
 										$current    = (string) ( $config[ $field ] ?? '' );
 										?>
 										<?php
+										if ( 'bale' === $key && 'username' === $field ) :
+											?>
+											<details class="anar-fields-grid__wide anar-bale-legacy" <?php echo empty( $config['api_key'] ) && ! empty( $config['username'] ) ? 'open' : ''; ?>>
+												<summary><?php esc_html_e( 'Legacy Bale connection (v2) — leave blank for Safir v3', 'anar-toolkit' ); ?></summary>
+												<div class="anar-fields-grid">
+										<?php endif; ?>
+										<?php
 										if ( 'recipient_format' === $field ) :
 											?>
 											<details class="anar-advanced"><summary><?php esc_html_e( 'Advanced provider settings', 'anar-toolkit' ); ?></summary><?php endif; ?>
@@ -159,6 +166,12 @@ final class ProviderConnections {
 												<small><?php echo esc_html( $definition['help'] ); ?></small>
 											<?php endif; ?>
 										</label>
+										<?php
+										if ( 'bale' === $key && 'password' === $field ) :
+											?>
+												</div>
+											</details>
+										<?php endif; ?>
 										<?php
 										if ( 'recipient_format' === $field ) :
 											?>

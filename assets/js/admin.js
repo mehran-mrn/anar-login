@@ -253,9 +253,12 @@
 		};
 		panel.addEventListener('input', () => {
 			let required = JSON.parse(panel.dataset.requiredFields);
-			if (panel.dataset.provider === 'bale') required = has('api_key') ? ['api_key', 'bot_id'] : ['username', 'password'];
+			if (panel.dataset.provider === 'bale') required = has('api_key') || has('bot_id') ? ['api_key', 'bot_id'] : ['username', 'password'];
 			let ready = required.every(has);
-			if (panel.dataset.provider === 'bale' && has('api_key')) ready = ready && /^[1-9][0-9]*$/.test(panel.querySelector('[name$="[bot_id]"]').value.trim());
+			if (panel.dataset.provider === 'bale' && has('api_key')) {
+				const id = panel.querySelector('[name$="[bot_id]"]').value.trim().replace(/[۰-۹٠-٩]/g, digit => digit.charCodeAt(0) & 15);
+				ready = ready && /^[1-9][0-9]*$/.test(id);
+			}
 			if (panel.dataset.provider === 'custom') ready = ready && /^https?:\/\/[^/\s]+/i.test(panel.querySelector('[name$="[url]"]').value.trim());
 			const badge = root.querySelector(`[data-connection-state="${panel.dataset.provider}"]`);
 			if (badge) badge.textContent = ready ? config.connectionCompleteDraft : 'âš  ' + config.connectionIncomplete;

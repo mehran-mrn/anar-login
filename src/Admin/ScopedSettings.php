@@ -68,6 +68,9 @@ final class ScopedSettings {
 				return new WP_Error( 'anar_provider', __( 'Choose an available SMS provider.', 'anar-toolkit' ) );
 			}
 			$ready = ProviderStatus::ready_config( $providers[ $key ], $clean[ 'provider_' . $key ] ?? array() );
+			if ( ! $ready && 'bale' === $key ) {
+				return new WP_Error( 'anar_connection_incomplete', __( 'Enter the Safir web service token and a positive numeric bot ID. For a legacy connection, leave both v3 fields blank and enter the Client ID and Client secret.', 'anar-toolkit' ) );
+			}
 			if ( ! $ready ) {
 				return new WP_Error( 'anar_connection_incomplete', __( 'Complete the selected provider credentials, then save. Your active provider has not changed.', 'anar-toolkit' ) );
 			}
@@ -128,6 +131,9 @@ final class ScopedSettings {
 		$values = self::values( 'connections', $input );
 		if ( is_wp_error( $values ) ) {
 			wp_send_json_error( array( 'text' => $values->get_error_message() ), 422 );
+		}
+		if ( 'messengers' === ( $input['connection_category'] ?? '' ) ) {
+			wp_send_json_success( array( 'text' => __( 'The messenger fields are complete. No request was sent and no settings were saved. Save and send a test message to verify delivery.', 'anar-toolkit' ) ) );
 		}
 		$key = $values['sms_provider'];
 		if ( ! in_array( $key, Gateways::providers(), true ) ) {
